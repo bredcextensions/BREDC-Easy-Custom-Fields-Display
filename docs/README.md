@@ -2,10 +2,10 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.2.1 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.2.1/mod_bredceasyfields-0.2.1.zip) · [Live test results](testing.md)
+[Download the 0.2.2 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.2.2/mod_bredceasyfields-0.2.2.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.2.1**  
-> If you remove a row, choose **Save & Close** and reopen the module before adding another. Removing and adding in the same edit can overwrite another selection. To replace a field, change the dropdown in the existing row. Dragging rows alone worked in testing.
+> **Editing rows in 0.2.2**  
+> Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
 
@@ -20,7 +20,7 @@ Use one module to display a different set of values on each article. For example
 
 - **Green plus** adds a row. Select a field by its title, provider, plugin type and ID. The example IDs belong to the demo site.
 - **Blue arrows** move a row. Drag the handle, save, then reopen to check the order.
-- **Red minus** removes an individual selection. Follow the save-and-reopen precaution above.
+- **Red minus** removes an individual selection.
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
@@ -83,7 +83,7 @@ For media queries or hover styles, use your template stylesheet. Target a specif
 
 | Symptom | Check |
 | --- | --- |
-| A field is missing | Confirm the saved row, article value, category, access, language, publication status and field plugin. Reopen the module if you removed and added rows together. |
+| A field is missing | Confirm the saved row, article value, category, access, language, publication status and field plugin. If you used 0.2.1, check for a selection lost before upgrading and add it again. |
 | A removed row still appears | Check **Also include field groups** and Joomla's automatic field display. |
 | A video has no player | Check the provider and URL in the article, then check whether the browser or consent settings block the embed. |
 | A literal module tag appears | Check the Load Modules plugin and module ID. |

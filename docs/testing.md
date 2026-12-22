@@ -1,4 +1,17 @@
-# Joomla 0.2.1 verification
+# Joomla 0.2.2 verification
+
+The editor keeps each dropdown name, ID and label aligned with the row order. This applies only to the BREDC field list.
+
+Run `node --test tests/rows.test.cjs` to simulate a duplicate index, removal in the middle, reinsertion, moving a row and clearing the list. Run `php -d zend.assertions=1 tests/render.php` for field selection, upgrades and layouts.
+
+## Live regression procedure
+
+1. Record the module settings. Start with Members, Price, Version and Video.
+2. Remove Members, append it again, and check the four dropdowns have unique names and IDs.
+3. Save and reopen. Confirm Price, Version, Video and Members remain in order.
+4. Repeat with a middle row and drag it to another position. Verify guest output and restore the saved settings.
+
+## Historical results for 0.2.1
 
 Tested on JoomlaDemo.xyz with Joomla 6.2.2, Cassiopeia and a guest-facing single article. These results cover the installed upgrade and one ACF field type. Joomla 5.4, other ACF types, signed-in member output and video playback remain unverified.
 
@@ -23,7 +36,7 @@ Tested on JoomlaDemo.xyz with Joomla 6.2.2, Cassiopeia and a guest-facing single
 3. Inspect the final two dropdowns. On the test site they shared the same form name and ID.
 4. Saving different selections in those rows retained only the later selection for that key.
 
-**Workaround** — Save and close after removing a row. Reopen before adding. For a simple replacement, change the existing dropdown.
+**Workaround for 0.2.1 only** — Save and close after removing a row. Reopen before adding. For a simple replacement, change the existing dropdown.
 
 Regression criteria for a fix include unique names and IDs after repeated removal and insertion, and unchanged selections and order after saving and reopening. Test the sequence on a disposable module.
 

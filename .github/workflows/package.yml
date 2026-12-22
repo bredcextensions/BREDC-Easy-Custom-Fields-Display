@@ -21,7 +21,8 @@ jobs:
           test "$TAG" = "v$version"
           find services src tmpl tests script.php -name '*.php' -print0 | xargs -0 -n1 php -l
           php -d zend.assertions=1 -d assert.exception=1 tests/render.php
+          node --test tests/rows.test.cjs
           file="mod_bredceasyfields-$version.zip"
-          zip -qr "$file" mod_bredceasyfields.xml script.php services src tmpl language
+          zip -qr "$file" mod_bredceasyfields.xml script.php services src tmpl language media
           unzip -t "$file"
           gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"

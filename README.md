@@ -6,9 +6,9 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Joomla drag-and-drop field selection with ACF Video](docs/images/fields.jpg)
 
-## Version 0.2.1
+## Version 0.2.2
 
-> **Known issue** — After removing a row, save and close the module, then reopen before adding another. Otherwise a selection can be overwritten.
+Removing and adding rows in one edit now keeps the controls distinct. After upgrading, reopen the module editor and check selections previously saved with 0.2.1. Missing selections must be added again.
 
 1. Install the release ZIP through System → Install → Extensions. To upgrade, install over the previous version. Do not uninstall first.
 2. Under Content → Site Modules open **BREDC Easy Custom Fields Display**. In **Fields to display**, add a row, choose a field and drag the handle to set its position. Removing a row removes that individual selection. A field appears once, at its first position.
@@ -26,4 +26,4 @@ Publish with the title hidden, assign relevant menus and use a position your tem
 
 For example enter `padding: 1rem; border: 1px solid #ddd; border-radius: .5rem;` under Container CSS and `font-weight: 700; color: #175783;` under Label CSS. Enter declarations only. For complex rules use your template stylesheet with .bredc-fields, .bredc-row, .bredc-label and .bredc-value. Only trusted editors should manage CSS.
 
-Single article views only. Module caching is disabled. Test with `php -d zend.assertions=1 tests/render.php`. These are simulated tests. On a staging site also verify upgrade, drag/save/reopen, group-only selection, guest versus registered access and ACF output.
+Single article views only. Module caching is disabled. Test with `php -d zend.assertions=1 tests/render.php`. Run `node --test tests/rows.test.cjs` for the row regression. These are simulated tests. On a staging site also verify upgrade, drag/save/reopen, group-only selection, guest versus registered access and ACF output.
