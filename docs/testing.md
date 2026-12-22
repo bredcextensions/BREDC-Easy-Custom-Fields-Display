@@ -2,6 +2,18 @@
 
 The dispatcher fixtures verify paused rows, group inclusion, duplicate precedence and reactivation. The 0.5.0 rendering and row tests remain part of the release checks.
 
+## JoomlaDemo.xyz · 22 December 2026
+
+The 0.6.0 ZIP matched all 19 tagged installer files. The local build, published asset and Joomla feed agreed on SHA-256 `daa142d2fca08bb0ea884bee90d9c23de53575a2a91bce18c1790a32f0e77368`. Joomla Extensions Update upgraded the site from 0.5.0. Manage Extensions confirmed 0.6.0 enabled under ID 528. No further update remained.
+
+| Test | Result |
+| --- | --- |
+| Row management | ACF, #2, custom label and heading filters each found one of four rows. Expand all opened only the visible row's three sections. Collapse all closed them. Selecting Price twice showed a duplicate warning. Saving with Version filtered in preserved all four rows in order. |
+| Style transfer | Pasting Price onto Version changed only the four differing style values (alignment, border style, width and radius). Undo restored every control. Repeating the paste persisted both 10 px radii. |
+| Preview and pause | The sample panel showed 49.90 and omitted paused Video. The guest article showed the real value 0 and omitted the Video embed. |
+| Reactivation | With Price equals 0 enabled, Vertical, Horizontal, Grid, Cards and Table each returned HTTP 200 with Price, Version and the ACF YouTube embed. No restricted Members value or price sample appeared. Playback was outside this test. |
+| Restoration | Module 128 matched its complete saved record with no checkout lock. A fresh guest request returned HTTP 200 with original order, zero, custom CSS and Video. |
+
 # Version 0.5.0 verification
 
 The PHP fixtures cover all five layouts, access-filtered comparisons, disabled rules, All and Any, empty and numeric zero values, list selections, alignment, headings, width, responsive span limits and decoration. Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php`. Run `node --test tests/rows.test.cjs` for row ordering and reset checks. Release packaging also checks JavaScript syntax.

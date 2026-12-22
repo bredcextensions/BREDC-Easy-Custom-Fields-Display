@@ -4,7 +4,7 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 [Download installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/latest) · [Illustrated user guide](docs/README.md) · [Live test results](docs/testing.md)
 
-![Live preview of a full-width Price field above Version and Video](docs/images/preview50.jpg)
+![Version row with Copy style, Paste style and Undo paste in Joomla](docs/images/style60.jpg)
 
 ## Version 0.6.0
 

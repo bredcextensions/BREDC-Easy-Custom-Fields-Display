@@ -29,11 +29,19 @@ In the screenshot, Members is restricted. Guests see Price, Version and Video. T
 
 Filter the list with a field name, type such as `acf`, ID such as `#2`, section heading or custom label. The count shows visible rows out of all rows. Blank rows stay visible. **Expand all** and **Collapse all** apply to visible rows. Clear the filter before dragging so you can see the full order. Filtering alone never changes the saved selection.
 
+![Searching for acf shows the single Video row out of four configured fields](images/filter60.jpg)
+
 Use **Field options → Row status → Paused** to omit a field while retaining its settings. Choose Active to bring it back. For duplicate IDs the first row wins, even when paused. An explicit pause also overrides a selected group. Pausing affects display only. Accessible source values remain available for conditions on other rows.
 
 Choose **Copy style** on a source and **Paste style** on a target. This transfers width, span, alignment, separator, background, borders and the three CSS boxes. Labels, field IDs, headings, classes, icons, conditions and content stay with their own row. **Undo paste** restores the style immediately before the latest paste on that row, including overwriting any subsequent style edits. The copy and undo history disappear on reload.
 
+![Version after a style paste, with Undo paste available](images/style60.jpg)
+
 Use **Preview sample (editor only)** to try a value such as `49.90`. This plain text is saved in module settings and used in the sample panel only. Leave it blank for the default. Never enter private data.
+
+![Live preview showing a sample Monthly price of 49.90 and matching Version border](images/preview60.jpg)
+
+The editor above shows the sample price and a Members placeholder. On the test article, guests saw the actual price of `0` and no Members field.
 
 ### Per-field options
 
