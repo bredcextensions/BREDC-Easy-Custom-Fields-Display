@@ -6,12 +6,12 @@
     <element>mod_bredceasyfields</element>
     <type>module</type>
     <client>site</client>
-    <version>0.4.0</version>
-    <infourl title="Release notes">https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/tag/v0.4.0</infourl>
+    <version>0.5.0</version>
+    <infourl title="Release notes">https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/tag/v0.5.0</infourl>
     <downloads>
-      <downloadurl type="full" format="zip">https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.4.0/mod_bredceasyfields-0.4.0.zip</downloadurl>
+      <downloadurl type="full" format="zip">https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.5.0/mod_bredceasyfields-0.5.0.zip</downloadurl>
     </downloads>
-    <sha256>68b6d57330af01433b452911e31d5923e5ad073f096648d0c411da5dafb0da4f</sha256>
+    <sha256>e9ba0be8467a893f17ad687e23b8f6747f3440731df22326c71737092fc7da4f</sha256>
     <tags><tag>stable</tag></tags>
     <maintainer>BREDC Extensions</maintainer>
     <maintainerurl>https://bredc.com</maintainerurl>
