@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_BREDCEASYFIELDS</name>
+    <author>BREDC Extensions</author>
+    <version>0.1.0</version>
+    <description>MOD_BREDCEASYFIELDS_DESC</description>
+    <namespace path="src">Bredc\Module\EasyFields</namespace>
+    <files>
+        <folder module="mod_bredceasyfields">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="field_ids" type="sql" label="MOD_BREDCEASYFIELDS_FIELDS"
+                    query="SELECT id, title, name FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
+                    key_field="id" value_field="title" multiple="true" layout="joomla.form.field.list-fancy-select" filter="int_array" />
+                <field name="show_labels" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="MOD_BREDCEASYFIELDS_LABELS">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="insert" type="note" description="MOD_BREDCEASYFIELDS_INSERT" />
+            </fieldset>
+            <fieldset name="styling" label="MOD_BREDCEASYFIELDS_CSS">
+                <field name="help" type="note" description="MOD_BREDCEASYFIELDS_HELP" />
+                <field name="container_css" type="textarea" rows="5" filter="string" label="MOD_BREDCEASYFIELDS_CONTAINER" />
+                <field name="label_css" type="textarea" rows="5" filter="string" label="MOD_BREDCEASYFIELDS_LABEL" />
+                <field name="value_css" type="textarea" rows="5" filter="string" label="MOD_BREDCEASYFIELDS_VALUE" />
+            </fieldset>
+            <fieldset name="advanced">
+                <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" />
+                <field name="moduleclass_sfx" type="textarea" rows="3" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" />
+                <field name="cache" type="hidden" default="0" filter="integer" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
