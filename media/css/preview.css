@@ -15,3 +15,7 @@
 .bredc-manager input { flex:1 1 16rem; min-width:0; }
 .bredc-actions { margin-block:.5rem 1rem; }
 [data-bredc-rows] .bredc-filtered { display:none !important; }
+.bredc-confirm { max-width:min(92vw,30rem); border:1px solid #8093a9; border-radius:.6rem; background:var(--body-bg,#fff); color:var(--body-color,#223047); padding:1.5rem; }
+.bredc-confirm::backdrop { background:#0007; }
+.bredc-confirm button + button { margin-inline-start:.75rem; }
+.bredc-transfer textarea { font-family:monospace; }

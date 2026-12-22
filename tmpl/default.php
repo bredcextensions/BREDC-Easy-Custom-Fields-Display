@@ -8,7 +8,7 @@ use Bredc\Module\EasyFields\Site\Helper\Design;
 $visual = Design::styles($params);
 if (isset($app) && method_exists($app, 'getDocument')) {
     $app->getDocument()->getWebAssetManager()->registerAndUseStyle(
-        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.6.0']
+        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.7.0']
     );
 }
 
@@ -59,10 +59,35 @@ $outer = $table ? 'table' : 'div';
 $row = $table ? 'tr' : 'div';
 $label = $table ? 'th' : 'div';
 $value = $table ? 'td' : 'div';
+// Split only after eligibility checks. Each group owns a complete table or grid.
+$segments = [];
+foreach ($rows as $item) {
+    $settings = $fieldOptions[(int) $item->id] ?? [];
+    $title = trim((string) ($settings['group_heading'] ?? ''));
+    $last = array_key_last($segments);
+    if ($last === null || $segments[$last]['title'] !== $title) {
+        $segments[] = ['title'=>$title, 'display'=>$settings['group_display'] ?? 'fixed',
+            'hidden'=>['mobile','tablet','desktop'], 'items'=>[]];
+        $last = array_key_last($segments);
+    }
+    $segments[$last]['items'][] = $item;
+    $segments[$last]['hidden'] = array_filter($segments[$last]['hidden'],
+        static fn ($d) => ($settings['on_' . $d] ?? '') === 'hide');
+}
+foreach ($segments as $segment) :
+    $wrapper = '';
+    if ($segment['title'] !== '') {
+        $fold = in_array($segment['display'], ['open','closed'], true);
+        $wrapper = $fold ? 'details' : 'section';
+        $tag = $fold ? 'summary' : 'h3';
+        $hidden = implode('', array_map(static fn ($d) => ' bredc-hide-' . $d, $segment['hidden']));
+        echo '<' . $wrapper . ' class="bredc-group' . $hidden . '"' . ($segment['display'] === 'open' ? ' open' : '') . '>';
+        echo '<' . $tag . '>' . $escape($segment['title']) . '</' . $tag . '>';
+    }
 ?>
 <<?= $outer ?> class="bredc-fields bredc-fields-<?= (int) $module->id ?> bredc-<?= $mode ?><?= $visual['responsive'] ? ' bredc-responsive' : '' ?>"<?= $style('container_css', $container) ?>>
     <?= $table ? '<tbody>' : '' ?>
-    <?php foreach ($rows as $field) :
+    <?php foreach ($segment['items'] as $field) :
         $options = $fieldOptions[(int) $field->id] ?? [];
         [$visibility, $decoration, $labelWidth, $alignment] = Rules::decoration($options, $mode, $params);
         $heading = trim((string) ($options['section_title'] ?? ''));
@@ -115,3 +140,9 @@ $value = $table ? 'td' : 'div';
     <?php endforeach; ?>
     <?= $table ? '</tbody>' : '' ?>
 </<?= $outer ?>>
+<?php
+    if ($wrapper !== '') {
+        echo '</' . $wrapper . '>';
+    }
+endforeach;
+?>

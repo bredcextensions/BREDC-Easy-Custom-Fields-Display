@@ -1,6 +1,10 @@
 (() => {
   'use strict';
   const presets = {
+    plum: ['#faf5ff', '#6b21a8', '#3b185c', '#d8b4fe', '#9333ea'],
+    sand: ['#fff7e6', '#854d0e', '#422006', '#f3cc87', '#a16207'],
+    slate: ['#152c32', '#99f6e4', '#ecfeff', '#376067', '#5eead4'],
+
     paper: ['#fff','#334155','#182235','#d7dde5','#475569'],
     ocean: ['#eff7ff','#075985','#102a43','#a8cee9','#0369a1'],
     forest: ['#edf8f2','#116149','#16352b','#afd8c3','#127356'],
@@ -49,14 +53,28 @@
         borderColor: design('border_color') || palette?.[3] || '',
         borderRadius: pixels(design('radius'), palette ? '10px' : ''),
       });
+      for (const kind of ['padding','margin']) {
+        for (const side of ['top','right','bottom','left']) {
+          const v = pixels(design(kind + '_' + side));
+          if (v) wrap.style.setProperty(kind + '-' + side, v);
+        }
+      }
       declarations(wrap, param('container_css'));
       const seen = new Set();
+      let previousGroup;
       for (const row of root.querySelectorAll('.subform-repeatable-group')) {
         const field = row.querySelector('select[name$="[field_id]"]');
         if (!field || !Number(field.value) || seen.has(field.value)) continue;
         seen.add(field.value);
         const get = key => row.querySelector('[name$="[' + key + ']"]')?.value || '';
         if (get('row_status') === 'paused' || get('on_' + device.value) === 'hide') continue;
+        const group = get('group_heading').trim();
+        if (group && group !== previousGroup) {
+          const title = make(group);
+          title.style.cssText = 'grid-column:1/-1;font-weight:bold;font-size:1.2em';
+          wrap.append(title);
+        }
+        previousGroup = group;
         const heading = get('section_title');
         const line = get('separator');
         if (heading || (line && line !== 'none')) {
@@ -100,7 +118,7 @@
         }
         for (const [el, name, i] of [[label,'label',1],[value,'value',2]]) {
           el.style.color = design(name + '_color') || palette?.[i] || '';
-          el.style.fontSize = pixels(design(name + '_size'));
+          el.style.fontSize = pixels(design(name + '_size_' + device.value) || design(name + '_size'));
           el.style.fontWeight = design(name + '_weight') || (el === label && (palette || mode !== 'vertical') ? '600' : '');
           el.style.textAlign = design(name + '_align');
           declarations(el, param(name + '_css'));
@@ -111,7 +129,7 @@
           const icon = document.createElement('span');
           icon.textContent = icons[get('icon')];
           icon.style.color = design('icon_color') || palette?.[4] || '';
-          icon.style.fontSize = pixels(design('icon_size'));
+          icon.style.fontSize = pixels(design('icon_size_' + device.value) || design('icon_size'));
           const position = design('icon_position') || 'before_label';
           const target = show && position.endsWith('label') ? label : value;
           if (position.startsWith('before')) target.prepend(icon, ' ');

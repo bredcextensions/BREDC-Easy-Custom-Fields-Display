@@ -49,7 +49,7 @@
       for (const row of list) {
         const field = control(row, 'field_id');
         const text = [field.selectedOptions[0]?.text, control(row,'custom_label')?.value,
-          control(row,'section_title')?.value].join(' ').toLowerCase();
+          control(row,'section_title')?.value, control(row,'group_heading')?.value].join(' ').toLowerCase();
         const hide = Boolean(Number(field.value)) && !text.includes(query);
         row.classList.toggle('bredc-filtered', hide);
         if (!hide) visible++;

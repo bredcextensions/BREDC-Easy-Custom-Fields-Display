@@ -195,5 +195,28 @@ foreach (['grid','cards','vertical','horizontal','table'] as $mode) {
         foreach (['mobile:1','tablet:2','desktop:3'] as $span) assert(str_contains($html,'--bredc-span-'.$span));
     }
 }
+$fieldOptions[5]['group_heading'] = '<Products>';
+$fieldOptions[5]['group_display'] = 'closed';
+$rows[] = clone $rows[0];
+$rows[1]->id=6;
+$fieldOptions[6]=$fieldOptions[5];
+$params->values += ['design_padding_left'=>'0','design_margin_top'=>'14','design_label_size_mobile'=>'13',
+    'design_label_size'=>'16','design_label_size_desktop'=>'22','design_value_size_tablet'=>'999'];
+foreach (['plum'=>'#faf5ff','sand'=>'#fff7e6','slate'=>'#152c32'] as $preset=>$colour) {
+    $params->values['design_preset']=$preset;
+    foreach (['grid','cards','vertical','horizontal','table'] as $mode) {
+        $params->values['presentation']=$mode;
+        ob_start();
+        require __DIR__ . '/../tmpl/default.php';
+        $html=ob_get_clean();
+        assert(substr_count($html,'<summary>&lt;Products&gt;</summary>')===1);
+        assert(substr_count($html,'</details>')===1);
+        assert(substr_count($html,'bredc-row ')===2);
+        foreach ([$colour,'padding-left:0px','margin-top:14px','--bredc-size-mobile:13px',
+            '--bredc-size-tablet:16px','--bredc-size-desktop:22px','bredc-group bredc-hide-mobile'] as $needle)
+            assert(str_contains($html,$needle),$needle);
+        assert(!str_contains($html,'999px'));
+    }
+}
 echo "Fixture tests passed\n";
 }

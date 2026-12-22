@@ -6,6 +6,10 @@ defined('_JEXEC') or die;
 final class Design
 {
     private const PRESETS = [
+        'plum' => ['#faf5ff', '#6b21a8', '#3b185c', '#d8b4fe', '#9333ea'],
+        'sand' => ['#fff7e6', '#854d0e', '#422006', '#f3cc87', '#a16207'],
+        'slate' => ['#152c32', '#99f6e4', '#ecfeff', '#376067', '#5eead4'],
+
         'paper'    => ['#ffffff', '#334155', '#182235', '#d7dde5', '#475569'],
         'ocean'    => ['#eff7ff', '#075985', '#102a43', '#a8cee9', '#0369a1'],
         'forest'   => ['#edf8f2', '#116149', '#16352b', '#afd8c3', '#127356'],
@@ -45,6 +49,11 @@ final class Design
             'border-color' => $colour('border_color', 3),
             'border-radius' => $px('radius', 200, $palette ? '10px' : ''),
         ];
+        foreach (['padding','margin'] as $kind) {
+            foreach (['top','right','bottom','left'] as $side) {
+                $box[$kind . '-' . $side] = $px($kind . '_' . $side, 200);
+            }
+        }
         $responsive = false;
         if (in_array($params->get('presentation'), ['cards', 'grid'], true)) {
             $box['gap'] = $px('gap', 100);
@@ -66,6 +75,16 @@ final class Design
                 'color' => $colour($part . '_color', $index),
                 'font-size' => $px($part . '_size', 120),
             ];
+            $sizes = [];
+            foreach (['mobile','tablet','desktop'] as $device) {
+                $sizes[$device] = $px($part . '_size_' . $device, 120);
+            }
+            if (array_filter($sizes)) {
+                foreach ($sizes as $device => $size) {
+                    $rules['--bredc-size-' . $device] = $size ?: ($rules['font-size'] ?: '1em');
+                }
+                $rules['font-size'] = 'var(--bredc-size)';
+            }
             if ($part !== 'icon') {
                 $rules['font-weight'] = $choice($part . '_weight', ['300','400','500','600','700','800'],
                     $palette && $part === 'label' ? '600' : '');

@@ -26,13 +26,13 @@
           let section;
           for (const control of controls) {
             const name = control.querySelector('[name]')?.name || '';
-            if (!section || name.endsWith('[on_mobile]') || name.endsWith('[section_title]')) {
+            if (!section || name.endsWith('[on_mobile]') || name.endsWith('[group_heading]')) {
               section = document.createElement('details');
               section.className = 'bredc-options mb-3';
               const summary = document.createElement('summary');
               summary.className = 'mb-2 fw-semibold';
               summary.textContent = name.endsWith('[on_mobile]') ? root.dataset.rules
-                : name.endsWith('[section_title]') ? root.dataset.look : root.dataset.bredcRows;
+                : name.endsWith('[group_heading]') ? root.dataset.look : root.dataset.bredcRows;
               section.append(summary);
               row.append(section);
             }

@@ -1,3 +1,7 @@
+# Version 0.7.0 verification
+
+The PHP fixtures exercise grouped output in all five layouts with three new presets, escaped headings, responsive fallback and side spacing. Node tests cover transfer validation, invalid options, numeric boundaries, zero comparisons, warnings, row ordering and reset behaviour.
+
 # Version 0.6.0 verification
 
 The dispatcher fixtures verify paused rows, group inclusion, duplicate precedence and reactivation. The 0.5.0 rendering and row tests remain part of the release checks.

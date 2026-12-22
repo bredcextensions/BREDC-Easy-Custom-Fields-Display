@@ -71,3 +71,23 @@ test('visual reset leaves field options and advanced CSS untouched', () => {
   reset();
   assert.deepEqual(controls.map(el => el.value), ['', '', '', 'saved', 'saved']);
 });
+
+test('settings import checks every value before writing and preserves zero', () => {
+  const source = fs.readFileSync('media/js/transfer.js','utf8');
+  const api = {};
+  vm.runInNewContext(source.replace('  for (const root of', '  Object.assign(api,{plan,issues,defaults}); for (const root of'),
+    {api,document:{querySelectorAll:()=>[]}});
+  const controls = new Map([['field_id',{tagName:'SELECT',options:[{value:'2'}]}],
+    ['edge_size',{type:'number',min:'0',max:'20'}]]);
+  const valid = {field_id:'2',edge_size:'0'};
+  assert.equal(api.plan(controls,valid).length,2);
+  for (const bad of [{edge_size:'21'},{field_id:'8'},{edge_size:[]},{other:'1'}])
+    assert.throws(()=>api.plan(controls,{...valid,...bad}));
+  const row = {...api.defaults,field_id:'2',operator_1:'gt',source_1:'1',expected_1:'0'};
+  assert.equal(api.issues([row]).length,0);
+  assert.equal(api.issues([row,row]).length,1);
+  assert.equal(api.issues([{...row,source_1:'0',expected_1:'bad'}]).length,2);
+  assert.equal(api.issues([{...row,on_mobile:'hide',on_desktop:'hide',on_tablet:'hide'}]).length,1);
+  assert.equal(api.issues([{...row,group_display:'closed'}]).length,1);
+  assert.equal('field_id' in api.defaults,false);
+});

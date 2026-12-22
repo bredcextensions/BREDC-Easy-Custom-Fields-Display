@@ -6,6 +6,10 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Version row with Copy style, Paste style and Undo paste in Joomla](docs/images/style60.jpg)
 
+## Version 0.7.0
+
+[Transfer settings and reuse field templates](docs/README.md#settings-and-field-templates), reset a single field with confirmation and check for conflicts as you edit. Add collapsible groups, select Plum, Sand or Slate, adjust spacing on each side and set different text sizes for phones, tablets and desktops.
+
 ## Version 0.6.0
 
 Filter rows by field, type, ID, heading or label. Expand and collapse the visible options, spot duplicate selections and pause a field without losing its settings. Copy presentation settings between rows and undo the last paste per row. Try realistic sample values in Live preview. [Row management guide](docs/README.md#manage-rows).

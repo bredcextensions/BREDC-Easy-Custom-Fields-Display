@@ -14,16 +14,26 @@
 .bredc-table .bredc-section td { padding: 0; }
 .bredc-fields .bredc-row.bredc-span { grid-column: span var(--bredc-span-mobile, 1); }
 @media (width < 768px) {
-    .bredc-fields .bredc-hide-mobile { display: none !important; }
+    .bredc-fields .bredc-hide-mobile, .bredc-group.bredc-hide-mobile { display: none !important; }
 }
 @media (768px <= width < 992px) {
-    .bredc-fields .bredc-hide-tablet { display: none !important; }
+    .bredc-fields .bredc-hide-tablet, .bredc-group.bredc-hide-tablet { display: none !important; }
     .bredc-fields .bredc-row.bredc-span { grid-column: span var(--bredc-span-tablet, 1); }
 }
 @media (width >= 992px) {
-    .bredc-fields .bredc-hide-desktop { display: none !important; }
+    .bredc-fields .bredc-hide-desktop, .bredc-group.bredc-hide-desktop { display: none !important; }
     .bredc-fields .bredc-row.bredc-span { grid-column: span var(--bredc-span-desktop, 1); }
 }
 .bredc-table .bredc-row.bredc-framed > * { background-color: inherit; border-block: inherit; }
 .bredc-table .bredc-row.bredc-framed > :first-child { border-inline-start: inherit; }
 .bredc-table .bredc-row.bredc-framed > :last-child { border-inline-end: inherit; }
+.bredc-fields :is(.bredc-label,.bredc-value,.bredc-icon) { --bredc-size: var(--bredc-size-mobile); }
+@media (min-width:768px) {
+    .bredc-fields :is(.bredc-label,.bredc-value,.bredc-icon) { --bredc-size: var(--bredc-size-tablet); }
+}
+@media (min-width:992px) {
+    .bredc-fields :is(.bredc-label,.bredc-value,.bredc-icon) { --bredc-size: var(--bredc-size-desktop); }
+}
+.bredc-group { margin-block: .65rem; }
+.bredc-group > summary { cursor:pointer; font-weight:600; padding-block:.45rem; }
+.bredc-group > h3 { font-size:1.2em; }

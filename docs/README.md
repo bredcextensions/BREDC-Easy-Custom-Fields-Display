@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.6.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.6.0/mod_bredceasyfields-0.6.0.zip) · [Live test results](testing.md)
+[Download the 0.7.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.7.0/mod_bredceasyfields-0.7.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.6.0**  
+> **Editing rows in 0.7.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -24,6 +24,23 @@ Use one module to display a different set of values on each article. For example
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
+
+### Settings and field templates
+
+1. Open **Settings & field templates** above the row filter. Click **Export settings** to capture the current form, including unsaved changes. **Download JSON** saves the contents of the text box. Store the file privately if your sample text, CSS or conditions contain internal information.
+2. In the destination module, create the same number of rows with Joomla's add and remove buttons. Load the file or paste JSON into the box. Use only trusted exports from compatible versions. Check that field IDs refer to the same fields on both sites.
+3. Click **Import settings** and confirm. This replaces the rows in order, layout, label switch, design, typography and module CSS. Joomla field group selections, module position, permissions, language, menu assignments and publishing settings stay local. Review before saving. Close without saving to discard changes.
+4. To reuse one row, choose **Export template** on it. Download the JSON for later or choose **Apply template** on a different row and confirm. This keeps the destination field ID and replaces its other options, including conditions and paused status. **Reset field** restores the defaults after confirmation and keeps the ID.
+
+Warnings above the filter flag duplicates, empty fallback text, missing sources, invalid comparisons, conflicting group modes and rows hidden on all devices. These are advisory. Import validation rejects incompatible keys, row counts, unavailable choices and out-of-range numbers before applying any settings.
+
+### Group headings
+
+Under **Layout & decoration**, enter the same group heading on consecutive rows and select **Heading only**, **Collapsible, initially open** or **Collapsible, initially closed**. The first eligible row sets the mode. A blank heading ends the group. This is independent of Joomla field groups. Each run uses its own layout container, so a grid restarts at each heading. The preview shows headings expanded. Test the native disclosure on the article.
+
+### Responsive design
+
+In **Design**, try the Plum, Sand and Slate swatches. Explicit colours override the palette. Enter overall padding or margin and override any side individually in pixels. Zero removes the spacing on that side. Blank means inherit the overall setting. In **Text and icons**, set separate sizes for labels, values and icons below 768 px, from 768 through 991 px and from 992 px. An empty device size uses the base size or inherits the surrounding font. Explicit CSS can override these settings.
 
 ### Manage rows
 
