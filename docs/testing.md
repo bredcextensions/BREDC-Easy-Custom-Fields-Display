@@ -2,6 +2,22 @@
 
 The PHP fixtures cover formatting, zero, invalid dates, image sizing, escaping, link targets, missing sources, operators, group logic and all three new layouts. Node tests check row actions, reset and transfer validation.
 
+## JoomlaDemo.xyz · 22 December 2026
+
+All 22 installer files matched the tag. Only en-GB language files were included. The GitHub asset, local ZIP and Joomla feed agreed on SHA-256 `7f4212137bdcb645b1d9bd8068e7fec5e0bc864097c7256913a063755acd5b1f`. Joomla Extensions Update upgraded 0.7.0 to 0.8.0. Manage Extensions showed enabled module 528 at 0.8.0 and no further package was pending.
+
+| Check | Observed result |
+| --- | --- |
+| Editor and transfer | All four rows had 60 settings. Import and re-export matched exactly. The fourth condition persisted after reopening. |
+| Article 2 | All eight layouts returned HTTP 200. Definition list emitted dt and dd. Opening Version in Accordion closed Price. |
+| Tabs | Arrow keys, Home and End selected the expected panels. Video loaded the ACF YouTube iframe. At 391 px the hidden Video tab gave way to Price and keyboard navigation skipped Video. |
+| Formatting | Guest output included EUR 0.00, 0.00% and 0.00. The suffix and button read the accessible Version value. The restricted Members placeholder resolved to empty and the restricted value was absent. |
+| Links | Website button carried the expected URL, new-tab target and rel attributes. Telephone formatting removed spaces. Regular Labs Email Protector rewrote the server markup and Chrome confirmed the final mailto destination. No contact action was triggered. |
+| Conditions | A failing second group removed Video under All and allowed it under Any when the first group passed. |
+| Restoration | Module 128 matched the full pre-upgrade record and had no checkout lock. A fresh guest request showed Price (0), Version and ACF Video in order with the original 11 px padding. |
+
+Date and image rendering were tested with PHP fixtures. The demo article was left unchanged. Video playback and other Joomla installations were outside the live checks.
+
 # Version 0.7.0 verification
 
 The PHP fixtures exercise grouped output in all five layouts with three new presets, escaped headings, responsive fallback and side spacing. Node tests cover transfer validation, invalid options, numeric boundaries, zero comparisons, warnings, row ordering and reset behaviour.

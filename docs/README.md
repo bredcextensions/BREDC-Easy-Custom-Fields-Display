@@ -99,6 +99,12 @@ Open **Formatting and links** on an individual row. Choose **Joomla / plugin out
 
 **Placeholders.** In a custom label, prefix, suffix, link text, destination or alternative text, use `{field:1}` for field ID 1. For example, enter `Price for {field:1}` on the Price row. Values are inserted once as plain text. Missing, restricted and non-scalar sources become empty. A field can supply a value without appearing as a row. Use Joomla access levels to protect private data.
 
+**Example with a dynamic button.** Select Website on the Version row, enter a destination and set the text to `Explore {field:1}`. Choose Primary button and enable the new tab option. Only settings for the chosen format affect the result.
+
+![Website destination and dynamic link text in Joomla](images/links80.jpg)
+
+![The Version tab shows the article version in the button label](images/button80.jpg)
+
 ### Visibility and conditions
 
 Expand **Visibility & conditions** on an individual row. Mobile is below 768 px, tablet is 768–991 px, and desktop begins at 992 px. Choose Show or Hide independently. Device hiding uses CSS. Hidden content can still be in the HTML. Use Joomla access levels for private content.
@@ -118,6 +124,10 @@ Each condition uses a source field on the current article, an operator and, wher
 **Example** — Show Video when Price equals `0` and Version contains `Demo`. Set both conditions on the Video row and select All. Use the stored list option value rather than the displayed label. No matching row means no heading or separator for that row.
 
 ![Video hidden on mobile and shown when Price is zero and Version contains Demo](images/vis50.jpg)
+
+**Example with two groups.** Keep the first group set to Price greater than or equal to zero. In the second group require Version to start with `Demo` and end with `0.1`. Select All between groups to require all three checks.
+
+![Second group using Starts with and Ends with on Version](images/rules80.jpg)
 
 ### Layout and decoration
 
@@ -150,6 +160,8 @@ In this example, **Members** appears in the editor because the row is selected. 
 
 | Cards | Separating each field with a padded border |
 | Grid | Responsive columns without card borders |
+
+![Price shown as EUR 0.00 with a suffix taken from the Version field](images/tabs80.jpg)
 
 Accordion and Tabs require labels for navigation and show them even when the label switch is off. Each named group has its own controls.
 
