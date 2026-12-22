@@ -4,7 +4,7 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 [Download installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/latest) · [Illustrated user guide](docs/README.md) · [Live test results](docs/testing.md)
 
-![Joomla drag-and-drop field selection with ACF Video](docs/images/fields.jpg)
+![Joomla Design tab with the Ocean preset and responsive grid controls](docs/images/design-040.jpg)
 
 ## Version 0.4.0
 

@@ -75,6 +75,10 @@ Open **Design** for the module container and columns. Open **Text & icons** for 
 
 ### Design
 
+![Joomla Design tab showing Ocean, container controls and responsive columns](images/design-040.jpg)
+
+This example sets padding to 18 px. If you still see 11 px, check the Container CSS example below. The existing declaration takes precedence.
+
 | Preset | Appearance |
 | --- | --- |
 | Template defaults | Keep the template and layout styling |
@@ -85,9 +89,11 @@ Open **Design** for the module container and columns. Open **Text & icons** for 
 
 Choose a background colour, padding and margin, then set the border style, width, colour and corner radius. Sizes are whole pixels. Leave a control blank to inherit its default. Set padding or margin to zero to remove it. Choose a visible border style as well as a width. Use **None** to remove a preset border.
 
-For **Grid** and **Cards**, select Automatic or 1–6 columns at each viewport width. Mobile is below 768 px, tablet is 768–991 px and desktop starts at 992 px. Try 1, 2 and 3 for a wide article or 1 at every size for a narrow sidebar. Gap controls the space between items. Automatic fits columns to the space available.
+For **Grid** and **Cards**, select Automatic or 1–6 columns at each viewport width. Mobile is below 768 px, tablet is 768–991 px and desktop starts at 992 px. Try 1, 2 and 3 for a wide article or 1 at every size for a narrow sidebar. Gap controls the space between items. Automatic fits columns to the space available. A viewport breakpoint measures the browser, not the module. In the demo sidebar at 1280 px, a three-column grid left only about 70 px for the video. Use Automatic or one column there.
 
 ### Text and icons
+
+![Joomla Text and icons controls for labels, values and icon placement](images/text-icons-040.jpg)
 
 Set the label and value colours, sizes, weights and alignment independently. Start and End follow the text direction. Pick an icon in the row's **Field options** first. Its colour, size and position apply across the module. Place icons before or after labels or values. A hidden label moves its icon to the same side of the value.
 

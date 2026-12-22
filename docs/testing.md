@@ -1,5 +1,21 @@
 # Version 0.4.0 verification
 
+The site owner installed 0.4.0. We verified the enabled site module in JoomlaDemo.xyz under Manage Extensions. The GitHub ZIP and Joomla feed matched the local SHA-256 `68b6d57330af01433b452911e31d5923e5ad073f096648d0c411da5dafb0da4f`.
+
+| Check | Live result |
+| --- | --- |
+| Design and Text & icons | All 23 values saved exactly, including hex colours, font sizes, alignment and responsive choices. |
+| Layouts and presets | All five layouts returned HTTP 200. Paper, Ocean, Forest and Midnight supplied the expected background colours. |
+| Icon position | The star rendered before and after the label and before and after the value in separate runs. |
+| Grid and Cards | Both produced 3 columns at 1280 px, 2 at 820 px and 1 at about 390 px. Scroll width matched client width in all six checks. |
+| Custom CSS | Existing 11 px padding overrode 18 px visual padding. The ACF player retained its video ID. |
+| Reset | After saving, all visual values were cleared. Cards, Price's star and the original custom CSS remained. |
+| Restoration | The complete module record matched its pre-test snapshot, including order, assignment and empty editor lock. Guests saw Price, Version and Video, including the zero price. Members stayed hidden. |
+
+The responsive test used Chrome and Cassiopeia on the demo site. Fixed columns can make a sidebar video impractically small even when there is no overflow. No Joomla 5.4 run or video playback test was performed.
+
+## Automated checks for 0.4.0
+
 Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php` and `node --test tests/rows.test.cjs`. The fixtures cover palette defaults, CSS precedence, numeric limits, class names, responsive column definitions, icon placement, reset isolation and the earlier row and rendering cases.
 
 # Version 0.3.0 verification
