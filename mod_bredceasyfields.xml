@@ -4,7 +4,7 @@
     <author>BREDC Extensions</author>
     <copyright>Copyright (C) 2026 BREDC Extensions</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>0.5.0</version>
+    <version>0.6.0</version>
     <description>MOD_BREDCEASYFIELDS_DESC</description>
     <namespace path="src">Bredc\Module\EasyFields</namespace>
     <scriptfile>script.php</scriptfile>
@@ -35,6 +35,11 @@
                             key_field="id" value_field="field_label">
                             <option value="0">JSELECT</option>
                         </field>
+                        <field name="row_status" type="list" label="MOD_BREDCEASYFIELDS_STATUS" default="active" filter="cmd">
+                            <option value="active">MOD_BREDCEASYFIELDS_ACTIVE</option>
+                            <option value="paused">MOD_BREDCEASYFIELDS_PAUSED</option>
+                        </field>
+                        <field name="preview_value" type="text" filter="string" maxlength="160" label="MOD_BREDCEASYFIELDS_PREVIEW_VALUE" />
                         <field name="custom_label" type="text" label="MOD_BREDCEASYFIELDS_ROW_CUSTOM_LABEL" filter="string" />
                         <field name="label_mode" type="list" label="MOD_BREDCEASYFIELDS_ROW_LABEL_MODE" filter="string" default="inherit">
                             <option value="inherit">MOD_BREDCEASYFIELDS_ROW_LABEL_MODE_INHERIT</option>

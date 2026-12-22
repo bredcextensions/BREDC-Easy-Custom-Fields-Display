@@ -8,7 +8,7 @@ use Bredc\Module\EasyFields\Site\Helper\Design;
 $visual = Design::styles($params);
 if (isset($app) && method_exists($app, 'getDocument')) {
     $app->getDocument()->getWebAssetManager()->registerAndUseStyle(
-        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.5.0']
+        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.6.0']
     );
 }
 

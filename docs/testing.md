@@ -1,3 +1,7 @@
+# Version 0.6.0 verification
+
+The dispatcher fixtures verify paused rows, group inclusion, duplicate precedence and reactivation. The 0.5.0 rendering and row tests remain part of the release checks.
+
 # Version 0.5.0 verification
 
 The PHP fixtures cover all five layouts, access-filtered comparisons, disabled rules, All and Any, empty and numeric zero values, list selections, alignment, headings, width, responsive span limits and decoration. Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php`. Run `node --test tests/rows.test.cjs` for row ordering and reset checks. Release packaging also checks JavaScript syntax.

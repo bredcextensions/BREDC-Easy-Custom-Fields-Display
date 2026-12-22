@@ -59,6 +59,10 @@ $app->values['group_ids'] = [7];
 $app->values['display_fields'] = [(object)['field_id'=>5], ['field_id'=>3], ['field_id'=>5]];
 $rows = $get->invoke($d)['rows'];
 assert(array_column($rows,'id') === [5,1,4]);
+$app->values['display_fields'] = [['field_id'=>5,'row_status'=>'paused'], ['field_id'=>5]];
+assert(array_column($get->invoke($d)['rows'],'id') === [1,4]);
+$app->values['display_fields'][0]['row_status']='active';
+assert(array_column($get->invoke($d)['rows'],'id') === [5,1,4]);
 $app->values['display_fields'] = [];
 assert(array_column($get->invoke($d)['rows'],'id') === [1,4,5]);
 foreach (['vertical','horizontal','grid','cards','table'] as $mode) {

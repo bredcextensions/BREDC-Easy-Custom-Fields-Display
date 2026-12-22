@@ -56,7 +56,7 @@
         if (!field || !Number(field.value) || seen.has(field.value)) continue;
         seen.add(field.value);
         const get = key => row.querySelector('[name$="[' + key + ']"]')?.value || '';
-        if (get('on_' + device.value) === 'hide') continue;
+        if (get('row_status') === 'paused' || get('on_' + device.value) === 'hide') continue;
         const heading = get('section_title');
         const line = get('separator');
         if (heading || (line && line !== 'none')) {
@@ -91,7 +91,7 @@
         declarations(item, get('row_css'));
         const show = get('label_mode') === 'show' || (get('label_mode') !== 'hide' && param('show_labels') !== '0');
         const label = make(get('custom_label') || field.selectedOptions[0]?.textContent.split(' — ')[0]);
-        const value = make(get('prefix') + root.dataset.sample + get('suffix'));
+        const value = make(get('prefix') + (get('preview_value') || root.dataset.sample) + get('suffix'));
         if (show) item.append(label);
         item.append(value);
         if (across) {

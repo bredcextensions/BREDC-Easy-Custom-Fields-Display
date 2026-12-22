@@ -6,6 +6,10 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Live preview of a full-width Price field above Version and Video](docs/images/preview50.jpg)
 
+## Version 0.6.0
+
+Filter rows by field, type, ID, heading or label. Expand and collapse the visible options, spot duplicate selections and pause a field without losing its settings. Copy presentation settings between rows and undo the last paste per row. Try realistic sample values in Live preview. [Row management guide](docs/README.md#manage-rows).
+
 ## Version 0.5.0
 
 Show a field by device or by up to two conditions on other accessible article fields. Add headings, separators, custom widths, responsive column spans, alignment, backgrounds and borders. Use **Live preview** for a sample of unsaved styles. [Visibility, layout and preview guide](docs/README.md#visibility-and-conditions).

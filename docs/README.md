@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.5.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.5.0/mod_bredceasyfields-0.5.0.zip) · [Live test results](testing.md)
+[Download the 0.6.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.6.0/mod_bredceasyfields-0.6.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.5.0**  
+> **Editing rows in 0.6.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -24,6 +24,16 @@ Use one module to display a different set of values on each article. For example
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
+
+### Manage rows
+
+Filter the list with a field name, type such as `acf`, ID such as `#2`, section heading or custom label. The count shows visible rows out of all rows. Blank rows stay visible. **Expand all** and **Collapse all** apply to visible rows. Clear the filter before dragging so you can see the full order. Filtering alone never changes the saved selection.
+
+Use **Field options → Row status → Paused** to omit a field while retaining its settings. Choose Active to bring it back. For duplicate IDs the first row wins, even when paused. An explicit pause also overrides a selected group. Pausing affects display only. Accessible source values remain available for conditions on other rows.
+
+Choose **Copy style** on a source and **Paste style** on a target. This transfers width, span, alignment, separator, background, borders and the three CSS boxes. Labels, field IDs, headings, classes, icons, conditions and content stay with their own row. **Undo paste** restores the style immediately before the latest paste on that row, including overwriting any subsequent style edits. The copy and undo history disappear on reload.
+
+Use **Preview sample (editor only)** to try a value such as `49.90`. This plain text is saved in module settings and used in the sample panel only. Leave it blank for the default. Never enter private data.
 
 ### Per-field options
 

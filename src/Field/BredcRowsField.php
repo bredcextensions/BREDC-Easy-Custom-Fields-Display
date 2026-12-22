@@ -17,21 +17,30 @@ final class BredcRowsField extends SubformField
             ->registerAndUseScript(
                 'mod_bredceasyfields.rows',
                 'mod_bredceasyfields/rows.js',
-                ['version' => '0.5.0'],
+                ['version' => '0.6.0'],
                 ['defer' => true]
             );
 
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
         $wa->registerAndUseScript('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.js',
-            ['version' => '0.5.0'], ['defer' => true]);
+            ['version' => '0.6.0'], ['defer' => true]);
         $wa->registerAndUseStyle('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.css',
-            ['version' => '0.5.0']);
+            ['version' => '0.6.0']);
+        $wa->registerAndUseScript('mod_bredceasyfields.manager', 'mod_bredceasyfields/manager.js',
+            ['version' => '0.6.0'], ['defer' => true]);
         $t = static fn ($key) => htmlspecialchars(Text::_('MOD_BREDCEASYFIELDS_' . $key), ENT_QUOTES, 'UTF-8');
 
         return '<div data-bredc-rows="' . $t('OPTIONS') . '" data-rules="' . $t('VISIBILITY')
             . '" data-look="' . $t('APPEARANCE') . '" data-sample="' . $t('SAMPLE_VALUE')
             . '" data-empty="' . $t('NO_ROWS') . '">'
             . '<button type="button" class="btn btn-outline-primary mb-3" data-bredc-open aria-expanded="false" aria-controls="bredc-live">' . $t('PREVIEW') . '</button>'
+            . '<div class="bredc-manager mb-3" data-copy="' . $t('COPY') . '" data-paste="' . $t('PASTE')
+            . '" data-undo="' . $t('UNDO') . '" data-duplicate="' . $t('DUPLICATE')
+            . '" data-paused="' . $t('PAUSED') . '" data-copied="' . $t('COPIED') . '">'
+            . '<input type="search" class="form-control" placeholder="' . $t('SEARCH') . '" aria-label="' . $t('SEARCH') . '">'
+            . '<button type="button" class="btn btn-outline-secondary" data-expand>' . $t('EXPAND') . '</button>'
+            . '<button type="button" class="btn btn-outline-secondary" data-collapse>' . $t('COLLAPSE') . '</button>'
+            . '<small role="status"></small></div>'
             . parent::getInput()
             . '<aside id="bredc-live" hidden aria-label="' . $t('PREVIEW') . '"><header><strong>' . $t('PREVIEW') . '</strong>'
             . '<button type="button" class="btn-close" aria-label="' . $t('DISMISS') . '"></button></header>'

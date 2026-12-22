@@ -78,7 +78,7 @@ final class Dispatcher extends AbstractModuleDispatcher
             }
 
             $options = $selected[$id] ?? [];
-            if (!Rules::matches($options, $sources)) {
+            if (($options['row_status'] ?? '') === 'paused' || !Rules::matches($options, $sources)) {
                 continue;
             }
             $empty = !is_scalar($field->value) || trim((string) $field->value) === '';

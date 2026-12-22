@@ -9,3 +9,9 @@
 #bredc-live small { display:block; margin-top:.75rem; opacity:.85; }
 #bredc-live .bredc-canvas { background:#fff; color:#182235; padding:.6rem; overflow:auto; border-radius:.4rem; }
 #bredc-live .bredc-canvas * { box-sizing:border-box; min-width:0; overflow-wrap:anywhere; }
+.bredc-manager, .bredc-actions {
+    display:flex; align-items:center; flex-wrap:wrap; gap:.5rem;
+}
+.bredc-manager input { flex:1 1 16rem; min-width:0; }
+.bredc-actions { margin-block:.5rem 1rem; }
+[data-bredc-rows] .bredc-filtered { display:none !important; }
