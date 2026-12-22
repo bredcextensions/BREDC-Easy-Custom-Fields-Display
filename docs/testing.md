@@ -2,6 +2,19 @@
 
 Run the existing PHP and Node checks below. Template fixtures cover nesting, escaping, invalid markup, repeated tokens, inaccessible placeholders and preservation of prepared output. An optional local editor fixture runs with Playwright and Chromium using `node tests/editor.cjs`. Set CHROMIUM to a local executable if needed.
 
+## JoomlaDemo.xyz · 22 December 2026
+
+All 23 installer files matched the v0.9.0 tag. GitHub, the local ZIP and the Joomla update feed agreed on SHA-256 `75adbbe9d7827746a78f040d0ca4f12b907e320d7e01fffd9d257a42d0b999ed`. Joomla Extensions Update reported success. The local Chromium executable was unavailable, so the editor interactions below were exercised in connected Chrome on JoomlaDemo.
+
+| Check | Observed result |
+| --- | --- |
+| Layout choice | Eight tiles rendered. Selecting Grid, Tabs and Vertical changed the corresponding Joomla selector. The dark theme exposed poor contrast on unselected tiles. |
+| Duplication | With Video removed from the unsaved form, duplicating Price to Video preserved the custom label and HTML template while selecting ID 4. |
+| Bulk selection | Starting with no rows, selecting all four fields produced IDs 3, 2, 1 and 4 with 244 distinct names for 244 controls. |
+| Format controls | Image showed six image controls, Website showed four link controls, native output hid the format-specific controls and Currency showed decimals, number style and currency. |
+| Article preview | Saving a Price template and loading article 2 showed EUR 0.00 in strong markup, Version Demo-0.1 and an ACF YouTube iframe. Escape returned focus to Article preview. Playback was outside this check. |
+| Restoration | The full module 128 record matched the original, unlocked. A fresh guest request returned HTTP 200, Price (0), Version, Video and the original 11 px padding. Members and the temporary currency template were absent. |
+
 # Version 0.8.0 verification
 
 The PHP fixtures cover formatting, zero, invalid dates, image sizing, escaping, link targets, missing sources, operators, group logic and all three new layouts. Node tests check row actions, reset and transfer validation.

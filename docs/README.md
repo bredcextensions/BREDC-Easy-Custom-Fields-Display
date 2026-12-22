@@ -31,6 +31,8 @@ In the screenshot, Members is restricted. Guests see Price, Version and Video. T
 
 **Formatting and links** shows controls relevant to the chosen format. Switching formats retains earlier settings. Comparison text appears only for operators that use it. Choose Fallback to reveal fallback text. The eight illustrated layout buttons and the standard Display layout selector edit the same setting.
 
+![Currency format showing only the relevant numeric controls](images/smart90.jpg)
+
 **Article preview** loads a real frontend page inside the module editor. Enter a positive article ID and select **Load article**. The page uses saved settings, normal frontend permissions and actual plugin output. Save first to check changes. Menu assignments, publishing, module position and article insertion still apply. If embedding is blocked, use **Open article in new tab**. **Live preview** remains the quick sample for unsaved settings. Escape closes either preview.
 
 **Value HTML template** in Field options controls the contents of the value area. Use exactly one `{value}`, which preserves prepared plugin or formatted output. Include `{prefix}`, `{suffix}`, `{label}` or `{field:2}` where needed. These tokens supply escaped text. Hide the normal label when you put it inside the value. An example follows.
