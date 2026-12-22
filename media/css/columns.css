@@ -37,3 +37,11 @@
 .bredc-group { margin-block: .65rem; }
 .bredc-group > summary { cursor:pointer; font-weight:600; padding-block:.45rem; }
 .bredc-group > h3 { font-size:1.2em; }
+.bredc-accordion > details { border-block-end:1px solid currentColor; padding-block:.55rem; }
+.bredc-accordion > details > summary { font-weight:600; cursor:pointer; }
+.bredc-accordion > details[open] > summary { margin-block-end:.55rem; }
+.bredc-tabs > [role="tablist"] { display:flex; flex-wrap:wrap; gap:.25rem; margin-block-end:.75rem; }
+.bredc-tabs > [role="tablist"] > button { background:transparent; color:inherit; border:0; border-bottom:3px solid transparent; padding:.45rem .75rem; }
+.bredc-tabs > [role="tablist"] > button[aria-selected="true"] { border-bottom-color:currentColor; font-weight:bold; }
+.bredc-tabs > [role="tabpanel"][hidden] { display:none !important; }
+.bredc-fields.bredc-definition dd { margin-inline-start:0; margin-bottom:1rem; }

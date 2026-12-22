@@ -4,6 +4,7 @@ namespace Bredc\Module\EasyFields\Site\Dispatcher;
 defined('_JEXEC') or die;
 
 use Bredc\Module\EasyFields\Site\Helper\Rules;
+use Bredc\Module\EasyFields\Site\Helper\Presentation;
 use Joomla\CMS\Dispatcher\AbstractModuleDispatcher;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 
@@ -93,6 +94,15 @@ final class Dispatcher extends AbstractModuleDispatcher
                     ? htmlspecialchars((string) ($options['fallback'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
                     : '';
             }
+            foreach (['custom_label','prefix','suffix','link_target','link_text','image_alt'] as $key) {
+                if (isset($options[$key])) {
+                    $options[$key] = Presentation::expand($options[$key], $sources);
+                }
+            }
+            if (!$empty) {
+                $copy->value = Presentation::render($sources[$id] ?? null, (string) $field->value, $options);
+            }
+            if (isset($selected[$id])) $selected[$id] = $options;
             $eligible[$id] = $copy;
         }
         $data['fieldOptions'] = $selected;

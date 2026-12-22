@@ -39,6 +39,21 @@
     "row_css": "",
     "label_css": "",
     "value_css": "",
+    "value_format": "native",
+    "decimals": "2",
+    "notation": "dot",
+    "currency": "USD",
+    "date_order": "dmy",
+    "link_target": "",
+    "link_text": "",
+    "link_style": "plain",
+    "new_window": "no",
+    "image_alt": "",
+    "image_width": "",
+    "image_height": "",
+    "image_ratio": "auto",
+    "image_fit": "cover",
+    "image_load": "lazy",
     "on_mobile": "show",
     "on_tablet": "show",
     "on_desktop": "show",
@@ -49,6 +64,14 @@
     "source_2": "0",
     "operator_2": "off",
     "expected_2": "",
+    "join_groups": "all",
+    "match_second": "all",
+    "source_3": "0",
+    "operator_3": "off",
+    "expected_3": "",
+    "source_4": "0",
+    "operator_4": "off",
+    "expected_4": "",
     "group_heading": "",
     "group_display": "fixed",
     "section_title": "",
@@ -63,8 +86,12 @@
     "edge_size": "",
     "edge_radius": ""
 };
+  const additions = {"value_format": "native", "decimals": "2", "notation": "dot", "currency": "USD", "date_order": "dmy", "link_target": "", "link_text": "", "link_style": "plain", "new_window": "no", "image_alt": "", "image_width": "", "image_height": "", "image_ratio": "auto", "image_fit": "cover", "image_load": "lazy", "join_groups": "all", "match_second": "all", "source_3": "0", "operator_3": "off", "expected_3": "", "source_4": "0", "operator_4": "off", "expected_4": ""};
   const invalid = key => { throw Error('Invalid or unavailable setting: ' + key); };
   function plan(controls, data) {
+    if (data && controls.has('value_format') && !Object.keys(additions).some(k => Object.hasOwn(data,k))) {
+      data = {...additions,...data};
+    }
     if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).length !== controls.size) invalid('keys');
     return [...controls].map(([key, el]) => {
       const v = data[key];
@@ -103,13 +130,15 @@
       last = r;
       if (r.row_status === 'paused') return;
       if (['mobile','tablet','desktop'].every(d => r['on_'+d] === 'hide')) warn('Hidden on every device.');
+      if (r.value_format === 'image' && r.image_height && r.image_width && r.image_ratio !== 'auto')
+        warn('Fixed width and height take priority over the image ratio.');
       if (r.empty_mode === 'fallback' && !r.fallback.trim()) warn('Fallback text is empty.');
-      for (const n of [1,2]) {
+      for (const n of [1,2,3,4]) {
         const op = r['operator_'+n], v = r['expected_'+n].trim();
         if (op === 'off') continue;
         if (!Number(r['source_'+n])) warn('Choose source field ' + n + '.');
         if (!['empty','filled'].includes(op) && !v) warn('Enter comparison ' + n + '.');
-        else if (['lt','gt'].includes(op) && !Number.isFinite(Number(v))) warn('Comparison ' + n + ' must be numeric.');
+        else if (['lt','gt','lte','gte'].includes(op) && !Number.isFinite(Number(v))) warn('Comparison ' + n + ' must be numeric.');
       }
     });
     return warnings;

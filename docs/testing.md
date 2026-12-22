@@ -1,3 +1,7 @@
+# Version 0.8.0 verification
+
+The PHP fixtures cover formatting, zero, invalid dates, image sizing, escaping, link targets, missing sources, operators, group logic and all three new layouts. Node tests check row actions, reset and transfer validation.
+
 # Version 0.7.0 verification
 
 The PHP fixtures exercise grouped output in all five layouts with three new presets, escaped headings, responsive fallback and side spacing. Node tests cover transfer validation, invalid options, numeric boundaries, zero comparisons, warnings, row ordering and reset behaviour.

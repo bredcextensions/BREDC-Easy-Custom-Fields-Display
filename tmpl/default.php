@@ -8,7 +8,7 @@ use Bredc\Module\EasyFields\Site\Helper\Design;
 $visual = Design::styles($params);
 if (isset($app) && method_exists($app, 'getDocument')) {
     $app->getDocument()->getWebAssetManager()->registerAndUseStyle(
-        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.7.0']
+        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.8.0']
     );
 }
 
@@ -26,11 +26,19 @@ $style = static function (string $key, string $base = '', array $options = []) u
 $icons = ['info' => 'ⓘ', 'star' => '★', 'tag' => '🏷', 'check' => '✓', 'video' => '▶', 'link' => '↗', 'calendar' => '📅'];
 
 $mode = $params->get('presentation', 'vertical');
-if (!in_array($mode, ['vertical', 'horizontal', 'table', 'cards', 'grid'], true)) {
+if (!in_array($mode, ['vertical', 'horizontal', 'table', 'cards', 'grid','accordion','tabs','definition'], true)) {
     $mode = 'vertical';
 }
 
 $table = $mode === 'table';
+$accordion = $mode === 'accordion';
+$definition = $mode === 'definition';
+$tabs = $mode === 'tabs';
+if ($tabs && isset($app) && method_exists($app, 'getDocument')) {
+    $app->getDocument()->getWebAssetManager()->registerAndUseScript(
+        'mod_bredceasyfields.tabs', 'mod_bredceasyfields/tabs.js', ['version'=>'0.8.0'], ['defer'=>true]
+    );
+}
 $labels = (bool) $params->get('show_labels', 1);
 $container = match ($mode) {
     'grid', 'cards' => 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;',
@@ -55,10 +63,10 @@ $valueStyle = match ($mode) {
     'table' => 'padding:.5rem;',
     default => '',
 };
-$outer = $table ? 'table' : 'div';
-$row = $table ? 'tr' : 'div';
-$label = $table ? 'th' : 'div';
-$value = $table ? 'td' : 'div';
+$outer = $table ? 'table' : ($definition ? 'dl' : 'div');
+$row = $table ? 'tr' : ($accordion ? 'details' : 'div');
+$label = $table ? 'th' : ($definition ? 'dt' : ($accordion ? 'summary' : ($tabs ? 'span' : 'div')));
+$value = $table ? 'td' : ($definition ? 'dd' : 'div');
 // Split only after eligibility checks. Each group owns a complete table or grid.
 $segments = [];
 foreach ($rows as $item) {
@@ -75,6 +83,7 @@ foreach ($rows as $item) {
         static fn ($d) => ($settings['on_' . $d] ?? '') === 'hide');
 }
 foreach ($segments as $segment) :
+    $accordionName = $accordion ? uniqid('bredc-') : '';
     $wrapper = '';
     if ($segment['title'] !== '') {
         $fold = in_array($segment['display'], ['open','closed'], true);
@@ -98,6 +107,8 @@ foreach ($segments as $segment) :
             'hide' => false,
             default => $labels,
         };
+        $hiddenTerm = $definition && !$show;
+        $show = $show || $accordion || $tabs || $definition;
         $caption = trim((string) ($options['custom_label'] ?? ''));
         $classes = preg_grep('/^[a-zA-Z_-][a-zA-Z0-9_-]*$/', preg_split('/\s+/', trim($options['row_class'] ?? '')));
         $extra = $classes ? ' ' . implode(' ', $classes) : '';
@@ -111,7 +122,7 @@ foreach ($segments as $segment) :
         $before = $icon === '' ? '' : $icon . ' ';
         $after = $icon === '' ? '' : ' ' . $icon;
         ?>
-        <?php if ($heading !== '' || $line) : ?>
+        <?php if (!$accordion && !$definition && !$tabs && ($heading !== '' || $line)) : ?>
             <<?= $row ?> class="bredc-section<?= $visibility ?>">
                 <?= $table ? '<td colspan="2">' : '' ?>
                 <?php if ($line) : ?><hr style="border-top-style:<?= $separator ?>"><?php endif; ?>
@@ -119,16 +130,20 @@ foreach ($segments as $segment) :
                 <?= $table ? '</td>' : '' ?>
             </<?= $row ?>>
         <?php endif; ?>
-        <<?= $row ?> class="bredc-row bredc-field-<?= (int) $field->id ?><?= $escape($extra) ?><?= $visibility ?>"<?= $style('row_css', $rowStyle . $decoration, $options) ?>>
+        <<?= $row ?> <?= $accordion ? 'name="' . $accordionName . '" ' : '' ?>class="bredc-row bredc-field-<?= (int) $field->id ?><?= $escape($extra) ?><?= $visibility ?>"<?= $style('row_css', $rowStyle . $decoration, $options) ?>>
             <?php $options['__alignment'] = $alignment; ?>
             <?php if ($show) : ?>
-                <<?= $label ?><?= $table ? ' scope="row"' : '' ?> class="bredc-label"<?= $style('label_css', $labelStyle . $labelWidth, $options) ?>><?php
+                <<?= $label ?><?= $table ? ' scope="row"' : '' ?> class="bredc-label<?= $hiddenTerm ? ' visually-hidden' : '' ?>"<?= $style('label_css', $labelStyle . $labelWidth, $options) ?>><?php
                     echo $position === 'before_label' ? $before : '';
                     echo $escape($caption !== '' ? $caption : Text::_($field->label ?: $field->title));
                     echo $position === 'after_label' ? $after : '';
                 ?></<?= $label ?>>
             <?php endif; ?>
             <<?= $value ?><?= $table && !$show ? ' colspan="2"' : '' ?> class="bredc-value"<?= $style('value_css', $valueStyle, $options) ?>><?php
+                if ($accordion || $definition || $tabs) {
+                    if ($line) echo '<hr style="border-top-style:' . $separator . '">';
+                    if ($heading !== '') echo '<h3>' . $escape($heading) . '</h3>';
+                }
                 // Only plugin-prepared markup (or an already escaped fallback) is HTML.
                 echo $position === 'before_value' ? $before : '';
                 if (trim((string) $field->value) !== '') {

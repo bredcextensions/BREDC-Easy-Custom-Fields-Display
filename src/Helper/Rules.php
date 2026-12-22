@@ -7,8 +7,19 @@ final class Rules
 {
     public static function matches(array $options, array $sources): bool
     {
+        $groups = [];
+        foreach ([1,3] as $start) {
+            $result = self::group($options,$sources,$start);
+            if ($result !== null) $groups[] = $result;
+        }
+        return !$groups || (($options['join_groups'] ?? 'all') === 'any'
+            ? in_array(true,$groups,true) : !in_array(false,$groups,true));
+    }
+
+    private static function group(array $options, array $sources, int $start): ?bool
+    {
         $checks = [];
-        foreach ([1, 2] as $n) {
+        foreach ([$start, $start+1] as $n) {
             $op = $options['operator_' . $n] ?? 'off';
             if ($op === 'off' || $op === '') {
                 continue;
@@ -37,12 +48,17 @@ final class Rules
                 'eq' => in_array($expected, $values, true),
                 'ne' => $values && !in_array($expected, $values, true),
                 'contains' => $expected !== '' && array_filter($values, static fn ($v) => str_contains($v, $expected)),
+                'starts' => $expected !== '' && array_filter($values, static fn ($v) => str_starts_with($v, $expected)),
+                'ends' => $expected !== '' && array_filter($values, static fn ($v) => str_ends_with($v, $expected)),
+                'excludes' => $values && $expected !== '' && !array_filter($values, static fn ($v) => str_contains($v, $expected)),
+                'gte','lte' => is_numeric($expected) && array_filter($values, static fn ($v) =>
+                    is_numeric($v) && ($op === 'gte' ? $v >= $expected : $v <= $expected)),
                 'gt', 'lt' => is_numeric($expected) && array_filter($values, static fn ($v) =>
                     is_numeric($v) && ($op === 'gt' ? $v > $expected : $v < $expected)),
                 default => false,
             };
         }
-        return !$checks || (($options['match_rules'] ?? 'all') === 'any'
+        return !$checks ? null : (($options[$start === 1 ? 'match_rules' : 'match_second'] ?? 'all') === 'any'
             ? in_array(true, $checks, true) : !in_array(false, $checks, true));
     }
 

@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.7.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.7.0/mod_bredceasyfields-0.7.0.zip) · [Live test results](testing.md)
+[Download the 0.8.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.8.0/mod_bredceasyfields-0.8.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.7.0**  
+> **Editing rows in 0.8.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -86,18 +86,34 @@ Expand **Field options** below a field selector. To customise a field included t
 
 Replacement text is only available to viewers who may access the field. It cannot reveal a restricted field. Prefixes and suffixes also apply to replacement text. Plain text is escaped. Joomla field plugins supply the formatted value, including ACF Video. Use a text field for a price and leave affixes blank for a video embed.
 
+### Formatting and links
+
+Open **Formatting and links** on an individual row. Choose **Joomla / plugin output** for formatted HTML, ACF Video and other plugin embeds. Other formats use the original scalar value. Unsupported input falls back to prepared output. Verify the actual rendering on the article. The sample preview does not evaluate these formats or simulate interactive layouts.
+
+| Format | Input and controls |
+| --- | --- |
+| Number, Currency, Percentage | Use a numeric value with a decimal point. Select 0–6 decimal places and a thousands separator style. Currency places a code or symbol before the value. Percentage appends % without multiplying by 100. |
+| Date | Use YYYY-MM-DD or a timestamp starting with that date. Choose day, month or year first. The stored calendar date is preserved. |
+| Website, Email, Telephone | Use an absolute HTTP(S) URL, email address or telephone number. Leave the destination blank to use the raw value or enter a destination override. Set the link text, button style and optional new tab for websites. Button appearance follows your template's Bootstrap styles. |
+| Image | Use a local image path, a Joomla media value with imagefile or an HTTP(S) image URL. Add alt text, dimensions in pixels, ratio, Cover or Contain and Lazy or Eager loading. Leave height blank to use the ratio with a fixed width. |
+
+**Placeholders.** In a custom label, prefix, suffix, link text, destination or alternative text, use `{field:1}` for field ID 1. For example, enter `Price for {field:1}` on the Price row. Values are inserted once as plain text. Missing, restricted and non-scalar sources become empty. A field can supply a value without appearing as a row. Use Joomla access levels to protect private data.
+
 ### Visibility and conditions
 
 Expand **Visibility & conditions** on an individual row. Mobile is below 768 px, tablet is 768–991 px, and desktop begins at 992 px. Choose Show or Hide independently. Device hiding uses CSS. Hidden content can still be in the HTML. Use Joomla access levels for private content.
 
-Set up to two conditions. Each uses a source field on the current article, an operator and, where needed, a comparison value. Choose **All enabled conditions** to require both or **Any enabled condition** to accept either. Disabled conditions are ignored. The source need not be displayed. A missing, inapplicable or inaccessible source fails its test, including negative and empty tests. Rules use original field values before presentation overrides. They do not depend on the order of rows.
+Set up to four conditions. Conditions 1 and 2 form the first group. Under **Condition group 2**, configure conditions 3 and 4, then choose All or Any within the pair and between enabled groups. A group with no active tests is ignored. For example, show Video when Price is at least zero AND Version starts with Demo, OR when a separate featured flag equals 1.
+
+Each condition uses a source field on the current article, an operator and, where needed, a comparison value. Choose **All enabled conditions** to require both or **Any enabled condition** to accept either. Disabled conditions are ignored. The source need not be displayed. A missing, inapplicable or inaccessible source fails its test, including negative and empty tests. Rules use original field values before presentation overrides. They do not depend on the order of rows.
 
 | Operator | Behaviour |
 | --- | --- |
 | Equals / Does not equal | Case-sensitive, trimmed text. Multiple selections match if any equals the target. Does not equal requires a nonempty selection with no match. |
 | Contains | Case-sensitive substring with a nonempty comparison. |
 | Is empty / Is not empty | No comparison needed. Zero counts as a value. |
-| Greater than / Less than | Both sides must be numeric. Use a decimal point. |
+| Starts with / Ends with / Does not contain | Case-sensitive text. An empty source does not pass a negative test. |
+| Greater than / Less than (including equality options) | Both sides must be numeric. Use a decimal point. |
 
 **Example** — Show Video when Price equals `0` and Version contains `Demo`. Set both conditions on the Video row and select All. Use the stored list option value rather than the displayed label. No matching row means no heading or separator for that row.
 
@@ -128,8 +144,14 @@ In this example, **Members** appears in the editor because the row is selected. 
 | Vertical | A narrow sidebar with labels above values |
 | Horizontal | Short labels beside values, wrapping on narrow screens |
 | Table | Comparing specifications with row headings |
+| Accordion | Expand each field with its summary. Browsers supporting named details keep one open per group. |
+| Tabs | Select a label or use Left, Right, Home and End. Without JavaScript all visible rows remain readable. |
+| Definition list | Semantic terms and descriptions. Hidden labels remain available to screen readers. |
+
 | Cards | Separating each field with a padded border |
 | Grid | Responsive columns without card borders |
+
+Accordion and Tabs require labels for navigation and show them even when the label switch is off. Each named group has its own controls.
 
 **Show field labels** affects every row in this module. The standard **Advanced → Layout** option selects a template override independently.
 

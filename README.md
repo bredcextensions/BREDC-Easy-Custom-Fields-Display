@@ -6,6 +6,10 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Plum, Sand and Slate presets and independent spacing controls](docs/images/palette70.jpg)
 
+## Version 0.8.0
+
+[Format field values](docs/README.md#formatting-and-links) as dates, numbers, currency, percentages, links, buttons or images. Insert accessible values into captions with `{field:2}`. Combine two pairs of conditions and choose Accordion, Tabs or Definition list alongside the five existing layouts. Existing rows keep Joomla and plugin output by default.
+
 ## Version 0.7.0
 
 [Transfer settings and reuse field templates](docs/README.md#settings-and-field-templates), reset a single field with confirmation and check for conflicts as you edit. Add collapsible groups, select Plum, Sand or Slate, adjust spacing on each side and set different text sizes for phones, tablets and desktops.

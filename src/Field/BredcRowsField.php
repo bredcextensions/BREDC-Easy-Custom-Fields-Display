@@ -17,22 +17,22 @@ final class BredcRowsField extends SubformField
             ->registerAndUseScript(
                 'mod_bredceasyfields.rows',
                 'mod_bredceasyfields/rows.js',
-                ['version' => '0.7.0'],
+                ['version' => '0.8.0'],
                 ['defer' => true]
             );
 
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
         $wa->registerAndUseScript('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.js',
-            ['version' => '0.7.0'], ['defer' => true]);
+            ['version' => '0.8.0'], ['defer' => true]);
         $wa->registerAndUseStyle('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.css',
-            ['version' => '0.7.0']);
+            ['version' => '0.8.0']);
         $wa->registerAndUseScript('mod_bredceasyfields.manager', 'mod_bredceasyfields/manager.js',
-            ['version' => '0.7.0'], ['defer' => true]);
+            ['version' => '0.8.0'], ['defer' => true]);
         $wa->registerAndUseScript('mod_bredceasyfields.transfer', 'mod_bredceasyfields/transfer.js',
-            ['version' => '0.7.0'], ['defer' => true]);
+            ['version' => '0.8.0'], ['defer' => true]);
         $t = static fn ($key) => htmlspecialchars(Text::_('MOD_BREDCEASYFIELDS_' . $key), ENT_QUOTES, 'UTF-8');
 
-        return '<div data-bredc-rows="' . $t('OPTIONS') . '" data-rules="' . $t('VISIBILITY')
+        return '<div data-bredc-rows="' . $t('OPTIONS') . '" data-format="' . $t('V8_FORMAT') . '" data-more="' . $t('V8_MORE') . '" data-rules="' . $t('VISIBILITY')
             . '" data-look="' . $t('APPEARANCE') . '" data-sample="' . $t('SAMPLE_VALUE')
             . '" data-empty="' . $t('NO_ROWS') . '">'
             . '<button type="button" class="btn btn-outline-primary mb-3" data-bredc-open aria-expanded="false" aria-controls="bredc-live">' . $t('PREVIEW') . '</button>'

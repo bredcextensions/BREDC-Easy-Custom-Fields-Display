@@ -4,7 +4,7 @@
     <author>BREDC Extensions</author>
     <copyright>Copyright (C) 2026 BREDC Extensions</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
     <description>MOD_BREDCEASYFIELDS_DESC</description>
     <namespace path="src">Bredc\Module\EasyFields</namespace>
     <scriptfile>script.php</scriptfile>
@@ -68,6 +68,67 @@
                         <field name="row_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_ROW_CSS" filter="string" rows="2" />
                         <field name="label_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_LABEL_CSS" filter="string" rows="2" />
                         <field name="value_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_VALUE_CSS" filter="string" rows="2" />
+                        <field name="value_format" type="list" label="MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT" filter="string" default="native">
+                            <option value="native">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_NATIVE</option>
+                            <option value="number">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_NUMBER</option>
+                            <option value="money">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_MONEY</option>
+                            <option value="percent">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_PERCENT</option>
+                            <option value="date">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_DATE</option>
+                            <option value="url">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_URL</option>
+                            <option value="email">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_EMAIL</option>
+                            <option value="phone">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_PHONE</option>
+                            <option value="image">MOD_BREDCEASYFIELDS_V8_VALUE_FORMAT_IMAGE</option>
+                        </field>
+                        <field name="decimals" type="list" label="MOD_BREDCEASYFIELDS_V8_DECIMALS" filter="string" default="2">
+                            <option value="2">MOD_BREDCEASYFIELDS_V8_DECIMALS_2</option>
+                            <option value="0">MOD_BREDCEASYFIELDS_V8_DECIMALS_0</option>
+                            <option value="1">MOD_BREDCEASYFIELDS_V8_DECIMALS_1</option>
+                            <option value="3">MOD_BREDCEASYFIELDS_V8_DECIMALS_3</option>
+                            <option value="4">MOD_BREDCEASYFIELDS_V8_DECIMALS_4</option>
+                            <option value="5">MOD_BREDCEASYFIELDS_V8_DECIMALS_5</option>
+                            <option value="6">MOD_BREDCEASYFIELDS_V8_DECIMALS_6</option>
+                        </field>
+                        <field name="notation" type="list" label="MOD_BREDCEASYFIELDS_V8_NOTATION" filter="string" default="dot">
+                            <option value="dot">MOD_BREDCEASYFIELDS_V8_NOTATION_DOT</option>
+                            <option value="comma">MOD_BREDCEASYFIELDS_V8_NOTATION_COMMA</option>
+                        </field>
+                        <field name="currency" type="text" label="MOD_BREDCEASYFIELDS_V8_CURRENCY" filter="string" default="USD" maxlength="12" />
+                        <field name="date_order" type="list" label="MOD_BREDCEASYFIELDS_V8_DATE_ORDER" filter="string" default="dmy">
+                            <option value="dmy">MOD_BREDCEASYFIELDS_V8_DATE_ORDER_DMY</option>
+                            <option value="mdy">MOD_BREDCEASYFIELDS_V8_DATE_ORDER_MDY</option>
+                            <option value="iso">MOD_BREDCEASYFIELDS_V8_DATE_ORDER_ISO</option>
+                        </field>
+                        <field name="link_target" type="text" label="MOD_BREDCEASYFIELDS_V8_LINK_TARGET" filter="string"  />
+                        <field name="link_text" type="text" label="MOD_BREDCEASYFIELDS_V8_LINK_TEXT" filter="string"  />
+                        <field name="link_style" type="list" label="MOD_BREDCEASYFIELDS_V8_LINK_STYLE" filter="string" default="plain">
+                            <option value="plain">MOD_BREDCEASYFIELDS_V8_LINK_STYLE_PLAIN</option>
+                            <option value="primary">MOD_BREDCEASYFIELDS_V8_LINK_STYLE_PRIMARY</option>
+                            <option value="secondary">MOD_BREDCEASYFIELDS_V8_LINK_STYLE_SECONDARY</option>
+                            <option value="outline-primary">MOD_BREDCEASYFIELDS_V8_LINK_STYLE_OUTLINE_PRIMARY</option>
+                            <option value="success">MOD_BREDCEASYFIELDS_V8_LINK_STYLE_SUCCESS</option>
+                        </field>
+                        <field name="new_window" type="list" label="MOD_BREDCEASYFIELDS_V8_NEW_WINDOW" filter="string" default="no">
+                            <option value="no">MOD_BREDCEASYFIELDS_V8_NEW_WINDOW_NO</option>
+                            <option value="yes">MOD_BREDCEASYFIELDS_V8_NEW_WINDOW_YES</option>
+                        </field>
+                        <field name="image_alt" type="text" label="MOD_BREDCEASYFIELDS_V8_IMAGE_ALT" filter="string"  />
+                        <field name="image_width" type="number" label="MOD_BREDCEASYFIELDS_V8_IMAGE_WIDTH" filter="string" min="1" max="4096" />
+                        <field name="image_height" type="number" label="MOD_BREDCEASYFIELDS_V8_IMAGE_HEIGHT" filter="string" min="1" max="4096" />
+                        <field name="image_ratio" type="list" label="MOD_BREDCEASYFIELDS_V8_IMAGE_RATIO" filter="string" default="auto">
+                            <option value="auto">MOD_BREDCEASYFIELDS_V8_IMAGE_RATIO_AUTO</option>
+                            <option value="1/1">MOD_BREDCEASYFIELDS_V8_IMAGE_RATIO_1_1</option>
+                            <option value="4/3">MOD_BREDCEASYFIELDS_V8_IMAGE_RATIO_4_3</option>
+                            <option value="16/9">MOD_BREDCEASYFIELDS_V8_IMAGE_RATIO_16_9</option>
+                            <option value="3/2">MOD_BREDCEASYFIELDS_V8_IMAGE_RATIO_3_2</option>
+                        </field>
+                        <field name="image_fit" type="list" label="MOD_BREDCEASYFIELDS_V8_IMAGE_FIT" filter="string" default="cover">
+                            <option value="cover">MOD_BREDCEASYFIELDS_V8_IMAGE_FIT_COVER</option>
+                            <option value="contain">MOD_BREDCEASYFIELDS_V8_IMAGE_FIT_CONTAIN</option>
+                        </field>
+                        <field name="image_load" type="list" label="MOD_BREDCEASYFIELDS_V8_IMAGE_LOAD" filter="string" default="lazy">
+                            <option value="lazy">MOD_BREDCEASYFIELDS_V8_IMAGE_LOAD_LAZY</option>
+                            <option value="eager">MOD_BREDCEASYFIELDS_V8_IMAGE_LOAD_EAGER</option>
+                        </field>
                         <field name="on_mobile" type="list" label="MOD_BREDCEASYFIELDS_ON_MOBILE" filter="string" default="show">
                             <option value="show">MOD_BREDCEASYFIELDS_ON_MOBILE_SHOW</option>
                             <option value="hide">MOD_BREDCEASYFIELDS_ON_MOBILE_HIDE</option>
@@ -90,6 +151,11 @@
                             <option value="eq">MOD_BREDCEASYFIELDS_OPERATOR_1_EQ</option>
                             <option value="ne">MOD_BREDCEASYFIELDS_OPERATOR_1_NE</option>
                             <option value="contains">MOD_BREDCEASYFIELDS_OPERATOR_1_CONTAINS</option>
+                            <option value="gte">MOD_BREDCEASYFIELDS_V8_OP_GTE</option>
+                            <option value="lte">MOD_BREDCEASYFIELDS_V8_OP_LTE</option>
+                            <option value="starts">MOD_BREDCEASYFIELDS_V8_OP_STARTS</option>
+                            <option value="ends">MOD_BREDCEASYFIELDS_V8_OP_ENDS</option>
+                            <option value="excludes">MOD_BREDCEASYFIELDS_V8_OP_EXCLUDES</option>
                             <option value="empty">MOD_BREDCEASYFIELDS_OPERATOR_1_EMPTY</option>
                             <option value="filled">MOD_BREDCEASYFIELDS_OPERATOR_1_FILLED</option>
                             <option value="gt">MOD_BREDCEASYFIELDS_OPERATOR_1_GT</option>
@@ -102,12 +168,59 @@
                             <option value="eq">MOD_BREDCEASYFIELDS_OPERATOR_2_EQ</option>
                             <option value="ne">MOD_BREDCEASYFIELDS_OPERATOR_2_NE</option>
                             <option value="contains">MOD_BREDCEASYFIELDS_OPERATOR_2_CONTAINS</option>
+                            <option value="gte">MOD_BREDCEASYFIELDS_V8_OP_GTE</option>
+                            <option value="lte">MOD_BREDCEASYFIELDS_V8_OP_LTE</option>
+                            <option value="starts">MOD_BREDCEASYFIELDS_V8_OP_STARTS</option>
+                            <option value="ends">MOD_BREDCEASYFIELDS_V8_OP_ENDS</option>
+                            <option value="excludes">MOD_BREDCEASYFIELDS_V8_OP_EXCLUDES</option>
                             <option value="empty">MOD_BREDCEASYFIELDS_OPERATOR_2_EMPTY</option>
                             <option value="filled">MOD_BREDCEASYFIELDS_OPERATOR_2_FILLED</option>
                             <option value="gt">MOD_BREDCEASYFIELDS_OPERATOR_2_GT</option>
                             <option value="lt">MOD_BREDCEASYFIELDS_OPERATOR_2_LT</option>
                         </field>
                         <field name="expected_2" type="text" label="MOD_BREDCEASYFIELDS_EXPECTED_2" filter="string" />
+                        <field name="join_groups" type="list" label="MOD_BREDCEASYFIELDS_V8_JOIN_GROUPS" filter="string" default="all">
+                            <option value="all">MOD_BREDCEASYFIELDS_V8_JOIN_GROUPS_ALL</option>
+                            <option value="any">MOD_BREDCEASYFIELDS_V8_JOIN_GROUPS_ANY</option>
+                        </field>
+                        <field name="match_second" type="list" label="MOD_BREDCEASYFIELDS_V8_MATCH_SECOND" filter="string" default="all">
+                            <option value="all">MOD_BREDCEASYFIELDS_V8_MATCH_SECOND_ALL</option>
+                            <option value="any">MOD_BREDCEASYFIELDS_V8_MATCH_SECOND_ANY</option>
+                        </field>
+                        <field name="source_3" type="sql" label="MOD_BREDCEASYFIELDS_V8_SOURCE3" filter="integer" query="SELECT id, CONCAT(title, ' — ', CASE WHEN type LIKE 'acf%' THEN 'ACF' WHEN type IN ('calendar','checkboxes','color','editor','imagelist','integer','list','media','radio','repeatable','sql','subform','text','textarea','url','user','usergrouplist') THEN 'Joomla' ELSE 'Plugin' END, ' (', type, ') #', id) AS field_label FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title" key_field="id" value_field="field_label"><option value="0">JSELECT</option></field>
+                        <field name="operator_3" type="list" label="MOD_BREDCEASYFIELDS_V8_OPERATOR3" filter="string" default="off">
+                            <option value="off">MOD_BREDCEASYFIELDS_OPERATOR_1_OFF</option>
+                            <option value="eq">MOD_BREDCEASYFIELDS_OPERATOR_1_EQ</option>
+                            <option value="ne">MOD_BREDCEASYFIELDS_OPERATOR_1_NE</option>
+                            <option value="contains">MOD_BREDCEASYFIELDS_OPERATOR_1_CONTAINS</option>
+                            <option value="gte">MOD_BREDCEASYFIELDS_V8_OP_GTE</option>
+                            <option value="lte">MOD_BREDCEASYFIELDS_V8_OP_LTE</option>
+                            <option value="starts">MOD_BREDCEASYFIELDS_V8_OP_STARTS</option>
+                            <option value="ends">MOD_BREDCEASYFIELDS_V8_OP_ENDS</option>
+                            <option value="excludes">MOD_BREDCEASYFIELDS_V8_OP_EXCLUDES</option>
+                            <option value="empty">MOD_BREDCEASYFIELDS_OPERATOR_1_EMPTY</option>
+                            <option value="filled">MOD_BREDCEASYFIELDS_OPERATOR_1_FILLED</option>
+                            <option value="gt">MOD_BREDCEASYFIELDS_OPERATOR_1_GT</option>
+                            <option value="lt">MOD_BREDCEASYFIELDS_OPERATOR_1_LT</option>
+                        </field>
+                        <field name="expected_3" type="text" label="MOD_BREDCEASYFIELDS_V8_EXPECTED3" filter="string" />
+                        <field name="source_4" type="sql" label="MOD_BREDCEASYFIELDS_V8_SOURCE4" filter="integer" query="SELECT id, CONCAT(title, ' — ', CASE WHEN type LIKE 'acf%' THEN 'ACF' WHEN type IN ('calendar','checkboxes','color','editor','imagelist','integer','list','media','radio','repeatable','sql','subform','text','textarea','url','user','usergrouplist') THEN 'Joomla' ELSE 'Plugin' END, ' (', type, ') #', id) AS field_label FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title" key_field="id" value_field="field_label"><option value="0">JSELECT</option></field>
+                        <field name="operator_4" type="list" label="MOD_BREDCEASYFIELDS_V8_OPERATOR4" filter="string" default="off">
+                            <option value="off">MOD_BREDCEASYFIELDS_OPERATOR_2_OFF</option>
+                            <option value="eq">MOD_BREDCEASYFIELDS_OPERATOR_2_EQ</option>
+                            <option value="ne">MOD_BREDCEASYFIELDS_OPERATOR_2_NE</option>
+                            <option value="contains">MOD_BREDCEASYFIELDS_OPERATOR_2_CONTAINS</option>
+                            <option value="gte">MOD_BREDCEASYFIELDS_V8_OP_GTE</option>
+                            <option value="lte">MOD_BREDCEASYFIELDS_V8_OP_LTE</option>
+                            <option value="starts">MOD_BREDCEASYFIELDS_V8_OP_STARTS</option>
+                            <option value="ends">MOD_BREDCEASYFIELDS_V8_OP_ENDS</option>
+                            <option value="excludes">MOD_BREDCEASYFIELDS_V8_OP_EXCLUDES</option>
+                            <option value="empty">MOD_BREDCEASYFIELDS_OPERATOR_2_EMPTY</option>
+                            <option value="filled">MOD_BREDCEASYFIELDS_OPERATOR_2_FILLED</option>
+                            <option value="gt">MOD_BREDCEASYFIELDS_OPERATOR_2_GT</option>
+                            <option value="lt">MOD_BREDCEASYFIELDS_OPERATOR_2_LT</option>
+                        </field>
+                        <field name="expected_4" type="text" label="MOD_BREDCEASYFIELDS_V8_EXPECTED4" filter="string" />
                         <field name="group_heading" type="text" label="MOD_BREDCEASYFIELDS_BAND" filter="string" />
                         <field name="group_display" type="list" default="fixed" filter="cmd" label="MOD_BREDCEASYFIELDS_BAND_MODE">
                             <option value="fixed">MOD_BREDCEASYFIELDS_FIXED</option>
@@ -168,6 +281,9 @@
                     query="SELECT id, title FROM #__fields_groups WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
                     key_field="id" value_field="title" multiple="true" layout="joomla.form.field.list-fancy-select" filter="int_array" />
                 <field name="presentation" type="list" label="MOD_BREDCEASYFIELDS_DISPLAY" default="vertical">
+                    <option value="accordion">MOD_BREDCEASYFIELDS_V8_LAYOUT_ACCORDION</option>
+                    <option value="tabs">MOD_BREDCEASYFIELDS_V8_LAYOUT_TABS</option>
+                    <option value="definition">MOD_BREDCEASYFIELDS_V8_LAYOUT_DEFINITION</option>
                     <option value="vertical">MOD_BREDCEASYFIELDS_VERTICAL</option>
                     <option value="horizontal">MOD_BREDCEASYFIELDS_HORIZONTAL</option>
                     <option value="table">MOD_BREDCEASYFIELDS_TABLE</option>

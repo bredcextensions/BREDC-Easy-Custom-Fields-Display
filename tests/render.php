@@ -9,6 +9,7 @@ if (ini_get('zend.assertions') != 1) {
 define('_JEXEC',1);
 require __DIR__ . '/../src/Helper/Design.php';
 require __DIR__ . '/../src/Helper/Rules.php';
+require __DIR__ . '/../src/Helper/Presentation.php';
 require __DIR__ . '/../script.php';
 $legacy = (object) [
     'field_ids' => ['3','2','1','4'],
@@ -217,6 +218,39 @@ foreach (['plum'=>'#faf5ff','sand'=>'#fff7e6','slate'=>'#152c32'] as $preset=>$c
             assert(str_contains($html,$needle),$needle);
         assert(!str_contains($html,'999px'));
     }
+}
+$render = [\Bredc\Module\EasyFields\Site\Helper\Presentation::class,'render'];
+$match = [\Bredc\Module\EasyFields\Site\Helper\Rules::class,'matches'];
+$expand = [\Bredc\Module\EasyFields\Site\Helper\Presentation::class,'expand'];
+assert($expand('{field:1}/{field:3}/{field:4}',[1=>'0',4=>'<b>OK</b>'])==='0//OK');
+foreach ([
+    ['money','0','USD 0.00'],['percent','12.345','12.35%'],['number','1200','1,200.00'],
+    ['date','2024-02-29 00:00:00','29.02.2024'],['date','2025-02-29','original'],
+    ['email','test@example.org','mailto:test@example.org'],['phone','+47 123 456','tel:+47123456'],
+    ['url','https://example.org','href="https://example.org"'],['url','javascript:alert(1)','original'],
+    ['image','images/a.jpg','loading="lazy"'],['image','{"imagefile":"images/a.webp#joomlaImage://a"}','src="images/a.webp"'],
+    ['image','data:text/html,abc','original'],['native','0','original']
+] as [$kind,$raw,$expected]) assert(str_contains($render($raw,'original',['value_format'=>$kind]),$expected),$kind);
+assert($render('1234.56','',['value_format'=>'money','notation'=>'comma','currency'=>'EUR'])==='EUR 1 234,56');
+$link=$render('0','',['value_format'=>'url','link_target'=>'https://example.org','link_text'=>'<Go>','link_style'=>'primary','new_window'=>'yes']);
+foreach (['btn-primary','&lt;Go&gt;','noopener noreferrer'] as $part) assert(str_contains($link,$part));
+$image=$render('images/a.jpg','',['value_format'=>'image','image_alt'=>'"Hi','image_width'=>'320','image_height'=>'180','image_ratio'=>'16/9','image_fit'=>'contain','image_load'=>'eager']);
+foreach (['&quot;Hi','width:320px','height:180px','aspect-ratio:16/9','object-fit:contain','loading="eager"'] as $part) assert(str_contains($image,$part));
+foreach (['starts'=>'De','ends'=>'mo','excludes'=>'abc','gte'=>'0','lte'=>'0'] as $op=>$want) {
+    $rule=['operator_3'=>$op,'source_3'=>1,'expected_3'=>$want];
+    assert($match($rule,[1=>$want==='0'?'0':'Demo']));
+    assert(!$match($rule,[]));
+}
+$conditions=['source_1'=>1,'operator_1'=>'filled','source_2'=>2,'operator_2'=>'empty','source_3'=>1,'operator_3'=>'gte','expected_3'=>'0','source_4'=>2,'operator_4'=>'filled'];
+assert(!$match($conditions,[1=>0,2=>'']));
+assert($match($conditions+['match_second'=>'any'],[1=>0,2=>'']));
+assert($match($conditions+['join_groups'=>'any'],[1=>0,2=>'']));
+foreach (['accordion'=>'<summary class="bredc-label','tabs'=>'bredc-tabs','definition'=>'<dt class="bredc-label'] as $layout=>$needle) {
+    $params->values['presentation']=$layout;
+    ob_start();
+    require __DIR__ . '/../tmpl/default.php';
+    $html=ob_get_clean();
+    assert(str_contains($html,$needle),$layout);
 }
 echo "Fixture tests passed\n";
 }
