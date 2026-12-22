@@ -1,3 +1,7 @@
+# Version 0.4.0 verification
+
+Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php` and `node --test tests/rows.test.cjs`. The fixtures cover palette defaults, CSS precedence, numeric limits, class names, responsive column definitions, icon placement, reset isolation and the earlier row and rendering cases.
+
 # Version 0.3.0 verification
 
 On 22 December 2026, JoomlaDemo.xyz discovered 0.3.0 through the registered update site. Joomla’s **Extensions → Update** screen upgraded only BREDC Easy Custom Fields Display from 0.2.3. Manage Extensions then showed 0.3.0. A new check returned no pending update. Allow the XML cache to refresh after publication.

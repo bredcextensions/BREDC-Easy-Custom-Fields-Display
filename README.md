@@ -6,7 +6,9 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Joomla drag-and-drop field selection with ACF Video](docs/images/fields.jpg)
 
-## Version 0.3.0
+## Version 0.4.0
+
+Choose Paper, Ocean, Forest or Midnight in **Design**, or leave the template defaults unchanged. Set colours, spacing, borders and responsive columns, then tune **Text & icons**. Reset clears these visual overrides without deleting custom CSS or field choices. [Design guide](docs/README.md#5-style-this-module)
 
 Expand **Field options** in an individual row to override the label and its visibility, add an icon, prefix or suffix, choose what happens when a value is empty, and customise the row, label and value with CSS. Leave the options unchanged to inherit the existing settings. [See examples](docs/README.md#per-field-options).
 

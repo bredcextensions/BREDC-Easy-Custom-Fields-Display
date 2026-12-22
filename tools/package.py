@@ -27,7 +27,7 @@ with ZipFile(archive, 'w') as package:
         for file in sorted(path.rglob('*')) if path.is_dir() else [path]:
             if file.is_dir():
                 continue
-            if file.is_symlink() or file.suffix not in {'.php', '.xml', '.js', '.ini', '.txt', ''}:
+            if file.is_symlink() or file.suffix not in {'.php', '.xml', '.js', '.css', '.ini', '.txt', ''}:
                 raise ValueError(file)
             info = ZipInfo(file.as_posix())
             info.external_attr = 0o100644 << 16

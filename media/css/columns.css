@@ -1,0 +1,10 @@
+.bredc-fields.bredc-responsive {
+    --bredc-current: var(--bredc-mobile);
+}
+@media (min-width: 768px) {
+    .bredc-fields.bredc-responsive { --bredc-current: var(--bredc-tablet); }
+}
+@media (min-width: 992px) {
+    .bredc-fields.bredc-responsive { --bredc-current: var(--bredc-desktop); }
+}
+.bredc-responsive .bredc-value :is(img, iframe, video) { max-width: 100%; }

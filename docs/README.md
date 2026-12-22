@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.3.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.3.0/mod_bredceasyfields-0.3.0.zip) · [Live test results](testing.md)
+[Download the 0.4.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.4.0/mod_bredceasyfields-0.4.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.3.0**  
+> **Editing rows in 0.4.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -70,6 +70,32 @@ For inline placement, use a position your template does not render, such as `bre
 Use the same tag in other articles. If a sidebar and an inline copy appear together, check the module position.
 
 ## 5. Style this module
+
+Open **Design** for the module container and columns. Open **Text & icons** for typography. These settings apply to the current module instance. Existing installations use the template defaults until you choose a preset or set individual controls.
+
+### Design
+
+| Preset | Appearance |
+| --- | --- |
+| Template defaults | Keep the template and layout styling |
+| Paper | White surface with slate text |
+| Ocean | Pale blue surface with dark blue labels |
+| Forest | Soft green surface with evergreen labels |
+| Midnight | Dark navy surface with pale labels and gold icons |
+
+Choose a background colour, padding and margin, then set the border style, width, colour and corner radius. Sizes are whole pixels. Leave a control blank to inherit its default. Set padding or margin to zero to remove it. Choose a visible border style as well as a width. Use **None** to remove a preset border.
+
+For **Grid** and **Cards**, select Automatic or 1–6 columns at each viewport width. Mobile is below 768 px, tablet is 768–991 px and desktop starts at 992 px. Try 1, 2 and 3 for a wide article or 1 at every size for a narrow sidebar. Gap controls the space between items. Automatic fits columns to the space available.
+
+### Text and icons
+
+Set the label and value colours, sizes, weights and alignment independently. Start and End follow the text direction. Pick an icon in the row's **Field options** first. Its colour, size and position apply across the module. Place icons before or after labels or values. A hidden label moves its icon to the same side of the value.
+
+### Reset and custom CSS
+
+**Reset visual settings** clears both design tabs in the open form. Save to apply or close without saving to cancel. Field order, layout, per-field options and custom CSS stay intact. If a style remains after reset, check your custom CSS and template.
+
+The layout sets the starting styles. A preset supplies defaults, explicit controls override them, and the module's custom CSS and individual field CSS apply last, in that order. For example, existing Container CSS of `padding: 11px;` overrides the Padding box. Clear that declaration to let the visual control set padding.
 
 ![Custom CSS tab with separate declaration examples for the container, labels and values](images/styles.jpg)
 

@@ -4,7 +4,7 @@
     <author>BREDC Extensions</author>
     <copyright>Copyright (C) 2026 BREDC Extensions</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>0.3.0</version>
+    <version>0.4.0</version>
     <description>MOD_BREDCEASYFIELDS_DESC</description>
     <namespace path="src">Bredc\Module\EasyFields</namespace>
     <scriptfile>script.php</scriptfile>
@@ -21,6 +21,7 @@
     </updateservers>
     <media destination="mod_bredceasyfields" folder="media">
         <folder>js</folder>
+        <folder>css</folder>
     </media>
     <config>
         <fields name="params">
@@ -79,6 +80,107 @@
                     <option value="1">JYES</option>
                 </field>
                 <field name="insert" type="note" description="MOD_BREDCEASYFIELDS_INSERT" />
+            </fieldset>
+            <fieldset name="visual" label="MOD_BREDCEASYFIELDS_DESIGN_TAB">
+                <field name="design_preset" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_PRESET" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_PRESET_</option>
+                    <option value="paper">MOD_BREDCEASYFIELDS_DESIGN_PRESET_PAPER</option>
+                    <option value="ocean">MOD_BREDCEASYFIELDS_DESIGN_PRESET_OCEAN</option>
+                    <option value="forest">MOD_BREDCEASYFIELDS_DESIGN_PRESET_FOREST</option>
+                    <option value="midnight">MOD_BREDCEASYFIELDS_DESIGN_PRESET_MIDNIGHT</option>
+                </field>
+                <field name="reset_visual" type="DesignReset" addfieldprefix="Bredc\Module\EasyFields\Site\Field" label="MOD_BREDCEASYFIELDS_DESIGN_RESET" filter="unset" />
+                <field name="heading_box" type="note" label="MOD_BREDCEASYFIELDS_DESIGN_BOX" />
+                <field name="design_background" type="color" label="MOD_BREDCEASYFIELDS_DESIGN_BACKGROUND" filter="string" format="hex" />
+                <field name="design_padding" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_PADDING" filter="string" min="0" max="200" step="1" />
+                <field name="design_margin" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_MARGIN" filter="string" min="0" max="200" step="1" />
+                <field name="design_border_style" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE_</option>
+                    <option value="none">MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE_NONE</option>
+                    <option value="solid">MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE_SOLID</option>
+                    <option value="dashed">MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE_DASHED</option>
+                    <option value="dotted">MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE_DOTTED</option>
+                    <option value="double">MOD_BREDCEASYFIELDS_DESIGN_BORDER_STYLE_DOUBLE</option>
+                </field>
+                <field name="design_border_width" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_BORDER_WIDTH" filter="string" min="0" max="20" step="1" />
+                <field name="design_border_color" type="color" label="MOD_BREDCEASYFIELDS_DESIGN_BORDER_COLOR" filter="string" format="hex" />
+                <field name="design_radius" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_RADIUS" filter="string" min="0" max="200" step="1" />
+                <field name="heading_columns" type="note" label="MOD_BREDCEASYFIELDS_DESIGN_COLUMNS" />
+                <field name="design_mobile" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_MOBILE" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_</option>
+                    <option value="1">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_1</option>
+                    <option value="2">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_2</option>
+                    <option value="3">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_3</option>
+                    <option value="4">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_4</option>
+                    <option value="5">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_5</option>
+                    <option value="6">MOD_BREDCEASYFIELDS_DESIGN_MOBILE_6</option>
+                </field>
+                <field name="design_tablet" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_TABLET" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_TABLET_</option>
+                    <option value="1">MOD_BREDCEASYFIELDS_DESIGN_TABLET_1</option>
+                    <option value="2">MOD_BREDCEASYFIELDS_DESIGN_TABLET_2</option>
+                    <option value="3">MOD_BREDCEASYFIELDS_DESIGN_TABLET_3</option>
+                    <option value="4">MOD_BREDCEASYFIELDS_DESIGN_TABLET_4</option>
+                    <option value="5">MOD_BREDCEASYFIELDS_DESIGN_TABLET_5</option>
+                    <option value="6">MOD_BREDCEASYFIELDS_DESIGN_TABLET_6</option>
+                </field>
+                <field name="design_desktop" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_DESKTOP" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_</option>
+                    <option value="1">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_1</option>
+                    <option value="2">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_2</option>
+                    <option value="3">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_3</option>
+                    <option value="4">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_4</option>
+                    <option value="5">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_5</option>
+                    <option value="6">MOD_BREDCEASYFIELDS_DESIGN_DESKTOP_6</option>
+                </field>
+                <field name="design_gap" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_GAP" filter="string" min="0" max="100" step="1" />
+            </fieldset>
+            <fieldset name="typography" label="MOD_BREDCEASYFIELDS_DESIGN_TYPE">
+                <field name="heading_label" type="note" label="MOD_BREDCEASYFIELDS_DESIGN_LABEL" />
+                <field name="design_label_color" type="color" label="MOD_BREDCEASYFIELDS_DESIGN_LABEL_COLOR" filter="string" format="hex" />
+                <field name="design_label_size" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_LABEL_SIZE" filter="string" min="0" max="120" step="1" />
+                <field name="design_label_weight" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_</option>
+                    <option value="300">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_300</option>
+                    <option value="400">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_400</option>
+                    <option value="500">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_500</option>
+                    <option value="600">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_600</option>
+                    <option value="700">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_700</option>
+                    <option value="800">MOD_BREDCEASYFIELDS_DESIGN_LABEL_WEIGHT_800</option>
+                </field>
+                <field name="design_label_align" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_LABEL_ALIGN" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_LABEL_ALIGN_</option>
+                    <option value="start">MOD_BREDCEASYFIELDS_DESIGN_LABEL_ALIGN_START</option>
+                    <option value="center">MOD_BREDCEASYFIELDS_DESIGN_LABEL_ALIGN_CENTER</option>
+                    <option value="end">MOD_BREDCEASYFIELDS_DESIGN_LABEL_ALIGN_END</option>
+                </field>
+                <field name="heading_value" type="note" label="MOD_BREDCEASYFIELDS_DESIGN_VALUE" />
+                <field name="design_value_color" type="color" label="MOD_BREDCEASYFIELDS_DESIGN_VALUE_COLOR" filter="string" format="hex" />
+                <field name="design_value_size" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_VALUE_SIZE" filter="string" min="0" max="120" step="1" />
+                <field name="design_value_weight" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_</option>
+                    <option value="300">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_300</option>
+                    <option value="400">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_400</option>
+                    <option value="500">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_500</option>
+                    <option value="600">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_600</option>
+                    <option value="700">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_700</option>
+                    <option value="800">MOD_BREDCEASYFIELDS_DESIGN_VALUE_WEIGHT_800</option>
+                </field>
+                <field name="design_value_align" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_VALUE_ALIGN" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_VALUE_ALIGN_</option>
+                    <option value="start">MOD_BREDCEASYFIELDS_DESIGN_VALUE_ALIGN_START</option>
+                    <option value="center">MOD_BREDCEASYFIELDS_DESIGN_VALUE_ALIGN_CENTER</option>
+                    <option value="end">MOD_BREDCEASYFIELDS_DESIGN_VALUE_ALIGN_END</option>
+                </field>
+                <field name="heading_icon" type="note" label="MOD_BREDCEASYFIELDS_DESIGN_ICON" />
+                <field name="design_icon_color" type="color" label="MOD_BREDCEASYFIELDS_DESIGN_ICON_COLOR" filter="string" format="hex" />
+                <field name="design_icon_size" type="number" label="MOD_BREDCEASYFIELDS_DESIGN_ICON_SIZE" filter="string" min="0" max="120" step="1" />
+                <field name="design_icon_position" type="list" label="MOD_BREDCEASYFIELDS_DESIGN_ICON_POSITION" filter="string">
+                    <option value="">MOD_BREDCEASYFIELDS_DESIGN_ICON_POSITION_</option>
+                    <option value="after_label">MOD_BREDCEASYFIELDS_DESIGN_ICON_POSITION_AFTER_LABEL</option>
+                    <option value="before_value">MOD_BREDCEASYFIELDS_DESIGN_ICON_POSITION_BEFORE_VALUE</option>
+                    <option value="after_value">MOD_BREDCEASYFIELDS_DESIGN_ICON_POSITION_AFTER_VALUE</option>
+                </field>
             </fieldset>
             <fieldset name="styling" label="MOD_BREDCEASYFIELDS_CSS">
                 <field name="help" type="note" description="MOD_BREDCEASYFIELDS_HELP" />

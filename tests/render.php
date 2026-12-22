@@ -7,6 +7,7 @@ if (ini_get('zend.assertions') != 1) {
     throw new RuntimeException('Run with -d zend.assertions=1');
 }
 define('_JEXEC',1);
+require __DIR__ . '/../src/Helper/Design.php';
 require __DIR__ . '/../script.php';
 $legacy = (object) [
     'field_ids' => ['3','2','1','4'],
@@ -106,5 +107,47 @@ $params->values['display_fields'] = [['field_id'=>2,'empty_mode'=>'keep']];
 assert($get->invoke($d)['rows'][0]->value === '');
 $params->values['display_fields'] = [['field_id'=>2,'empty_mode'=>'hide']];
 assert($get->invoke($d) === false);
+$params->values['display_fields'] = [['field_id'=>1,'icon'=>'star','custom_label'=>'Cost','value_css'=>'color:green;']];
+$params->values['show_labels'] = 1;
+$params->values['presentation'] = 'grid';
+$params->values['container_css'] = 'padding:11px;';
+$params->values['value_css'] = 'color:red;';
+foreach (['ocean','forest','paper','midnight'] as $preset) {
+    $params->values['design_preset'] = $preset;
+    $styles = Bredc\Module\EasyFields\Site\Helper\Design::styles($params);
+    assert(str_contains($styles['container_css'], 'background-color:#'));
+    assert(str_contains($styles['label_css'], 'font-weight:600'));
+}
+foreach (['desktop'=>'3','tablet'=>'2','mobile'=>'1','gap'=>'8','padding'=>'24','margin'=>'0',
+          'border_style'=>'dashed','border_width'=>'2','border_color'=>'#123456','radius'=>'14',
+          'icon_color'=>'#135','icon_size'=>'22','label_align'=>'end','value_weight'=>'700',
+          'value_size'=>'17','value_align'=>'center','label_size'=>'19','label_weight'=>'500'] as $k=>$v) {
+    $params->values['design_'.$k]=$v;
+}
+$layout = $get->invoke($d);
+$rows = $layout['rows'];
+$fieldOptions = $layout['fieldOptions'];
+foreach (['before_label','after_label','before_value','after_value'] as $pos) {
+    $params->values['design_icon_position'] = $pos;
+    ob_start();
+    require __DIR__ . '/../tmpl/default.php';
+    $html = ob_get_clean();
+    foreach (['padding:24px;', 'margin:0px;', 'border-style:dashed;', 'border-width:2px;',
+        'border-color:#123456;', 'border-radius:14px;', 'gap:8px;', 'color:#135;',
+        'font-size:22px;', 'text-align:end;', 'font-weight:700;', 'font-size:17px;',
+        'font-size:19px;', 'font-weight:500;', 'text-align:center;', 'color:red;color:green;',
+        '--bredc-desktop:repeat(3', '--bredc-tablet:repeat(2', '--bredc-mobile:repeat(1'] as $expect) {
+        assert(str_contains($html,$expect),$expect);
+    }
+    assert(strpos($html,'padding:11px') > strpos($html,'padding:24px'));
+    $visible = trim(preg_replace('/\s+/', ' ', strip_tags($html)));
+    assert($visible === ['before_label'=>'★ Cost 0','after_label'=>'Cost ★ 0',
+        'before_value'=>'Cost ★ 0','after_value'=>'Cost 0 ★'][$pos],$visible);
+    assert((strpos($html,'★') < strpos($html,'bredc-value')) === str_ends_with($pos,'label'));
+}
+$params->values = ['design_margin'=>'-1','design_label_color'=>'red;display:none',
+    'design_border_style'=>'invalid','design_icon_size'=>'999','design_preset'=>'junk'];
+$styles = Bredc\Module\EasyFields\Site\Helper\Design::styles($params);
+assert($styles['container_css'] === '' && $styles['label_css'] === '' && $styles['icon_css'] === '');
 echo "Fixture tests passed\n";
 }

@@ -57,3 +57,17 @@ test('remove, re-add, reorder and submit keep distinct Joomla controls', () => {
   changed();
   verify([4]);
 });
+
+test('visual reset leaves field options and advanced CSS untouched', () => {
+  const controls = ['design_preset', 'design_margin', 'design_label_color', 'container_css',
+    'display_fields][display_fields0][label_css'].map(key => ({
+    name: 'jform[params][' + key + ']', value: 'saved', closest: () => null, dispatchEvent() {},
+  }));
+  let reset;
+  const button = { closest: () => ({querySelectorAll: () => controls}), addEventListener: (_, fn) => {reset=fn;} };
+  vm.runInNewContext(fs.readFileSync('media/js/design.js', 'utf8'), {
+    document: {querySelectorAll: () => [button]}, Event: class {},
+  });
+  reset();
+  assert.deepEqual(controls.map(el => el.value), ['', '', '', 'saved', 'saved']);
+});
