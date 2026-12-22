@@ -1,3 +1,7 @@
+# Version 0.3.0 verification
+
+Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php` and `node --test tests/rows.test.cjs`. The fixtures cover the five layouts, label overrides, first-row precedence, text escaping, affixes, icons, CSS precedence, classes, zero and empty values, plugin markup, access filtering and row renumbering with a custom caption.
+
 # Joomla 0.2.3 verification
 
 On 22 December 2026, JoomlaDemo.xyz successfully installed the public release over 0.2.2. Manage Extensions showed the enabled site module at 0.2.3. The installer includes LICENSE and NOTICE.txt.

@@ -1,4 +1,4 @@
-// Joomla can reuse a surviving index when a non-final row is removed.
+// Keep every option with its field through remove, insert and drag operations.
 (() => {
   'use strict';
 
@@ -7,21 +7,29 @@
     root.dataset.bredcBound = '1';
 
     function renumber() {
-      // Read live controls in visual order. Template contents remain untouched.
-      const fields = root.querySelectorAll('select[name$="[field_id]"]');
-      fields.forEach((field, index) => {
+      root.querySelectorAll('select[name$="[field_id]"]').forEach((field, index) => {
         const row = field.closest('.subform-repeatable-group');
-        if (!row || !/\[display_fields\d+\]\[field_id\]$/.test(field.name)) return;
+        if (!row) return;
         const group = 'display_fields' + index;
-        const oldId = field.id;
-        const newId = oldId.replace(/display_fields\d+(?=__field_id$)/, group);
-        field.name = field.name.replace(/display_fields\d+(?=\]\[field_id\]$)/, group);
         row.dataset.group = group;
-        if (oldId && oldId !== newId) {
-          field.id = newId;
-          row.querySelectorAll('label[for]').forEach(label => {
-            if (label.htmlFor === oldId) label.htmlFor = newId;
-          });
+        const rename = text => text.replace(/display_fields\d+(?=__|\])/, group);
+        row.querySelectorAll('[name], [id], label[for], [aria-describedby], [aria-labelledby]').forEach(el => {
+          for (const attr of ['name', 'id', 'for', 'aria-describedby', 'aria-labelledby']) {
+            const before = el.getAttribute(attr);
+            if (before && rename(before) !== before) el.setAttribute(attr, rename(before));
+          }
+        });
+
+        if (!row.querySelector('details.bredc-options')) {
+          const controls = [...row.querySelectorAll('.control-group')].filter(el => !el.contains(field));
+          if (!controls.length) return;
+          const details = document.createElement('details');
+          details.className = 'bredc-options mb-3';
+          const summary = document.createElement('summary');
+          summary.className = 'mb-2 fw-semibold';
+          summary.textContent = root.dataset.bredcRows;
+          details.append(summary, ...controls);
+          row.append(details);
         }
       });
     }

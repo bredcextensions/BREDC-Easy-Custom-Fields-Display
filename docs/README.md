@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.2.3 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.2.3/mod_bredceasyfields-0.2.3.zip) · [Live test results](testing.md)
+[Download the 0.3.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.3.0/mod_bredceasyfields-0.3.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.2.2**  
+> **Editing rows in 0.3.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -24,6 +24,22 @@ Use one module to display a different set of values on each article. For example
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
+
+### Per-field options
+
+Expand **Field options** below a field selector. To customise a field included through a group, add it as an individual row. Only the first individual row for a field applies. It appears once, even when selected in a group too.
+
+| Setting | How to use it |
+| --- | --- |
+| Custom label | Enter a replacement such as **Monthly price**. Leave blank for the Joomla label. |
+| Label visibility | Inherit the module setting or force Show or Hide on this row. |
+| Prefix and suffix | Add plain text around the value. For example, use **€** and **/month** to display **€0/month**. |
+| Icon | Choose None, Information, Star, Tag, Check mark, Video, Link or Calendar. The decorative icon appears before the label or before the value when the label is hidden. |
+| When empty | Hide the field by default, keep its row empty, or show replacement text such as **On request**. A zero counts as a value. |
+| Row CSS classes | Enter space-separated names such as `price highlighted` without dots. |
+| Row, label and value CSS | Enter declarations such as `font-weight: 700;`. Row-specific rules follow the layout and module styles. |
+
+Replacement text is only available to viewers who may access the field. It cannot reveal a restricted field. Prefixes and suffixes also apply to replacement text. Plain text is escaped. Joomla field plugins supply the formatted value, including ACF Video. Use a text field for a price and leave affixes blank for a video embed.
 
 ## 3. Choose a display layout
 
@@ -91,4 +107,4 @@ For media queries or hover styles, use your template stylesheet. Target a specif
 
 ## 6. Receive updates
 
-Install 0.2.3 manually once to register the update site. Keep **BREDC Easy Custom Fields Display** enabled under **System → Update → Update Sites**. For subsequent versions open **System → Update → Extensions**, check for updates, select the module and click **Update**. A current installation should have no pending update. Allow outbound HTTPS to GitHub, its raw content host and its release asset host.
+If you have 0.2.2 or earlier, install the latest ZIP once. Version 0.2.3 and later register the update site. Keep **BREDC Easy Custom Fields Display** enabled under **System → Update → Update Sites**. For subsequent versions open **System → Update → Extensions**, check for updates, select the module and click **Update**. A current installation should have no pending update. Allow outbound HTTPS to GitHub, its raw content host and its release asset host.

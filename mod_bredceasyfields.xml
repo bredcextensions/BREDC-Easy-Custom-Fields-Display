@@ -4,7 +4,7 @@
     <author>BREDC Extensions</author>
     <copyright>Copyright (C) 2026 BREDC Extensions</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>0.2.3</version>
+    <version>0.3.0</version>
     <description>MOD_BREDCEASYFIELDS_DESC</description>
     <namespace path="src">Bredc\Module\EasyFields</namespace>
     <scriptfile>script.php</scriptfile>
@@ -27,13 +27,41 @@
             <fieldset name="basic">
                 <field name="display_fields" type="BredcRows" addfieldprefix="Bredc\Module\EasyFields\Site\Field" label="MOD_BREDCEASYFIELDS_ORDER"
                     description="MOD_BREDCEASYFIELDS_ORDER_DESC" multiple="true" buttons="add,remove,move"
-                    layout="joomla.form.field.subform.repeatable-table">
+                    layout="joomla.form.field.subform.repeatable">
                     <form>
                         <field name="field_id" type="sql" label="MOD_BREDCEASYFIELDS_FIELD" filter="integer"
                             query="SELECT id, CONCAT(title, ' — ', CASE WHEN type LIKE 'acf%' THEN 'ACF' WHEN type IN ('calendar','checkboxes','color','editor','imagelist','integer','list','media','radio','repeatable','sql','subform','text','textarea','url','user','usergrouplist') THEN 'Joomla' ELSE 'Plugin' END, ' (', type, ') #', id) AS field_label FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
                             key_field="id" value_field="field_label">
                             <option value="0">JSELECT</option>
                         </field>
+                        <field name="custom_label" type="text" label="MOD_BREDCEASYFIELDS_ROW_CUSTOM_LABEL" filter="string" />
+                        <field name="label_mode" type="list" label="MOD_BREDCEASYFIELDS_ROW_LABEL_MODE" filter="string" default="inherit">
+                            <option value="inherit">MOD_BREDCEASYFIELDS_ROW_LABEL_MODE_INHERIT</option>
+                            <option value="show">MOD_BREDCEASYFIELDS_ROW_LABEL_MODE_SHOW</option>
+                            <option value="hide">MOD_BREDCEASYFIELDS_ROW_LABEL_MODE_HIDE</option>
+                        </field>
+                        <field name="prefix" type="text" label="MOD_BREDCEASYFIELDS_ROW_PREFIX" filter="string" />
+                        <field name="suffix" type="text" label="MOD_BREDCEASYFIELDS_ROW_SUFFIX" filter="string" />
+                        <field name="icon" type="list" label="MOD_BREDCEASYFIELDS_ROW_ICON" filter="string" default="none">
+                            <option value="none">MOD_BREDCEASYFIELDS_ROW_ICON_NONE</option>
+                            <option value="info">MOD_BREDCEASYFIELDS_ROW_ICON_INFO</option>
+                            <option value="star">MOD_BREDCEASYFIELDS_ROW_ICON_STAR</option>
+                            <option value="tag">MOD_BREDCEASYFIELDS_ROW_ICON_TAG</option>
+                            <option value="check">MOD_BREDCEASYFIELDS_ROW_ICON_CHECK</option>
+                            <option value="video">MOD_BREDCEASYFIELDS_ROW_ICON_VIDEO</option>
+                            <option value="link">MOD_BREDCEASYFIELDS_ROW_ICON_LINK</option>
+                            <option value="calendar">MOD_BREDCEASYFIELDS_ROW_ICON_CALENDAR</option>
+                        </field>
+                        <field name="empty_mode" type="list" label="MOD_BREDCEASYFIELDS_ROW_EMPTY_MODE" filter="string" default="hide">
+                            <option value="hide">MOD_BREDCEASYFIELDS_ROW_EMPTY_MODE_HIDE</option>
+                            <option value="fallback">MOD_BREDCEASYFIELDS_ROW_EMPTY_MODE_FALLBACK</option>
+                            <option value="keep">MOD_BREDCEASYFIELDS_ROW_EMPTY_MODE_KEEP</option>
+                        </field>
+                        <field name="fallback" type="text" label="MOD_BREDCEASYFIELDS_ROW_FALLBACK" filter="string" />
+                        <field name="row_class" type="text" label="MOD_BREDCEASYFIELDS_ROW_ROW_CLASS" filter="string" />
+                        <field name="row_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_ROW_CSS" filter="string" rows="2" />
+                        <field name="label_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_LABEL_CSS" filter="string" rows="2" />
+                        <field name="value_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_VALUE_CSS" filter="string" rows="2" />
                     </form>
                 </field>
                 <field name="group_ids" type="sql" label="MOD_BREDCEASYFIELDS_GROUPS"

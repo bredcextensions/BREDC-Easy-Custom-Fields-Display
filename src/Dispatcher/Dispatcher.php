@@ -19,7 +19,7 @@ final class Dispatcher extends AbstractModuleDispatcher
         foreach ((array) $data['params']->get('display_fields', []) as $entry) {
             $key = (int) (((array) $entry)['field_id'] ?? 0);
             if ($key > 0) {
-                $selected[$key] = true;
+                $selected[$key] ??= (array) $entry;
             }
         }
 
@@ -62,13 +62,28 @@ final class Dispatcher extends AbstractModuleDispatcher
 
         $eligible = [];
         foreach ($fields as $field) {
-            if ((isset($selected[(int) $field->id])
-                || in_array((int) ($field->group_id ?? 0), $groups, true))
-                && in_array((int) $field->access, $levels)
-                && is_scalar($field->value) && trim((string) $field->value) !== '') {
-                $eligible[(int) $field->id] = $field;
+            $id = (int) $field->id;
+            if ((!isset($selected[$id]) && !in_array((int) ($field->group_id ?? 0), $groups, true))
+                || !in_array((int) $field->access, $levels)) {
+                continue;
             }
+
+            $options = $selected[$id] ?? [];
+            $empty = !is_scalar($field->value) || trim((string) $field->value) === '';
+            if ($empty && !in_array($options['empty_mode'] ?? 'hide', ['fallback', 'keep'], true)) {
+                continue;
+            }
+
+            // FieldsHelper may share objects across modules. Keep overrides local.
+            $copy = clone $field;
+            if ($empty) {
+                $copy->value = $options['empty_mode'] === 'fallback'
+                    ? htmlspecialchars((string) ($options['fallback'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+                    : '';
+            }
+            $eligible[$id] = $copy;
         }
+        $data['fieldOptions'] = $selected;
 
         // Keep the first occurrence of each explicit row, then append group fields.
         $rows = array_replace(array_intersect_key($selected, $eligible), $eligible);

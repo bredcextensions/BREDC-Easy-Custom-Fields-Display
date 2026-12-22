@@ -6,10 +6,16 @@ const fs = require('node:fs');
 test('remove, re-add, reorder and submit keep distinct Joomla controls', () => {
   const make = (n, value) => {
     const id = 'jform_params__display_fields__display_fields' + n + '__field_id';
-    const label = { htmlFor: id };
-    const row = { dataset: {}, querySelectorAll: () => [label] };
-    return { id, value, label, row, closest: () => row,
-      name: 'jform[params][display_fields][display_fields' + n + '][field_id]' };
+    const element = attrs => Object.assign(attrs, {
+      getAttribute(key) { return this[key]; },
+      setAttribute(key, val) { this[key] = val; },
+    });
+    const label = element({ for: id });
+    const name = 'jform[params][display_fields][display_fields' + n + '][field_id]';
+    const option = element({ name: name.replace('field_id','custom_label'), value: 'Caption ' + value });
+    const row = { dataset: {}, querySelector: () => true, querySelectorAll: () => [field, label, option] };
+    const field = element({ id, name, value, label, row, option, closest: () => row });
+    return field;
   };
   const fields = [3, 2, 1, 4].map((v, i) => make(i, v));
   let changed, submit;
@@ -27,7 +33,9 @@ test('remove, re-add, reorder and submit keep distinct Joomla controls', () => {
     fields.forEach((f, i) => {
       assert.equal(f.id, make(i).id);
       assert.equal(f.name, make(i).name);
-      assert.equal(f.label.htmlFor, f.id);
+      assert.equal(f.label.for, f.id);
+      assert.equal(f.option.name, make(i).option.name);
+      assert.equal(f.option.value, 'Caption ' + f.value);
       assert.equal(f.row.dataset.group, 'display_fields' + i);
     });
   };

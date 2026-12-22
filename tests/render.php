@@ -73,5 +73,38 @@ foreach (['vertical','horizontal','grid','cards','table'] as $mode) {
         assert(str_contains($html, '<th scope="row"') === ($mode === 'table' && (bool) $labels));
     }
 }
+$params->values['group_ids'] = [];
+$params->values['display_fields'] = [
+    (object) ['field_id'=>1, 'custom_label'=>'Cost & tax', 'label_mode'=>'show',
+        'prefix'=>'<USD>', 'suffix'=>'/item', 'icon'=>'star', 'row_class'=>'sale tier-1 bad!',
+        'row_css'=>'padding:3px;', 'label_css'=>'color:blue;', 'value_css'=>'font-weight:700;'],
+    ['field_id'=>2, 'empty_mode'=>'fallback', 'fallback'=>'<TBC>', 'icon'=>'check', 'label_mode'=>'hide'],
+    ['field_id'=>3, 'empty_mode'=>'fallback', 'fallback'=>'never show'],
+    ['field_id'=>5, 'label_mode'=>'hide', 'row_css'=>'<style>', 'prefix'=>'Before'],
+    ['field_id'=>1, 'custom_label'=>'Duplicate'],
+];
+foreach (['vertical','horizontal','table','cards','grid'] as $mode) {
+    $params->values['presentation'] = $mode;
+    $params->values['show_labels'] = 0;
+    $layout = $get->invoke($d);
+    $rows = $layout['rows'];
+    $fieldOptions = $layout['fieldOptions'];
+    assert(array_column($rows, 'id') === [1,2,5]);
+    ob_start();
+    require __DIR__ . '/../tmpl/default.php';
+    $html = ob_get_clean();
+    foreach (['sale tier-1','padding:3px;', 'color:red;color:blue;', 'font-weight:700;',
+              'Cost &amp; tax','&lt;USD&gt;0/item', '★', '✓', '&lt;TBC&gt;', 'Before<b>OK</b>'] as $expected) {
+        assert(str_contains($html, $expected), $expected);
+    }
+    foreach (['bad!', '<style>', '<TBC>', 'Duplicate', 'never show', 'private'] as $forbidden) {
+        assert(!str_contains($html, $forbidden));
+    }
+    assert(substr_count($html,'class="bredc-label"') === 1);
+}
+$params->values['display_fields'] = [['field_id'=>2,'empty_mode'=>'keep']];
+assert($get->invoke($d)['rows'][0]->value === '');
+$params->values['display_fields'] = [['field_id'=>2,'empty_mode'=>'hide']];
+assert($get->invoke($d) === false);
 echo "Fixture tests passed\n";
 }

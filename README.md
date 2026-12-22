@@ -6,13 +6,15 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Joomla drag-and-drop field selection with ACF Video](docs/images/fields.jpg)
 
-## Version 0.2.3
+## Version 0.3.0
 
-Install 0.2.3 once over any older version to register the [Joomla update site](https://raw.githubusercontent.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/main/updates.xml). For future releases use **System → Update → Extensions → Check for Updates**. See [release packaging and verification](docs/releases.md).
+Expand **Field options** in an individual row to override the label and its visibility, add an icon, prefix or suffix, choose what happens when a value is empty, and customise the row, label and value with CSS. Leave the options unchanged to inherit the existing settings. [See examples](docs/README.md#per-field-options).
+
+Use Joomla’s extension updater from 0.2.3 onward. Install the current release ZIP over 0.2.2 or earlier to register the [Joomla update site](https://raw.githubusercontent.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/main/updates.xml). For future releases use **System → Update → Extensions → Check for Updates**. See [release packaging and verification](docs/releases.md).
 
 Removing and adding rows in one edit now keeps the controls distinct. After upgrading, reopen the module editor and check selections previously saved with 0.2.1. Missing selections must be added again.
 
-1. Install the release ZIP through System → Install → Extensions. To upgrade, install over the previous version. Do not uninstall first.
+1. For a new site, install the release ZIP through System → Install → Extensions. To upgrade, install over the previous version. Do not uninstall first.
 2. Under Content → Site Modules open **BREDC Easy Custom Fields Display**. In **Fields to display**, add a row, choose a field and drag the handle to set its position. Removing a row removes that individual selection. A field appears once, at its first position.
 3. The picker shows the title, provider, plugin type and field ID. For example, Video — ACF (acfvideo) #4. Plugins must be installed and enabled. The module uses Joomla's prepared field output.
 4. Optionally select whole groups. Their remaining fields follow the individual rows in Joomla order. Removing a row does not exclude that field from a selected group. Leave both controls empty to display nothing.
