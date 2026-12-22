@@ -2,7 +2,13 @@
 
 A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
+[Download installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/latest) · [Illustrated user guide](docs/README.md) · [Live test results](docs/testing.md)
+
+![Joomla drag-and-drop field selection with ACF Video](docs/images/fields.jpg)
+
 ## Version 0.2.1
+
+> **Known issue** — After removing a row, save and close the module, then reopen before adding another. Otherwise a selection can be overwritten.
 
 1. Install the release ZIP through System → Install → Extensions. To upgrade, install over the previous version. Do not uninstall first.
 2. Under Content → Site Modules open **BREDC Easy Custom Fields Display**. In **Fields to display**, add a row, choose a field and drag the handle to set its position. Removing a row removes that individual selection. A field appears once, at its first position.
