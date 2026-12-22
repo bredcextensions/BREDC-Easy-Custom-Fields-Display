@@ -27,6 +27,8 @@ In the screenshot, Members is restricted. Guests see Price, Version and Video. T
 
 ### Settings and field templates
 
+![Joomla settings transfer panel with a JSON export ready to download](images/transfer70.jpg)
+
 1. Open **Settings & field templates** above the row filter. Click **Export settings** to capture the current form, including unsaved changes. **Download JSON** saves the contents of the text box. Store the file privately if your sample text, CSS or conditions contain internal information.
 2. In the destination module, create the same number of rows with Joomla's add and remove buttons. Load the file or paste JSON into the box. Use only trusted exports from compatible versions. Check that field IDs refer to the same fields on both sites.
 3. Click **Import settings** and confirm. This replaces the rows in order, layout, label switch, design, typography and module CSS. Joomla field group selections, module position, permissions, language, menu assignments and publishing settings stay local. Review before saving. Close without saving to discard changes.
@@ -36,9 +38,13 @@ Warnings above the filter flag duplicates, empty fallback text, missing sources,
 
 ### Group headings
 
+![Product details configured as a collapsible group that starts closed](images/group70.jpg)
+
 Under **Layout & decoration**, enter the same group heading on consecutive rows and select **Heading only**, **Collapsible, initially open** or **Collapsible, initially closed**. The first eligible row sets the mode. A blank heading ends the group. This is independent of Joomla field groups. Each run uses its own layout container, so a grid restarts at each heading. The preview shows headings expanded. Test the native disclosure on the article.
 
 ### Responsive design
+
+![Plum palette with 8 px top padding and 24 px left padding](images/palette70.jpg)
 
 In **Design**, try the Plum, Sand and Slate swatches. Explicit colours override the palette. Enter overall padding or margin and override any side individually in pixels. Zero removes the spacing on that side. Blank means inherit the overall setting. In **Text and icons**, set separate sizes for labels, values and icons below 768 px, from 768 through 991 px and from 992 px. An empty device size uses the base size or inherits the surrounding font. Explicit CSS can override these settings.
 

@@ -2,6 +2,20 @@
 
 The PHP fixtures exercise grouped output in all five layouts with three new presets, escaped headings, responsive fallback and side spacing. Node tests cover transfer validation, invalid options, numeric boundaries, zero comparisons, warnings, row ordering and reset behaviour.
 
+## JoomlaDemo.xyz · 22 December 2026
+
+All 20 ZIP files matched the release tag. The local installer, GitHub asset and update feed agreed on SHA-256 `c93ab4538196a48db911b13242a0c8b86c6ec084cb9e02f960c25b706f68b066`. Joomla Extensions Update upgraded 0.6.0 to 0.7.0. Manage Extensions confirmed enabled site module 528 and a fresh update check returned no pending package.
+
+| Check | Live result |
+| --- | --- |
+| Transfer | Cancel left the form intact. Incompatible JSON was rejected. Import and re-export through the text box reproduced four rows and 45 settings exactly. The operating system file picker and download destination were outside this test. |
+| Templates and reset | Applying Price's template to Version retained ID 1. Cancel kept the group. Confirm restored the defaults and retained ID 1. A conflicting group mode produced a row 3 warning. |
+| Design | All three swatches selected their corresponding preset. The public grid had 8 px top and 24 px left padding and a 12 px bottom margin with legacy CSS temporarily cleared. |
+| Responsive text | At 1280, 820 and 391 CSS pixels the label measured 22, 16 and 13 px. Values measured 20, 17 and 14 px. The icon measured 19 px on desktop and inherited label sizes on smaller screens. |
+| Groups | Product details started closed. Enter opened it and Space closed it. Full-page checks covered fixed, initially open and initially closed groups across Vertical, Horizontal, Table, Cards and Grid. |
+| Guest output | All five requests returned HTTP 200 with Price (0), Version and the ACF Video embed in order. The video condition used Price equal to 0. Members stayed restricted. Playback was outside this check. |
+| Restoration | The complete module 128 record matched the original with no checkout lock. A fresh guest request showed the original order, Video and 11 px padding. |
+
 # Version 0.6.0 verification
 
 The dispatcher fixtures verify paused rows, group inclusion, duplicate precedence and reactivation. The 0.5.0 rendering and row tests remain part of the release checks.
