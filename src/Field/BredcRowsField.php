@@ -26,7 +26,7 @@ final class BredcRowsField extends SubformField
         $wa->registerAndUseScript('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.js',
             ['version' => '0.9.0'], ['defer' => true]);
         $wa->registerAndUseStyle('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.css',
-            ['version' => '0.9.0']);
+            ['version' => '0.9.0-contrast']);
         $wa->registerAndUseScript('mod_bredceasyfields.manager', 'mod_bredceasyfields/manager.js',
             ['version' => '0.9.0'], ['defer' => true]);
         $wa->registerAndUseScript('mod_bredceasyfields.transfer', 'mod_bredceasyfields/transfer.js',

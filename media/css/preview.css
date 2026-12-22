@@ -34,3 +34,20 @@
 :is([data-bredc-rows],.bredc-gallery,.bredc-picker,.bredc-article,#bredc-live) :focus-visible { outline:3px solid #009bca; outline-offset:3px; }
 .bredc-picker label[hidden] {display:none;}
 .bredc-picker button + button {margin-inline-start:.5rem;}
+/* Joomla administrator themes can leave outline-primary dark on a dark surface. */
+.bredc-gallery button.btn[aria-pressed="false"],
+.bredc-article button.btn, .bredc-picker button.btn,
+[data-bredc-rows] > button.btn-outline-primary {
+    color:inherit;
+    background:transparent;
+    border-color:currentColor;
+}
+.bredc-gallery button.btn[aria-pressed="true"],
+.bredc-gallery button.btn[aria-pressed="false"]:is(:hover,:focus-visible),
+.bredc-article button.btn:is(:hover,:focus-visible),
+.bredc-picker button.btn:not(:disabled):is(:hover,:focus-visible),
+[data-bredc-rows] > button.btn-outline-primary:is(:hover,:focus-visible) {
+    color:#fff;
+    background:#15598b;
+    border-color:#15598b;
+}
