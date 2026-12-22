@@ -27,6 +27,10 @@ In the screenshot, Members is restricted. Guests see Price, Version and Video. T
 
 ### Per-field options
 
+![Price field options with euro prefix, suffix, star, fallback text and CSS](images/field-options.jpg)
+
+A zero price in this example displays as **€0/month**. Omit both affixes if you want the fallback text to appear by itself.
+
 Expand **Field options** below a field selector. To customise a field included through a group, add it as an individual row. Only the first individual row for a field applies. It appears once, even when selected in a group too.
 
 | Setting | How to use it |

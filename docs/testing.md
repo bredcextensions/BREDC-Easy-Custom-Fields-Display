@@ -1,5 +1,22 @@
 # Version 0.3.0 verification
 
+On 22 December 2026, JoomlaDemo.xyz discovered 0.3.0 through the registered update site. Joomla’s **Extensions → Update** screen upgraded only BREDC Easy Custom Fields Display from 0.2.3. Manage Extensions then showed 0.3.0. A new check returned no pending update. Allow the XML cache to refresh after publication.
+
+The release asset, feed and local build matched SHA-256 `0fb637551751554ce1ad5b14ca4506bf3f55c133c1eb93863006a8fde36487a9`.
+
+| Live check | Result |
+| --- | --- |
+| Save and reopen | All 11 Price options persisted after dragging Price below Version, removing Members and adding Members back in the same edit. All 48 controls had distinct IDs and names. |
+| Five layouts | Vertical, Horizontal, Table, Cards and Grid returned HTTP 200 with the expected labels, icons, affixes, classes and CSS. |
+| Price and access | Chrome displayed **★ Monthly price** and **€0/month**. Members stayed hidden from guests. |
+| Empty Version | Hide omitted the row, Keep retained it without affixes, and replacement mode displayed **[On request]** with test brackets. |
+| ACF Video | The embed retained its YouTube ID. |
+| Restoration | All module settings and article field values matched the original snapshots. The editor was unlocked. |
+
+Tested on Joomla 6.2.2. Joomla 5.4, other ACF types, video playback and signed-in member output were not tested in this run.
+
+## Automated checks
+
 Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php` and `node --test tests/rows.test.cjs`. The fixtures cover the five layouts, label overrides, first-row precedence, text escaping, affixes, icons, CSS precedence, classes, zero and empty values, plugin markup, access filtering and row renumbering with a custom caption.
 
 # Joomla 0.2.3 verification
@@ -10,7 +27,7 @@ On 22 December 2026, JoomlaDemo.xyz successfully installed the public release ov
 - Joomla registered the enabled update site. A module-only update check recorded a successful fetch with no warning and no pending version.
 - The module settings matched the pre-test snapshot, including field order. The guest page returned HTTP 200 with Price, Version and ACF Video, a visible zero price and no restricted member value.
 
-A future version is needed to verify installing a newer release through Joomla's updater. The 0.2.3 installation used Install from URL. The tests do not establish compatibility with every ACF plugin or Joomla 5.4.
+The subsequent 0.3.0 upgrade verified the native updater. The 0.2.3 installation used Install from URL. The tests do not establish compatibility with every ACF plugin or Joomla 5.4.
 
 # Joomla 0.2.2 verification
 
