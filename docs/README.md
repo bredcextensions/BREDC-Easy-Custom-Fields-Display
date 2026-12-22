@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.4.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.4.0/mod_bredceasyfields-0.4.0.zip) · [Live test results](testing.md)
+[Download the 0.5.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.5.0/mod_bredceasyfields-0.5.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.4.0**  
+> **Editing rows in 0.5.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -44,6 +44,33 @@ Expand **Field options** below a field selector. To customise a field included t
 | Row, label and value CSS | Enter declarations such as `font-weight: 700;`. Row-specific rules follow the layout and module styles. |
 
 Replacement text is only available to viewers who may access the field. It cannot reveal a restricted field. Prefixes and suffixes also apply to replacement text. Plain text is escaped. Joomla field plugins supply the formatted value, including ACF Video. Use a text field for a price and leave affixes blank for a video embed.
+
+### Visibility and conditions
+
+Expand **Visibility & conditions** on an individual row. Mobile is below 768 px, tablet is 768–991 px, and desktop begins at 992 px. Choose Show or Hide independently. Device hiding uses CSS. Hidden content can still be in the HTML. Use Joomla access levels for private content.
+
+Set up to two conditions. Each uses a source field on the current article, an operator and, where needed, a comparison value. Choose **All enabled conditions** to require both or **Any enabled condition** to accept either. Disabled conditions are ignored. The source need not be displayed. A missing, inapplicable or inaccessible source fails its test, including negative and empty tests. Rules use original field values before presentation overrides. They do not depend on the order of rows.
+
+| Operator | Behaviour |
+| --- | --- |
+| Equals / Does not equal | Case-sensitive, trimmed text. Multiple selections match if any equals the target. Does not equal requires a nonempty selection with no match. |
+| Contains | Case-sensitive substring with a nonempty comparison. |
+| Is empty / Is not empty | No comparison needed. Zero counts as a value. |
+| Greater than / Less than | Both sides must be numeric. Use a decimal point. |
+
+**Example** — Show Video when Price equals `0` and Version contains `Demo`. Set both conditions on the Video row and select All. Use the stored list option value rather than the displayed label. No matching row means no heading or separator for that row.
+
+### Layout and decoration
+
+- Enter a section heading and choose a solid, dotted or dashed separator above the field. Both follow that row's visibility.
+- Choose a width within the available space. In Table, the percentage sets the label column. For Grid and Cards, set a numeric span or Full row. A numeric span is capped at the configured column count. Automatic columns use one track per numeric span to avoid overflow. Full row always spans the grid.
+- Set horizontal and vertical alignment, background colour, border style, colour, width and corner radius. Vertical alignment is easiest to see when a neighbouring field is taller. Table rendering also depends on the template's cell and border rules. Advanced row CSS takes precedence.
+
+### Live preview
+
+Select **Live preview** above the list and leave the panel open while editing. Choose a device to check row visibility and configured column counts. Changes to individual rows, labels, affixes, icons, alignment, presets and colours appear without saving. Use the close button to dismiss the panel.
+
+The preview uses sample values and explicitly selected rows. Article conditions, group expansion, plugin output, actual measurements and template styles must be verified on the site. The preview supports basic colour, spacing, font, alignment and border declarations. It skips external resources and unrestricted CSS. Automatic columns are approximated.
 
 ## 3. Choose a display layout
 

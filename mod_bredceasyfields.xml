@@ -4,7 +4,7 @@
     <author>BREDC Extensions</author>
     <copyright>Copyright (C) 2026 BREDC Extensions</copyright>
     <license>GNU General Public License version 2 or later</license>
-    <version>0.4.0</version>
+    <version>0.5.0</version>
     <description>MOD_BREDCEASYFIELDS_DESC</description>
     <namespace path="src">Bredc\Module\EasyFields</namespace>
     <scriptfile>script.php</scriptfile>
@@ -63,6 +63,94 @@
                         <field name="row_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_ROW_CSS" filter="string" rows="2" />
                         <field name="label_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_LABEL_CSS" filter="string" rows="2" />
                         <field name="value_css" type="textarea" label="MOD_BREDCEASYFIELDS_ROW_VALUE_CSS" filter="string" rows="2" />
+                        <field name="on_mobile" type="list" label="MOD_BREDCEASYFIELDS_ON_MOBILE" filter="string" default="show">
+                            <option value="show">MOD_BREDCEASYFIELDS_ON_MOBILE_SHOW</option>
+                            <option value="hide">MOD_BREDCEASYFIELDS_ON_MOBILE_HIDE</option>
+                        </field>
+                        <field name="on_tablet" type="list" label="MOD_BREDCEASYFIELDS_ON_TABLET" filter="string" default="show">
+                            <option value="show">MOD_BREDCEASYFIELDS_ON_TABLET_SHOW</option>
+                            <option value="hide">MOD_BREDCEASYFIELDS_ON_TABLET_HIDE</option>
+                        </field>
+                        <field name="on_desktop" type="list" label="MOD_BREDCEASYFIELDS_ON_DESKTOP" filter="string" default="show">
+                            <option value="show">MOD_BREDCEASYFIELDS_ON_DESKTOP_SHOW</option>
+                            <option value="hide">MOD_BREDCEASYFIELDS_ON_DESKTOP_HIDE</option>
+                        </field>
+                        <field name="match_rules" type="list" label="MOD_BREDCEASYFIELDS_MATCH_RULES" filter="string" default="all">
+                            <option value="all">MOD_BREDCEASYFIELDS_MATCH_RULES_ALL</option>
+                            <option value="any">MOD_BREDCEASYFIELDS_MATCH_RULES_ANY</option>
+                        </field>
+                        <field name="source_1" type="sql" label="MOD_BREDCEASYFIELDS_SOURCE_1" filter="integer" query="SELECT id, CONCAT(title, ' — ', CASE WHEN type LIKE 'acf%' THEN 'ACF' WHEN type IN ('calendar','checkboxes','color','editor','imagelist','integer','list','media','radio','repeatable','sql','subform','text','textarea','url','user','usergrouplist') THEN 'Joomla' ELSE 'Plugin' END, ' (', type, ') #', id) AS field_label FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title" key_field="id" value_field="field_label"><option value="0">JSELECT</option></field>
+                        <field name="operator_1" type="list" label="MOD_BREDCEASYFIELDS_OPERATOR_1" filter="string" default="off">
+                            <option value="off">MOD_BREDCEASYFIELDS_OPERATOR_1_OFF</option>
+                            <option value="eq">MOD_BREDCEASYFIELDS_OPERATOR_1_EQ</option>
+                            <option value="ne">MOD_BREDCEASYFIELDS_OPERATOR_1_NE</option>
+                            <option value="contains">MOD_BREDCEASYFIELDS_OPERATOR_1_CONTAINS</option>
+                            <option value="empty">MOD_BREDCEASYFIELDS_OPERATOR_1_EMPTY</option>
+                            <option value="filled">MOD_BREDCEASYFIELDS_OPERATOR_1_FILLED</option>
+                            <option value="gt">MOD_BREDCEASYFIELDS_OPERATOR_1_GT</option>
+                            <option value="lt">MOD_BREDCEASYFIELDS_OPERATOR_1_LT</option>
+                        </field>
+                        <field name="expected_1" type="text" label="MOD_BREDCEASYFIELDS_EXPECTED_1" filter="string" />
+                        <field name="source_2" type="sql" label="MOD_BREDCEASYFIELDS_SOURCE_2" filter="integer" query="SELECT id, CONCAT(title, ' — ', CASE WHEN type LIKE 'acf%' THEN 'ACF' WHEN type IN ('calendar','checkboxes','color','editor','imagelist','integer','list','media','radio','repeatable','sql','subform','text','textarea','url','user','usergrouplist') THEN 'Joomla' ELSE 'Plugin' END, ' (', type, ') #', id) AS field_label FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title" key_field="id" value_field="field_label"><option value="0">JSELECT</option></field>
+                        <field name="operator_2" type="list" label="MOD_BREDCEASYFIELDS_OPERATOR_2" filter="string" default="off">
+                            <option value="off">MOD_BREDCEASYFIELDS_OPERATOR_2_OFF</option>
+                            <option value="eq">MOD_BREDCEASYFIELDS_OPERATOR_2_EQ</option>
+                            <option value="ne">MOD_BREDCEASYFIELDS_OPERATOR_2_NE</option>
+                            <option value="contains">MOD_BREDCEASYFIELDS_OPERATOR_2_CONTAINS</option>
+                            <option value="empty">MOD_BREDCEASYFIELDS_OPERATOR_2_EMPTY</option>
+                            <option value="filled">MOD_BREDCEASYFIELDS_OPERATOR_2_FILLED</option>
+                            <option value="gt">MOD_BREDCEASYFIELDS_OPERATOR_2_GT</option>
+                            <option value="lt">MOD_BREDCEASYFIELDS_OPERATOR_2_LT</option>
+                        </field>
+                        <field name="expected_2" type="text" label="MOD_BREDCEASYFIELDS_EXPECTED_2" filter="string" />
+                        <field name="section_title" type="text" label="MOD_BREDCEASYFIELDS_SECTION_TITLE" filter="string" />
+                        <field name="separator" type="list" label="MOD_BREDCEASYFIELDS_SEPARATOR" filter="string" default="none">
+                            <option value="none">MOD_BREDCEASYFIELDS_SEPARATOR_NONE</option>
+                            <option value="solid">MOD_BREDCEASYFIELDS_SEPARATOR_SOLID</option>
+                            <option value="dashed">MOD_BREDCEASYFIELDS_SEPARATOR_DASHED</option>
+                            <option value="dotted">MOD_BREDCEASYFIELDS_SEPARATOR_DOTTED</option>
+                        </field>
+                        <field name="width_percent" type="list" label="MOD_BREDCEASYFIELDS_WIDTH_PERCENT" filter="string" default="auto">
+                            <option value="auto">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_AUTO</option>
+                            <option value="25">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_25</option>
+                            <option value="33">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_33</option>
+                            <option value="50">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_50</option>
+                            <option value="66">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_66</option>
+                            <option value="75">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_75</option>
+                            <option value="100">MOD_BREDCEASYFIELDS_WIDTH_PERCENT_100</option>
+                        </field>
+                        <field name="column_span" type="list" label="MOD_BREDCEASYFIELDS_COLUMN_SPAN" filter="string" default="1">
+                            <option value="1">MOD_BREDCEASYFIELDS_COLUMN_SPAN_1</option>
+                            <option value="2">MOD_BREDCEASYFIELDS_COLUMN_SPAN_2</option>
+                            <option value="3">MOD_BREDCEASYFIELDS_COLUMN_SPAN_3</option>
+                            <option value="4">MOD_BREDCEASYFIELDS_COLUMN_SPAN_4</option>
+                            <option value="5">MOD_BREDCEASYFIELDS_COLUMN_SPAN_5</option>
+                            <option value="6">MOD_BREDCEASYFIELDS_COLUMN_SPAN_6</option>
+                            <option value="full">MOD_BREDCEASYFIELDS_COLUMN_SPAN_FULL</option>
+                        </field>
+                        <field name="align_x" type="list" label="MOD_BREDCEASYFIELDS_ALIGN_X" filter="string" default="inherit">
+                            <option value="inherit">MOD_BREDCEASYFIELDS_ALIGN_X_INHERIT</option>
+                            <option value="start">MOD_BREDCEASYFIELDS_ALIGN_X_START</option>
+                            <option value="center">MOD_BREDCEASYFIELDS_ALIGN_X_CENTER</option>
+                            <option value="end">MOD_BREDCEASYFIELDS_ALIGN_X_END</option>
+                        </field>
+                        <field name="align_y" type="list" label="MOD_BREDCEASYFIELDS_ALIGN_Y" filter="string" default="inherit">
+                            <option value="inherit">MOD_BREDCEASYFIELDS_ALIGN_Y_INHERIT</option>
+                            <option value="top">MOD_BREDCEASYFIELDS_ALIGN_Y_TOP</option>
+                            <option value="middle">MOD_BREDCEASYFIELDS_ALIGN_Y_MIDDLE</option>
+                            <option value="bottom">MOD_BREDCEASYFIELDS_ALIGN_Y_BOTTOM</option>
+                        </field>
+                        <field name="field_bg" type="color" label="MOD_BREDCEASYFIELDS_FIELD_BG" filter="string" format="hex" />
+                        <field name="edge" type="list" label="MOD_BREDCEASYFIELDS_EDGE" filter="string" default="inherit">
+                            <option value="inherit">MOD_BREDCEASYFIELDS_EDGE_INHERIT</option>
+                            <option value="none">MOD_BREDCEASYFIELDS_EDGE_NONE</option>
+                            <option value="solid">MOD_BREDCEASYFIELDS_EDGE_SOLID</option>
+                            <option value="dashed">MOD_BREDCEASYFIELDS_EDGE_DASHED</option>
+                            <option value="dotted">MOD_BREDCEASYFIELDS_EDGE_DOTTED</option>
+                        </field>
+                        <field name="edge_color" type="color" label="MOD_BREDCEASYFIELDS_EDGE_COLOR" filter="string" format="hex" />
+                        <field name="edge_size" type="number" label="MOD_BREDCEASYFIELDS_EDGE_SIZE" filter="string" min="0" max="20" />
+                        <field name="edge_radius" type="number" label="MOD_BREDCEASYFIELDS_EDGE_RADIUS" filter="string" min="0" max="100" />
                     </form>
                 </field>
                 <field name="group_ids" type="sql" label="MOD_BREDCEASYFIELDS_GROUPS"

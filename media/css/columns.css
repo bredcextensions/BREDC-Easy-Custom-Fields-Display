@@ -8,3 +8,22 @@
     .bredc-fields.bredc-responsive { --bredc-current: var(--bredc-desktop); }
 }
 .bredc-responsive .bredc-value :is(img, iframe, video) { max-width: 100%; }
+.bredc-fields .bredc-section { grid-column: 1 / -1; min-width: 0; }
+.bredc-section h3 { font-size: 1.15em; margin: .55em 0; color: inherit; }
+.bredc-section hr { margin: .5rem 0; border: 0; border-top: 1px solid currentColor; opacity: .55; }
+.bredc-table .bredc-section td { padding: 0; }
+.bredc-fields .bredc-row.bredc-span { grid-column: span var(--bredc-span-mobile, 1); }
+@media (width < 768px) {
+    .bredc-fields .bredc-hide-mobile { display: none !important; }
+}
+@media (768px <= width < 992px) {
+    .bredc-fields .bredc-hide-tablet { display: none !important; }
+    .bredc-fields .bredc-row.bredc-span { grid-column: span var(--bredc-span-tablet, 1); }
+}
+@media (width >= 992px) {
+    .bredc-fields .bredc-hide-desktop { display: none !important; }
+    .bredc-fields .bredc-row.bredc-span { grid-column: span var(--bredc-span-desktop, 1); }
+}
+.bredc-table .bredc-row.bredc-framed > * { background-color: inherit; border-block: inherit; }
+.bredc-table .bredc-row.bredc-framed > :first-child { border-inline-start: inherit; }
+.bredc-table .bredc-row.bredc-framed > :last-child { border-inline-end: inherit; }

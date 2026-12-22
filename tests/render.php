@@ -8,6 +8,7 @@ if (ini_get('zend.assertions') != 1) {
 }
 define('_JEXEC',1);
 require __DIR__ . '/../src/Helper/Design.php';
+require __DIR__ . '/../src/Helper/Rules.php';
 require __DIR__ . '/../script.php';
 $legacy = (object) [
     'field_ids' => ['3','2','1','4'],
@@ -149,5 +150,46 @@ $params->values = ['design_margin'=>'-1','design_label_color'=>'red;display:none
     'design_border_style'=>'invalid','design_icon_size'=>'999','design_preset'=>'junk'];
 $styles = Bredc\Module\EasyFields\Site\Helper\Design::styles($params);
 assert($styles['container_css'] === '' && $styles['label_css'] === '' && $styles['icon_css'] === '');
+$source = [1=>'0',2=>'',3=>['one','two'],4=>'Demo-0.1',5=>null,6=>[['x']]];
+$match = static fn ($id,$op,$v='') => Bredc\Module\EasyFields\Site\Helper\Rules::matches(
+    ['source_1'=>$id, 'operator_1'=>$op, 'expected_1'=>$v], $source);
+foreach ([[1,'eq','0'], [1,'filled',''], [1,'lt','1'], [1,'gt','-1'], [2,'empty',''],
+          [3,'eq','two'], [3,'ne','no'], [4,'contains','Demo'], [5,'empty','']] as $rule) {
+    assert($match(...$rule));
+}
+foreach ([[1,'empty',''],[1,'eq','00'],[3,'ne','two'],[4,'gt','0'],[4,'contains',''],
+          [9,'empty',''], [9,'ne','yes'], [6,'filled',''],[0,'eq','0'], [1,'bad','0']] as $rule) {
+    assert(!$match(...$rule));
+}
+$row50 = ['field_id'=>5,'source_1'=>1,'operator_1'=>'eq','expected_1'=>'0',
+    'source_2'=>3,'operator_2'=>'ne','expected_2'=>'secret','section_title'=>'<Title>',
+    'on_mobile'=>'hide','column_span'=>'3','edge'=>'solid','edge_color'=>'#abc',
+    'edge_size'=>'2','edge_radius'=>'9','field_bg'=>'#123456','align_y'=>'middle',
+    'align_x'=>'center','separator'=>'dashed','width_percent'=>'75'];
+$params->values=['access-view'=>true,'option'=>'com_content','view'=>'article','display_fields'=>[$row50],
+    'design_mobile'=>1,'design_tablet'=>2,'design_desktop'=>4];
+assert($get->invoke($d) === false);
+$params->values['display_fields'][0]['match_rules']='any';
+$layout = $get->invoke($d);
+$rows = $layout['rows'];
+$fieldOptions = $layout['fieldOptions'];
+assert(array_column($rows,'id') === [5]);
+foreach (['grid','cards','vertical','horizontal','table'] as $mode) {
+    $params->values['presentation']=$mode;
+    ob_start();
+    require __DIR__ . '/../tmpl/default.php';
+    $html=ob_get_clean();
+    foreach (['&lt;Title&gt;','border-top-style:dashed','border-width:2px','border-color:#abc',
+        'background-color:#123456','text-align:center','border-radius:9px','width:75%'] as $needle) {
+        assert(str_contains($html,$needle), $needle);
+    }
+    assert(substr_count($html,'bredc-hide-mobile')===2);
+    assert(str_contains($html,match($mode){
+        'table'=>'vertical-align:middle','horizontal'=>'align-items:center',default=>'justify-content:center'
+    }));
+    if (in_array($mode,['grid','cards'])) {
+        foreach (['mobile:1','tablet:2','desktop:3'] as $span) assert(str_contains($html,'--bredc-span-'.$span));
+    }
+}
 echo "Fixture tests passed\n";
 }

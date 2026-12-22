@@ -3,6 +3,7 @@ namespace Bredc\Module\EasyFields\Site\Dispatcher;
 
 defined('_JEXEC') or die;
 
+use Bredc\Module\EasyFields\Site\Helper\Rules;
 use Joomla\CMS\Dispatcher\AbstractModuleDispatcher;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 
@@ -60,6 +61,14 @@ final class Dispatcher extends AbstractModuleDispatcher
             self::$preparing = false;
         }
 
+        $sources = [];
+        foreach ($fields as $source) {
+            if (in_array((int) $source->access, $levels)) {
+                $sources[(int) $source->id] = property_exists($source, 'rawvalue')
+                    ? $source->rawvalue : $source->value;
+            }
+        }
+
         $eligible = [];
         foreach ($fields as $field) {
             $id = (int) $field->id;
@@ -69,6 +78,9 @@ final class Dispatcher extends AbstractModuleDispatcher
             }
 
             $options = $selected[$id] ?? [];
+            if (!Rules::matches($options, $sources)) {
+                continue;
+            }
             $empty = !is_scalar($field->value) || trim((string) $field->value) === '';
             if ($empty && !in_array($options['empty_mode'] ?? 'hide', ['fallback', 'keep'], true)) {
                 continue;

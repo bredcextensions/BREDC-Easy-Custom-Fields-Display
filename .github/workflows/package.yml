@@ -22,6 +22,7 @@ jobs:
           test "$TAG" = "v$version"
           find services src tmpl tests script.php -name '*.php' -print0 | xargs -0 -n1 php -l
           php -d zend.assertions=1 -d assert.exception=1 tests/render.php
+          for script in media/js/*.js; do node --check "$script"; done
           node --test tests/rows.test.cjs
           python3 tools/package.py "$TAG"
           file="mod_bredceasyfields-$version.zip"

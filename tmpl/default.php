@@ -2,19 +2,20 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Bredc\Module\EasyFields\Site\Helper\Rules;
 use Bredc\Module\EasyFields\Site\Helper\Design;
 
 $visual = Design::styles($params);
-if ($visual['responsive'] && isset($app) && method_exists($app, 'getDocument')) {
+if (isset($app) && method_exists($app, 'getDocument')) {
     $app->getDocument()->getWebAssetManager()->registerAndUseStyle(
-        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.4.0']
+        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.5.0']
     );
 }
 
 $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $style = static function (string $key, string $base = '', array $options = []) use ($params, $escape, $visual): string {
     $css = $base . ($visual[$key] ?? '');
-    foreach ([$key === 'row_css' ? '' : $params->get($key, ''), $options[$key] ?? ''] as $part) {
+    foreach ([$key === 'row_css' ? '' : $params->get($key, ''), $options['__alignment'] ?? '', $options[$key] ?? ''] as $part) {
         $part = trim((string) $part);
         if ($part !== '' && strpbrk($part, '{}<>') === false) {
             $css .= ($css !== '' && !str_ends_with($css, ';') ? ';' : '') . $part;
@@ -63,6 +64,10 @@ $value = $table ? 'td' : 'div';
     <?= $table ? '<tbody>' : '' ?>
     <?php foreach ($rows as $field) :
         $options = $fieldOptions[(int) $field->id] ?? [];
+        [$visibility, $decoration, $labelWidth, $alignment] = Rules::decoration($options, $mode, $params);
+        $heading = trim((string) ($options['section_title'] ?? ''));
+        $separator = $options['separator'] ?? '';
+        $line = in_array($separator, ['solid','dashed','dotted'], true);
         $show = match ($options['label_mode'] ?? 'inherit') {
             'show' => true,
             'hide' => false,
@@ -81,15 +86,24 @@ $value = $table ? 'td' : 'div';
         $before = $icon === '' ? '' : $icon . ' ';
         $after = $icon === '' ? '' : ' ' . $icon;
         ?>
-        <<?= $row ?> class="bredc-row bredc-field-<?= (int) $field->id ?><?= $escape($extra) ?>"<?= $style('row_css', $rowStyle, $options) ?>>
+        <?php if ($heading !== '' || $line) : ?>
+            <<?= $row ?> class="bredc-section<?= $visibility ?>">
+                <?= $table ? '<td colspan="2">' : '' ?>
+                <?php if ($line) : ?><hr style="border-top-style:<?= $separator ?>"><?php endif; ?>
+                <?php if ($heading !== '') : ?><h3><?= $escape($heading) ?></h3><?php endif; ?>
+                <?= $table ? '</td>' : '' ?>
+            </<?= $row ?>>
+        <?php endif; ?>
+        <<?= $row ?> class="bredc-row bredc-field-<?= (int) $field->id ?><?= $escape($extra) ?><?= $visibility ?>"<?= $style('row_css', $rowStyle . $decoration, $options) ?>>
+            <?php $options['__alignment'] = $alignment; ?>
             <?php if ($show) : ?>
-                <<?= $label ?><?= $table ? ' scope="row"' : '' ?> class="bredc-label"<?= $style('label_css', $labelStyle, $options) ?>><?php
+                <<?= $label ?><?= $table ? ' scope="row"' : '' ?> class="bredc-label"<?= $style('label_css', $labelStyle . $labelWidth, $options) ?>><?php
                     echo $position === 'before_label' ? $before : '';
                     echo $escape($caption !== '' ? $caption : Text::_($field->label ?: $field->title));
                     echo $position === 'after_label' ? $after : '';
                 ?></<?= $label ?>>
             <?php endif; ?>
-            <<?= $value ?> class="bredc-value"<?= $style('value_css', $valueStyle, $options) ?>><?php
+            <<?= $value ?><?= $table && !$show ? ' colspan="2"' : '' ?> class="bredc-value"<?= $style('value_css', $valueStyle, $options) ?>><?php
                 // Only plugin-prepared markup (or an already escaped fallback) is HTML.
                 echo $position === 'before_value' ? $before : '';
                 if (trim((string) $field->value) !== '') {

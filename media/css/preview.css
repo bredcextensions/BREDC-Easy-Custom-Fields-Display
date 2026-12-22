@@ -1,0 +1,11 @@
+#bredc-live {
+    position: fixed; inset-inline-end: 1rem; bottom: 1rem; z-index: 1050;
+    width: min(32rem, calc(100vw - 2rem)); max-height: 75vh; overflow: auto;
+    background: var(--body-bg, #fff); color: var(--body-color, #223047);
+    padding: 1rem; border: 1px solid #8093a9; border-radius: .85rem;
+    box-shadow: 0 12px 35px #0003;
+}
+#bredc-live header { display:flex; align-items:center; justify-content:space-between; margin-bottom: .75rem; }
+#bredc-live small { display:block; margin-top:.75rem; opacity:.85; }
+#bredc-live .bredc-canvas { background:#fff; color:#182235; padding:.6rem; overflow:auto; border-radius:.4rem; }
+#bredc-live .bredc-canvas * { box-sizing:border-box; min-width:0; overflow-wrap:anywhere; }

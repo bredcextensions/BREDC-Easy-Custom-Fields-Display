@@ -23,13 +23,21 @@
         if (!row.querySelector('details.bredc-options')) {
           const controls = [...row.querySelectorAll('.control-group')].filter(el => !el.contains(field));
           if (!controls.length) return;
-          const details = document.createElement('details');
-          details.className = 'bredc-options mb-3';
-          const summary = document.createElement('summary');
-          summary.className = 'mb-2 fw-semibold';
-          summary.textContent = root.dataset.bredcRows;
-          details.append(summary, ...controls);
-          row.append(details);
+          let section;
+          for (const control of controls) {
+            const name = control.querySelector('[name]')?.name || '';
+            if (!section || name.endsWith('[on_mobile]') || name.endsWith('[section_title]')) {
+              section = document.createElement('details');
+              section.className = 'bredc-options mb-3';
+              const summary = document.createElement('summary');
+              summary.className = 'mb-2 fw-semibold';
+              summary.textContent = name.endsWith('[on_mobile]') ? root.dataset.rules
+                : name.endsWith('[section_title]') ? root.dataset.look : root.dataset.bredcRows;
+              section.append(summary);
+              row.append(section);
+            }
+            section.append(control);
+          }
         }
       });
     }

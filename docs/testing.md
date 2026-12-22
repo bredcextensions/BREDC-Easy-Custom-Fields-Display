@@ -1,3 +1,7 @@
+# Version 0.5.0 verification
+
+The PHP fixtures cover all five layouts, access-filtered comparisons, disabled rules, All and Any, empty and numeric zero values, list selections, alignment, headings, width, responsive span limits and decoration. Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php`. Run `node --test tests/rows.test.cjs` for row ordering and reset checks. Release packaging also checks JavaScript syntax.
+
 # Version 0.4.0 verification
 
 The site owner installed 0.4.0. We verified the enabled site module in JoomlaDemo.xyz under Manage Extensions. The GitHub ZIP and Joomla feed matched the local SHA-256 `68b6d57330af01433b452911e31d5923e5ad073f096648d0c411da5dafb0da4f`.

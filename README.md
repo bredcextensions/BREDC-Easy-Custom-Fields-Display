@@ -6,7 +6,11 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Joomla Design tab with the Ocean preset and responsive grid controls](docs/images/design-040.jpg)
 
-## Version 0.4.0
+## Version 0.5.0
+
+Show a field by device or by up to two conditions on other accessible article fields. Add headings, separators, custom widths, responsive column spans, alignment, backgrounds and borders. Use **Live preview** for a sample of unsaved styles. [Visibility, layout and preview guide](docs/README.md#visibility-and-conditions).
+
+Device visibility is presentational. Use Joomla permissions to protect content.
 
 Choose Paper, Ocean, Forest or Midnight in **Design**, or leave the template defaults unchanged. Set colours, spacing, borders and responsive columns, then tune **Text & icons**. Reset clears these visual overrides without deleting custom CSS or field choices. [Design guide](docs/README.md#5-style-this-module)
 
