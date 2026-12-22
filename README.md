@@ -6,7 +6,9 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Joomla drag-and-drop field selection with ACF Video](docs/images/fields.jpg)
 
-## Version 0.2.2
+## Version 0.2.3
+
+Install 0.2.3 once over any older version to register the [Joomla update site](https://raw.githubusercontent.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/main/updates.xml). For future releases use **System → Update → Extensions → Check for Updates**. See [release packaging and verification](docs/releases.md).
 
 Removing and adding rows in one edit now keeps the controls distinct. After upgrading, reopen the module editor and check selections previously saved with 0.2.1. Missing selections must be added again.
 
@@ -27,3 +29,7 @@ Publish with the title hidden, assign relevant menus and use a position your tem
 For example enter `padding: 1rem; border: 1px solid #ddd; border-radius: .5rem;` under Container CSS and `font-weight: 700; color: #175783;` under Label CSS. Enter declarations only. For complex rules use your template stylesheet with .bredc-fields, .bredc-row, .bredc-label and .bredc-value. Only trusted editors should manage CSS.
 
 Single article views only. Module caching is disabled. Test with `php -d zend.assertions=1 tests/render.php`. Run `node --test tests/rows.test.cjs` for the row regression. These are simulated tests. On a staging site also verify upgrade, drag/save/reopen, group-only selection, guest versus registered access and ACF output.
+
+## Licence
+
+BREDC's original code and documentation are licensed under the [GNU General Public License version 2](LICENSE) or, at your option, any later version (GPL-2.0-or-later). See [NOTICE.txt](NOTICE.txt). The extension is supplied without warranty.

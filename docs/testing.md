@@ -4,6 +4,12 @@ The editor keeps each dropdown name, ID and label aligned with the row order. Th
 
 Run `node --test tests/rows.test.cjs` to simulate a duplicate index, removal in the middle, reinsertion, moving a row and clearing the list. Run `php -d zend.assertions=1 tests/render.php` for field selection, upgrades and layouts.
 
+## Live results on JoomlaDemo.xyz
+
+The public 0.2.2 release ZIP installed over 0.2.1. In module 128, removing Members and appending it before saving produced four distinct dropdown names and IDs. After saving and reopening, Price, Version, Video and Members remained in that order.
+
+Removing Version from the middle, adding it again and dragging it to the top also survived saving and reopening. Guest output showed Version, Price and Video with the original YouTube ID and zero price. Members remained hidden. The complete module configuration matched the original snapshot after restoration.
+
 ## Live regression procedure
 
 1. Record the module settings. Start with Members, Price, Version and Video.

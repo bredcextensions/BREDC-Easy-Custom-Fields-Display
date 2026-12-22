@@ -2,7 +2,7 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.2.2 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.2.2/mod_bredceasyfields-0.2.2.zip) · [Live test results](testing.md)
+[Download the 0.2.3 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.2.3/mod_bredceasyfields-0.2.3.zip) · [Live test results](testing.md)
 
 > **Editing rows in 0.2.2**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
@@ -88,3 +88,7 @@ For media queries or hover styles, use your template stylesheet. Target a specif
 | A video has no player | Check the provider and URL in the article, then check whether the browser or consent settings block the embed. |
 | A literal module tag appears | Check the Load Modules plugin and module ID. |
 | Nothing appears | Check the single article view, position, menu assignment, module access and selected fields or groups. |
+
+## 6. Receive updates
+
+Install 0.2.3 manually once to register the update site. Keep **BREDC Easy Custom Fields Display** enabled under **System → Update → Update Sites**. For subsequent versions open **System → Update → Extensions**, check for updates, select the module and click **Update**. A current installation should have no pending update. Allow outbound HTTPS to GitHub, its raw content host and its release asset host.

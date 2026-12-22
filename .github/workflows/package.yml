@@ -6,6 +6,7 @@ permissions:
   contents: write
 jobs:
   package:
+    if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +23,17 @@ jobs:
           find services src tmpl tests script.php -name '*.php' -print0 | xargs -0 -n1 php -l
           php -d zend.assertions=1 -d assert.exception=1 tests/render.php
           node --test tests/rows.test.cjs
+          python3 tools/package.py "$TAG"
           file="mod_bredceasyfields-$version.zip"
-          zip -qr "$file" mod_bredceasyfields.xml script.php services src tmpl language media
-          unzip -t "$file"
           gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+          mkdir verified
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$file" --dir verified
+          cmp "$file" "verified/$file"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$TAG"
+          args=()
+          if git cat-file -e HEAD:updates.xml 2>/dev/null; then
+            args=(-f "sha=$(git rev-parse HEAD:updates.xml)")
+          fi
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/updates.xml" \
+            -f branch=main -f "message=Publish Joomla update feed for $TAG" \
+            -f "content=$(base64 -w0 updates.xml)" "${args[@]}" --silent
