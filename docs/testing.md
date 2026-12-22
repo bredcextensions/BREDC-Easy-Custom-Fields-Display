@@ -2,6 +2,17 @@
 
 The PHP fixtures cover all five layouts, access-filtered comparisons, disabled rules, All and Any, empty and numeric zero values, list selections, alignment, headings, width, responsive span limits and decoration. Run `php -d zend.assertions=1 -d assert.exception=1 tests/render.php`. Run `node --test tests/rows.test.cjs` for row ordering and reset checks. Release packaging also checks JavaScript syntax.
 
+## JoomlaDemo.xyz live checks · 22 December 2026
+
+Joomla updated extension 528 from 0.4.0 through Extensions Update. Manage Extensions showed the enabled site module at 0.5.0. The release ZIP matched the update feed and all 18 installer files matched the tag. SHA-256 was `e9ba0be8467a893f17ad687e23b8f6747f3440731df22326c71737092fc7da4f`.
+
+| Check | Observed result |
+| --- | --- |
+| Module 128 editor | Four rows had 132 distinct controls. Save & Close persisted both Video conditions, mobile visibility and the Price decoration. The sample preview hid Video on mobile and showed it on tablet and desktop. |
+| Article 2 in Chrome | Price spanned the grid with a blue background, 12 px corners and Product details heading. Video rendered a YouTube iframe at 1280 and 820 px. At about 390 px it had no visible box but remained in the HTML. Playback was outside this check. |
+| Rules and access | Price equal to zero and Version containing Demo passed together. Nine further guest requests covered all five layouts and returned HTTP 200. All rejected a failed second test, Any accepted a passing first test, and zero counted as filled. Numeric comparisons passed. An inaccessible Members field failed a negative test. Price could control Video even when omitted from the display list. No restricted value appeared. |
+| Restoration | The entire module record matched the pre-upgrade copy with no checkout lock. Guests saw Price (0), Version and ACF Video in order with the original CSS. No update remained for extension 528. |
+
 # Version 0.4.0 verification
 
 The site owner installed 0.4.0. We verified the enabled site module in JoomlaDemo.xyz under Manage Extensions. The GitHub ZIP and Joomla feed matched the local SHA-256 `68b6d57330af01433b452911e31d5923e5ad073f096648d0c411da5dafb0da4f`.

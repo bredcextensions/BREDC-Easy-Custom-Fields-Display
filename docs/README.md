@@ -60,7 +60,11 @@ Set up to two conditions. Each uses a source field on the current article, an op
 
 **Example** — Show Video when Price equals `0` and Version contains `Demo`. Set both conditions on the Video row and select All. Use the stored list option value rather than the displayed label. No matching row means no heading or separator for that row.
 
+![Video hidden on mobile and shown when Price is zero and Version contains Demo](images/vis50.jpg)
+
 ### Layout and decoration
+
+![Price with a Product details heading, full row span and a rounded blue border](images/layout50.jpg)
 
 - Enter a section heading and choose a solid, dotted or dashed separator above the field. Both follow that row's visibility.
 - Choose a width within the available space. In Table, the percentage sets the label column. For Grid and Cards, set a numeric span or Full row. A numeric span is capped at the configured column count. Automatic columns use one track per numeric span to avoid overflow. Full row always spans the grid.
@@ -71,6 +75,10 @@ Set up to two conditions. Each uses a source field on the current article, an op
 Select **Live preview** above the list and leave the panel open while editing. Choose a device to check row visibility and configured column counts. Changes to individual rows, labels, affixes, icons, alignment, presets and colours appear without saving. Use the close button to dismiss the panel.
 
 The preview uses sample values and explicitly selected rows. Article conditions, group expansion, plugin output, actual measurements and template styles must be verified on the site. The preview supports basic colour, spacing, font, alignment and border declarations. It skips external resources and unrestricted CSS. Automatic columns are approximated.
+
+![Desktop preview showing the selected rows with sample values](images/preview50.jpg)
+
+In this example, **Members** appears in the editor because the row is selected. Guests cannot see the restricted field on the article. The **Video** row disappears when you select Mobile. Its iframe can still load on the site because device visibility uses CSS.
 
 ## 3. Choose a display layout
 
