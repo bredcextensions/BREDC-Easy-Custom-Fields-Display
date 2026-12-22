@@ -45,3 +45,4 @@
 .bredc-tabs > [role="tablist"] > button[aria-selected="true"] { border-bottom-color:currentColor; font-weight:bold; }
 .bredc-tabs > [role="tabpanel"][hidden] { display:none !important; }
 .bredc-fields.bredc-definition dd { margin-inline-start:0; margin-bottom:1rem; }
+:is(.bredc-fields,.bredc-group) :focus-visible { outline:3px solid currentColor; outline-offset:3px; }

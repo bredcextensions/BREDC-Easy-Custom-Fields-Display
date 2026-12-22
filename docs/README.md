@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.8.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.8.0/mod_bredceasyfields-0.8.0.zip) · [Live test results](testing.md)
+[Download the 0.9.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.9.0/mod_bredceasyfields-0.9.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.8.0**  
+> **Editing rows in 0.9.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -24,6 +24,22 @@ Use one module to display a different set of values on each article. For example
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
+
+### Editing in 0.9.0
+
+**Add multiple fields** opens a searchable list of unselected article fields. Tick the fields to add and choose **Add selected**. Clear any filters and drag the rows into your preferred order. **Duplicate** copies a row's settings, including its template, conditions and paused state, to one unused field. If all fields are already selected, remove an unused row or create another article field first.
+
+**Formatting and links** shows controls relevant to the chosen format. Switching formats retains earlier settings. Comparison text appears only for operators that use it. Choose Fallback to reveal fallback text. The eight illustrated layout buttons and the standard Display layout selector edit the same setting.
+
+**Article preview** loads a real frontend page inside the module editor. Enter a positive article ID and select **Load article**. The page uses saved settings, normal frontend permissions and actual plugin output. Save first to check changes. Menu assignments, publishing, module position and article insertion still apply. If embedding is blocked, use **Open article in new tab**. **Live preview** remains the quick sample for unsaved settings. Escape closes either preview.
+
+**Value HTML template** in Field options controls the contents of the value area. Use exactly one `{value}`, which preserves prepared plugin or formatted output. Include `{prefix}`, `{suffix}`, `{label}` or `{field:2}` where needed. These tokens supply escaped text. Hide the normal label when you put it inside the value. An example follows.
+
+```html
+<strong>{prefix}{value}</strong> <small>{suffix}</small>
+```
+
+Supported tags are strong, em, span, small, b, i, mark, code, sup, sub and br without attributes. Unsupported markup is shown as text. Unbalanced supported tags, missing or repeated value tokens and oversized templates fall back to standard output. Use the row CSS controls for styling. Existing 0.7.0 and 0.8.0 JSON exports receive an empty template when imported.
 
 ### Settings and field templates
 

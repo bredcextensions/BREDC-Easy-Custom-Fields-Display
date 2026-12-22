@@ -3,12 +3,13 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
 use Bredc\Module\EasyFields\Site\Helper\Rules;
+use Bredc\Module\EasyFields\Site\Helper\Presentation;
 use Bredc\Module\EasyFields\Site\Helper\Design;
 
 $visual = Design::styles($params);
 if (isset($app) && method_exists($app, 'getDocument')) {
     $app->getDocument()->getWebAssetManager()->registerAndUseStyle(
-        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.8.0']
+        'mod_bredceasyfields.columns', 'mod_bredceasyfields/columns.css', ['version' => '0.9.0']
     );
 }
 
@@ -36,7 +37,7 @@ $definition = $mode === 'definition';
 $tabs = $mode === 'tabs';
 if ($tabs && isset($app) && method_exists($app, 'getDocument')) {
     $app->getDocument()->getWebAssetManager()->registerAndUseScript(
-        'mod_bredceasyfields.tabs', 'mod_bredceasyfields/tabs.js', ['version'=>'0.8.0'], ['defer'=>true]
+        'mod_bredceasyfields.tabs', 'mod_bredceasyfields/tabs.js', ['version'=>'0.9.0'], ['defer'=>true]
     );
 }
 $labels = (bool) $params->get('show_labels', 1);
@@ -147,7 +148,8 @@ foreach ($segments as $segment) :
                 // Only plugin-prepared markup (or an already escaped fallback) is HTML.
                 echo $position === 'before_value' ? $before : '';
                 if (trim((string) $field->value) !== '') {
-                    echo $escape($options['prefix'] ?? ''), $field->value, $escape($options['suffix'] ?? '');
+                    echo Presentation::template((string) ($options['html_template'] ?? ''), (string) $field->value,
+                        $caption !== '' ? $caption : Text::_($field->label ?: $field->title), $options, $fieldSources ?? []);
                 }
                 echo $position === 'after_value' ? $after : '';
             ?></<?= $value ?>>

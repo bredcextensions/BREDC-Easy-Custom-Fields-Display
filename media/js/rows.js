@@ -44,7 +44,10 @@
       });
     }
 
-    new MutationObserver(renumber).observe(root, { childList: true, subtree: true });
+    new MutationObserver(records=>{
+      if (!records || records.some(record=>[...record.addedNodes,...record.removedNodes]
+        .some(node=>node.nodeType===1 && (node.matches('.subform-repeatable-group') || node.querySelector('.subform-repeatable-group'))))) renumber();
+    }).observe(root, { childList: true, subtree: true });
     root.closest('form')?.addEventListener('submit', renumber, true);
     renumber();
   }

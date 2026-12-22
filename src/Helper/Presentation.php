@@ -13,6 +13,47 @@ final class Presentation
         }, $text);
     }
 
+    // Parse the template before inserting any dynamic text or prepared plugin output.
+    public static function template(string $template, string $value, string $label, array $options, array $sources): string
+    {
+        $escape = static fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $plain = $escape($options['prefix'] ?? '') . $value . $escape($options['suffix'] ?? '');
+        if (trim($template) === '' || strlen($template) > 8192 || substr_count(strtolower($template), '{value}') !== 1) {
+            return $plain;
+        }
+        $pieces = preg_split('~(</?(?:strong|em|span|small|b|i|mark|code|sup|sub)>|<br\s*/?>|\{(?:label|value|prefix|suffix|field:\d+)\})~i', $template, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $stack = [];
+        $out = '';
+        foreach ($pieces as $i => $part) {
+            if ($i % 2 === 0) {
+                $out .= $escape($part);
+                continue;
+            }
+            $token = strtolower($part);
+            if ($token[0] === '<') {
+                if (str_starts_with($token, '<br')) {
+                    $out .= '<br>';
+                    continue;
+                }
+                if ($token[1] === '/') {
+                    if (array_pop($stack) !== substr($token, 2, -1)) return $plain;
+                } else {
+                    $stack[] = substr($token, 1, -1);
+                }
+                $out .= $token;
+                continue;
+            }
+            $out .= match ($token) {
+                '{value}' => $value,
+                '{label}' => $escape($label),
+                '{prefix}' => $escape($options['prefix'] ?? ''),
+                '{suffix}' => $escape($options['suffix'] ?? ''),
+                default => $escape(self::expand($token, $sources)),
+            };
+        }
+        return $stack ? $plain : $out;
+    }
+
     public static function render($raw, string $prepared, array $o): string
     {
         $format = $o['value_format'] ?? 'native';

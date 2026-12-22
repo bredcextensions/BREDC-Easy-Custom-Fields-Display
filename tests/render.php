@@ -252,5 +252,14 @@ foreach (['accordion'=>'<summary class="bredc-label','tabs'=>'bredc-tabs','defin
     $html=ob_get_clean();
     assert(str_contains($html,$needle),$layout);
 }
+$template = [\Bredc\Module\EasyFields\Site\Helper\Presentation::class,'template'];
+$opts=['prefix'=>'<','suffix'=>'!'];
+assert($template('<strong>{label}</strong><br>{prefix}{value}{suffix} {field:1}/{field:3}', '<b>0</b>', 'A&B', $opts, [1=>'Zero'])
+    === '<strong>A&amp;B</strong><br>&lt;<b>0</b>! Zero/');
+foreach (['','<i>{value}','{value}{value}','no token','<em>{value}</mark>'] as $bad)
+    assert($template($bad,'0','',$opts,[])==='&lt;0!');
+assert($template('<span title="x">{value}</span>','0','',[],[])==='0');
+assert($template('<img src="x">{value}','0','',[],[])==='&lt;img src=&quot;x&quot;&gt;0');
+assert($template('{field:7} {value}','0','',[],[7=>'{value}'])==='{value} 0');
 echo "Fixture tests passed\n";
 }

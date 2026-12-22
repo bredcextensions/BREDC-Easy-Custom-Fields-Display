@@ -27,6 +27,10 @@ final class Dispatcher extends AbstractModuleDispatcher
 
         $groups = array_filter(array_map('intval', (array) $data['params']->get('group_ids', [])));
 
+        // Avoid article and plugin work when every explicit row is paused.
+        if (!$groups && !array_filter($selected, static fn ($r) => ($r['row_status'] ?? '') !== 'paused')) {
+            return false;
+        }
         if (self::$preparing || (!$selected && !$groups) || $id < 1
             || $input->getCmd('option') !== 'com_content'
             || $input->getCmd('view') !== 'article'
@@ -62,9 +66,11 @@ final class Dispatcher extends AbstractModuleDispatcher
             self::$preparing = false;
         }
 
+        $levels = array_flip(array_map('intval', $levels));
+        $groupSet = array_flip($groups);
         $sources = [];
         foreach ($fields as $source) {
-            if (in_array((int) $source->access, $levels)) {
+            if (isset($levels[(int) $source->access])) {
                 $sources[(int) $source->id] = property_exists($source, 'rawvalue')
                     ? $source->rawvalue : $source->value;
             }
@@ -73,8 +79,8 @@ final class Dispatcher extends AbstractModuleDispatcher
         $eligible = [];
         foreach ($fields as $field) {
             $id = (int) $field->id;
-            if ((!isset($selected[$id]) && !in_array((int) ($field->group_id ?? 0), $groups, true))
-                || !in_array((int) $field->access, $levels)) {
+            if ((!isset($selected[$id]) && !isset($groupSet[(int) ($field->group_id ?? 0)]))
+                || !isset($levels[(int) $field->access])) {
                 continue;
             }
 
@@ -95,16 +101,17 @@ final class Dispatcher extends AbstractModuleDispatcher
                     : '';
             }
             foreach (['custom_label','prefix','suffix','link_target','link_text','image_alt'] as $key) {
-                if (isset($options[$key])) {
+                if (isset($options[$key]) && str_contains($options[$key], '{field:')) {
                     $options[$key] = Presentation::expand($options[$key], $sources);
                 }
             }
-            if (!$empty) {
+            if (!$empty && ($options['value_format'] ?? 'native') !== 'native') {
                 $copy->value = Presentation::render($sources[$id] ?? null, (string) $field->value, $options);
             }
             if (isset($selected[$id])) $selected[$id] = $options;
             $eligible[$id] = $copy;
         }
+        $data['fieldSources'] = $sources;
         $data['fieldOptions'] = $selected;
 
         // Keep the first occurrence of each explicit row, then append group fields.

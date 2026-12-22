@@ -26,6 +26,7 @@
   }
   const read = controls => Object.fromEntries([...controls].map(([k, el]) => [k, el.value]));
   const defaults = {
+    "html_template": "",
     "row_status": "active",
     "preview_value": "",
     "custom_label": "",
@@ -89,6 +90,9 @@
   const additions = {"value_format": "native", "decimals": "2", "notation": "dot", "currency": "USD", "date_order": "dmy", "link_target": "", "link_text": "", "link_style": "plain", "new_window": "no", "image_alt": "", "image_width": "", "image_height": "", "image_ratio": "auto", "image_fit": "cover", "image_load": "lazy", "join_groups": "all", "match_second": "all", "source_3": "0", "operator_3": "off", "expected_3": "", "source_4": "0", "operator_4": "off", "expected_4": ""};
   const invalid = key => { throw Error('Invalid or unavailable setting: ' + key); };
   function plan(controls, data) {
+    if (data && controls.has('html_template') && !Object.hasOwn(data,'html_template')) {
+      data = {html_template:'',...data};
+    }
     if (data && controls.has('value_format') && !Object.keys(additions).some(k => Object.hasOwn(data,k))) {
       data = {...additions,...data};
     }
@@ -128,6 +132,8 @@
         warn('Different group display modes. The first visible row wins.');
       if (!r.group_heading && r.group_display !== 'fixed') warn('Enter a group heading to enable folding.');
       last = r;
+      if (r.html_template && (r.html_template.match(/\{value\}/gi) || []).length !== 1)
+        warn('Include {value} exactly once in the HTML template.');
       if (r.row_status === 'paused') return;
       if (['mobile','tablet','desktop'].every(d => r['on_'+d] === 'hide')) warn('Hidden on every device.');
       if (r.value_format === 'image' && r.image_height && r.image_width && r.image_ratio !== 'auto')
@@ -227,6 +233,85 @@
       make('small','Use trusted JSON only. Match the row count before import. Joomla group selections, publishing and permissions stay unchanged.'),
       line,area,file,output);
     bar.before(tools,notice);
+    // Let Joomla create each row, including its own field widgets and remove/move handlers.
+    function pick(source) {
+      const subform = root.querySelector('joomla-field-subform');
+      const selector = 'select[name$="[field_id]"]';
+      const list = subform.querySelector(selector) || subform.querySelector('template')?.content.querySelector(selector);
+      const used = new Set(rows().map(map=>map.get('field_id').value));
+      const dialog = make('dialog','','bredc-picker');
+      const title = source ? 'Duplicate to another field' : 'Add multiple fields';
+      dialog.setAttribute('aria-label',title);
+      const search = make('input','','form-control');
+      search.type = 'search';
+      search.placeholder = 'Search available fields';
+      search.setAttribute('aria-label',search.placeholder);
+      const choices = make('div','','bredc-choices');
+      for (const opt of list?.options || []) {
+        if (!Number(opt.value) || used.has(opt.value) || opt.disabled) continue;
+        const input = make('input','','form-check-input');
+        input.type = source ? 'radio' : 'checkbox';
+        input.name = 'field-choice';
+        input.value = opt.value;
+        const label = make('label',opt.text);
+        label.prepend(input);
+        choices.append(label);
+      }
+      if (!choices.childElementCount) choices.textContent = 'All available fields are already selected.';
+      search.addEventListener('input',()=>{
+        for (const label of choices.children) label.hidden = !label.textContent.toLowerCase().includes(search.value.toLowerCase());
+      });
+      const submit = button(source ? 'Duplicate field' : 'Add selected',()=>{
+        const ids = [...choices.querySelectorAll('input:checked')].map(el=>el.value);
+        if (!ids.length) return;
+        const add = subform.querySelector(':scope > .btn-toolbar .group-add') || subform.querySelector('.group-add');
+        const filter = bar.querySelector('input');
+        filter.value = '';
+        filter.dispatchEvent(new Event('input',{bubbles:true}));
+        let added = 0, last;
+        for (const id of ids) {
+          const before = new Set(subform.querySelectorAll('.subform-repeatable-group'));
+          add?.click();
+          const row = [...subform.querySelectorAll('.subform-repeatable-group')].find(el=>!before.has(el));
+          if (!row) break;
+          const field = row.querySelector(selector);
+          if (source) {
+            const changes = [];
+            for (const [key,el] of source) {
+              const target = row.querySelector('[name$="['+key+']"]');
+              if (target && key !== 'field_id') changes.push([target,el.value]);
+            }
+            write(changes);
+          }
+          write([[field,id]]);
+          last = field;
+          added++;
+        }
+        dialog.close();
+        last?.focus();
+        feedback.textContent = added + ' of ' + ids.length + ' fields added.' + (added < ids.length ? ' Check the row limit.' : '');
+      });
+      submit.disabled = true;
+      choices.addEventListener('change',()=>{submit.disabled = !choices.querySelector('input:checked');});
+      dialog.append(make('h3',title),search,choices,make('small','Already selected fields are excluded.'),
+        make('div','','mb-2'),button('Cancel',()=>dialog.close()),submit);
+      dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+      document.body.append(dialog);
+      dialog.showModal();
+    }
+    const feedback = make('div','','small');
+    feedback.setAttribute('role','status');
+    const bulk = button('Add multiple fields',()=>pick(null));
+    bar.before(bulk,feedback);
+    let queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        refresh();
+      });
+    }
     function refresh() {
       const all = rows();
       const warnings = issues(all.map(read));
@@ -240,7 +325,7 @@
         target.delete('field_id');
         const save = button('Export template',()=> exportData(target));
         save.classList.add('bredc-extra');
-        actions.append(save,button('Apply template',()=>load(target)),button('Reset field',async ()=>{
+        actions.append(button('Duplicate',()=>pick(target)),save,button('Apply template',()=>load(target)),button('Reset field',async ()=>{
           if (await confirmChange('Reset all options for this row and keep its field selection?')) {
             write(plan(target,defaults));
             refresh();
@@ -261,9 +346,9 @@
       }
       preset.after(gallery);
     }
-    root.addEventListener('change',refresh);
-    root.addEventListener('input',event=>{if (event.target.name) refresh();});
-    new MutationObserver(refresh).observe(root,{childList:true,subtree:true});
+    root.addEventListener('change',schedule);
+    root.addEventListener('input',event=>{if (event.target.name) schedule();});
+    new MutationObserver(schedule).observe(root,{childList:true,subtree:true});
     refresh();
   }
 })();

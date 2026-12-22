@@ -6,6 +6,10 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Price tab with currency and an article field placeholder](docs/images/tabs80.jpg)
 
+## Version 0.9.0
+
+[Choose multiple fields, duplicate a row and preview an article](docs/README.md#editing-in-090). The editor adapts to the selected format and includes eight illustrated layout choices. Value templates support simple inline HTML and placeholders. Keyboard focus is clearer, editor refreshes are batched and fully paused lists can skip article processing.
+
 ## Version 0.8.0
 
 [Format field values](docs/README.md#formatting-and-links) as dates, numbers, currency, percentages, links, buttons or images. Insert accessible values into captions with `{field:2}`. Combine two pairs of conditions and choose Accordion, Tabs or Definition list alongside the five existing layouts. Existing rows keep Joomla and plugin output by default.

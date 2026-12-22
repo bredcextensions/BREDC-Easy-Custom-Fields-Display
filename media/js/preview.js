@@ -36,6 +36,15 @@
     const device = panel.querySelector('select');
     const param = key => form.elements.namedItem('jform[params][' + key + ']')?.value || '';
     const design = key => param('design_' + key);
+    let queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        render();
+      });
+    }
     function render() {
       if (panel.hidden) return;
       const palette = presets[design('preset')];
@@ -143,11 +152,17 @@
       open.setAttribute('aria-expanded', String(visible));
       render();
     }
-    open.addEventListener('click', () => toggle(panel.hidden));
-    panel.querySelector('button').addEventListener('click', () => toggle(false));
-    device.addEventListener('change', render);
-    form.addEventListener('input', render);
-    form.addEventListener('change', render);
-    new MutationObserver(render).observe(root, {childList:true, subtree:true});
+    open.addEventListener('click', () => {toggle(panel.hidden); if (!panel.hidden) device.focus();});
+    panel.querySelector('button').addEventListener('click', () => {toggle(false);open.focus();});
+    panel.addEventListener('keydown',event=>{
+      if (event.key === 'Escape') {
+        toggle(false);
+        open.focus();
+      }
+    });
+    device.addEventListener('change', schedule);
+    form.addEventListener('input', schedule);
+    form.addEventListener('change', schedule);
+    new MutationObserver(schedule).observe(root, {childList:true, subtree:true});
   }
 })();

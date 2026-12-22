@@ -1,3 +1,7 @@
+# Version 0.9.0 verification
+
+Run the existing PHP and Node checks below. Template fixtures cover nesting, escaping, invalid markup, repeated tokens, inaccessible placeholders and preservation of prepared output. An optional local editor fixture runs with Playwright and Chromium using `node tests/editor.cjs`. Set CHROMIUM to a local executable if needed.
+
 # Version 0.8.0 verification
 
 The PHP fixtures cover formatting, zero, invalid dates, image sizing, escaping, link targets, missing sources, operators, group logic and all three new layouts. Node tests check row actions, reset and transfer validation.

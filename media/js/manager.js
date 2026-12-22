@@ -41,6 +41,15 @@
       else row.append(group);
       return group;
     }
+    let queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        refresh();
+      });
+    }
     function refresh() {
       const query = search.value.trim().toLowerCase();
       const seen = new Set();
@@ -67,11 +76,11 @@
       const output = bar.querySelector('small');
       if (output.textContent !== count) output.textContent = count;
     }
-    search.addEventListener('input', refresh);
+    search.addEventListener('input', schedule);
     search.addEventListener('keydown', event => {
       if (event.key === 'Enter') event.preventDefault();
     });
-    root.addEventListener('change', refresh);
+    root.addEventListener('change', schedule);
     root.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button) return;
@@ -99,7 +108,7 @@
       }
       refresh();
     });
-    new MutationObserver(refresh).observe(root, {childList:true, subtree:true});
+    new MutationObserver(schedule).observe(root, {childList:true, subtree:true});
     refresh();
   }
 })();
