@@ -15,7 +15,13 @@ final class Dispatcher extends AbstractModuleDispatcher
         $data = parent::getLayoutData();
         $input = $data['input'];
         $id = $input->getInt('id');
-        $selected = array_map('intval', (array) $data['params']->get('field_ids', []));
+        $selected = [];
+        foreach ((array) $data['params']->get('display_fields', []) as $entry) {
+            $key = (int) (((array) $entry)['field_id'] ?? 0);
+            if ($key > 0) {
+                $selected[$key] = true;
+            }
+        }
 
         $groups = array_filter(array_map('intval', (array) $data['params']->get('group_ids', [])));
 
@@ -56,7 +62,7 @@ final class Dispatcher extends AbstractModuleDispatcher
 
         $eligible = [];
         foreach ($fields as $field) {
-            if ((in_array((int) $field->id, $selected, true)
+            if ((isset($selected[(int) $field->id])
                 || in_array((int) ($field->group_id ?? 0), $groups, true))
                 && in_array((int) $field->access, $levels)
                 && is_scalar($field->value) && trim((string) $field->value) !== '') {
@@ -64,16 +70,9 @@ final class Dispatcher extends AbstractModuleDispatcher
             }
         }
 
-        // Ordering never grants visibility to unselected or inaccessible fields.
-        $rows = [];
-        foreach ((array) $data['params']->get('field_order', []) as $entry) {
-            $key = (int) (((array) $entry)['field_id'] ?? 0);
-            if (isset($eligible[$key])) {
-                $rows[$key] = $eligible[$key];
-            }
-        }
-
-        $data['rows'] = array_values($rows + $eligible);
+        // Keep the first occurrence of each explicit row, then append group fields.
+        $rows = array_replace(array_intersect_key($selected, $eligible), $eligible);
+        $data['rows'] = array_values($rows);
 
         return $data['rows'] ? $data : false;
     }

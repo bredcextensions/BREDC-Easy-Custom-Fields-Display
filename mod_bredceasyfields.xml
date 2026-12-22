@@ -2,9 +2,10 @@
 <extension type="module" client="site" method="upgrade">
     <name>MOD_BREDCEASYFIELDS</name>
     <author>BREDC Extensions</author>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
     <description>MOD_BREDCEASYFIELDS_DESC</description>
     <namespace path="src">Bredc\Module\EasyFields</namespace>
+    <scriptfile>script.php</scriptfile>
     <files>
         <folder module="mod_bredceasyfields">services</folder>
         <folder>src</folder>
@@ -14,9 +15,17 @@
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field name="field_ids" type="sql" label="MOD_BREDCEASYFIELDS_FIELDS"
-                    query="SELECT id, title, name FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
-                    key_field="id" value_field="title" multiple="true" layout="joomla.form.field.list-fancy-select" filter="int_array" />
+                <field name="display_fields" type="subform" label="MOD_BREDCEASYFIELDS_ORDER"
+                    description="MOD_BREDCEASYFIELDS_ORDER_DESC" multiple="true" buttons="add,remove,move"
+                    layout="joomla.form.field.subform.repeatable-table">
+                    <form>
+                        <field name="field_id" type="sql" label="MOD_BREDCEASYFIELDS_FIELD" filter="integer"
+                            query="SELECT id, CONCAT(title, ' — ', CASE WHEN type LIKE 'acf%' THEN 'ACF' WHEN type IN ('calendar','checkboxes','color','editor','imagelist','integer','list','media','radio','repeatable','sql','subform','text','textarea','url','user','usergrouplist') THEN 'Joomla' ELSE 'Plugin' END, ' (', type, ') #', id) AS field_label FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
+                            key_field="id" value_field="field_label">
+                            <option value="0">JSELECT</option>
+                        </field>
+                    </form>
+                </field>
                 <field name="group_ids" type="sql" label="MOD_BREDCEASYFIELDS_GROUPS"
                     query="SELECT id, title FROM #__fields_groups WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
                     key_field="id" value_field="title" multiple="true" layout="joomla.form.field.list-fancy-select" filter="int_array" />
@@ -26,17 +35,6 @@
                     <option value="table">MOD_BREDCEASYFIELDS_TABLE</option>
                     <option value="cards">MOD_BREDCEASYFIELDS_CARDS</option>
                     <option value="grid">MOD_BREDCEASYFIELDS_GRID</option>
-                </field>
-                <field name="field_order" type="subform" label="MOD_BREDCEASYFIELDS_ORDER"
-                    description="MOD_BREDCEASYFIELDS_ORDER_DESC" multiple="true" buttons="add,remove,move"
-                    layout="joomla.form.field.subform.repeatable-table">
-                    <form>
-                        <field name="field_id" type="sql" label="MOD_BREDCEASYFIELDS_FIELD" filter="integer"
-                            query="SELECT id, title FROM #__fields WHERE context = 'com_content.article' AND state = 1 ORDER BY title"
-                            key_field="id" value_field="title">
-                            <option value="0">JSELECT</option>
-                        </field>
-                    </form>
                 </field>
                 <field name="show_labels" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="MOD_BREDCEASYFIELDS_LABELS">
                     <option value="0">JNO</option>

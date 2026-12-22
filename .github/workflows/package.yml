@@ -1,0 +1,27 @@
+name: Package Joomla release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and attach the Joomla installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eu
+          version=$(python3 -c 'import xml.etree.ElementTree as e; print(e.parse("mod_bredceasyfields.xml").findtext("version"))')
+          test "$TAG" = "v$version"
+          find services src tmpl tests script.php -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -d zend.assertions=1 -d assert.exception=1 tests/render.php
+          file="mod_bredceasyfields-$version.zip"
+          zip -qr "$file" mod_bredceasyfields.xml script.php services src tmpl language
+          unzip -t "$file"
+          gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"

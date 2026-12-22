@@ -1,31 +1,23 @@
 # BREDC Easy Custom Fields Display
 
-A Joomla site module for the current single article. Target versions are Joomla 5.4 and 6.x.
+A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
-## Version 0.2.0
+## Version 0.2.1
 
-Choose Vertical, Horizontal, Table, Cards or Grid under Display layout. The Advanced layout setting remains available for template overrides. Existing modules default to Vertical.
+1. Install the release ZIP through System → Install → Extensions. To upgrade, install over the previous version. Do not uninstall first.
+2. Under Content → Site Modules open **BREDC Easy Custom Fields Display**. In **Fields to display**, add a row, choose a field and drag the handle to set its position. Removing a row removes that individual selection. A field appears once, at its first position.
+3. The picker shows the title, provider, plugin type and field ID. For example, Video — ACF (acfvideo) #4. Plugins must be installed and enabled. The module uses Joomla's prepared field output.
+4. Optionally select whole groups. Their remaining fields follow the individual rows in Joomla order. Removing a row does not exclude that field from a selected group. Leave both controls empty to display nothing.
+5. Choose Vertical, Horizontal, Table, Cards or Grid. Use Advanced for template overrides. Save and reopen to check the order.
 
-Select individual fields, groups or both. Groups automatically include newly added eligible fields. Overlapping selections appear once. To change the order, add rows under Field order and drag them into place. Fields listed there appear first if eligible. Remaining fields follow Joomla order. Ordering alone never selects a field.
+### Upgrades
 
-Run `php -d zend.assertions=1 tests/render.php` to test the dispatcher and layouts using synthetic data. Version 0.1.0 was tested on JoomlaDemo.xyz with Joomla 6.2.2 and PHP 8.5.14. The settings saved and guest output included the zero price and custom CSS while omitting a registered-only field. Version 0.2.0 needs a live upgrade and save/reopen test.
+During an update the installer converts existing individual selections and their explicit order. Previously unordered individual selections follow in field catalogue order. Old ordering rows that were never individually selected do not become individual selections. Group-only fields follow their group membership in Joomla order. Existing layout, CSS, access and assignment settings are retained. Back up the module settings before upgrading. Older versions cannot read the new list format.
 
-## Release checklist
+## Inserting in an article
 
-1. Use Joomla's standard Site Modules form for publishing, access, languages, menu assignment, layouts and module class.
-2. Let editors choose article fields by title. Display only selected, accessible fields in Joomla order, using Joomla's field plugin output. Preserve zero values and omit empty rows.
-3. Support native article insertion and per-instance CSS declarations for the container, labels and values.
-4. Before release, test on both target versions with two articles, restricted fields, guest and registered views, empty values, media, multiple module instances and template overrides.
-
-## Installation and use
-
-Download the repository ZIP from Code → Download ZIP and install via System → Install → Extensions. Alternatively zip the XML, services, src, tmpl and language folders together with the manifest at the archive root.
-
-1. Under Content → Site Modules create **BREDC Easy Custom Fields Display**. Select fields or groups. Leaving both fields and groups empty displays nothing.
-2. Publish with title hidden, assign the relevant menus and use a position your template does not render, e.g. `bredc-inline`.
-3. Enable **Content - Load Modules**. In the article editor use CMS Content → Module or place `{loadmoduleid 123}` on its own line, replacing 123 with your saved module ID. Reuse that ID in other articles.
-4. Set each field's Automatic Display to **Do not automatically display** if Joomla already shows it elsewhere.
+Publish with the title hidden, assign relevant menus and use a position your template does not render, e.g. `bredc-inline`. Enable **Content - Load Modules**. In the article editor choose CMS Content → Module or place `{loadmoduleid 123}` on its own line with your saved module ID. Reuse that ID in other articles. Set the fields' Automatic Display to **Do not automatically display** if Joomla already shows them.
 
 For example enter `padding: 1rem; border: 1px solid #ddd; border-radius: .5rem;` under Container CSS and `font-weight: 700; color: #175783;` under Label CSS. Enter declarations only. For complex rules use your template stylesheet with .bredc-fields, .bredc-row, .bredc-label and .bredc-value. Only trusted editors should manage CSS.
 
-Single article views only. Blog listings, article edit forms and unrelated components are excluded. Module caching is disabled. This is a development build pending live Joomla testing.
+Single article views only. Module caching is disabled. Test with `php -d zend.assertions=1 tests/render.php`. These are simulated tests. On a staging site also verify upgrade, drag/save/reopen, group-only selection, guest versus registered access and ACF output.
