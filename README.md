@@ -2,7 +2,15 @@
 
 A Joomla site module for the current single article. Target versions are Joomla 5.4 and 6.x.
 
-## Implementation plan
+## Version 0.2.0
+
+Choose Vertical, Horizontal, Table, Cards or Grid under Display layout. The Advanced layout setting remains available for template overrides. Existing modules default to Vertical.
+
+Select individual fields, groups or both. Groups automatically include newly added eligible fields. Overlapping selections appear once. To change the order, add rows under Field order and drag them into place. Fields listed there appear first if eligible. Remaining fields follow Joomla order. Ordering alone never selects a field.
+
+Run `php -d zend.assertions=1 tests/render.php` to test the dispatcher and layouts using synthetic data. Version 0.1.0 was tested on JoomlaDemo.xyz with Joomla 6.2.2 and PHP 8.5.14. The settings saved and guest output included the zero price and custom CSS while omitting a registered-only field. Version 0.2.0 needs a live upgrade and save/reopen test.
+
+## Release checklist
 
 1. Use Joomla's standard Site Modules form for publishing, access, languages, menu assignment, layouts and module class.
 2. Let editors choose article fields by title. Display only selected, accessible fields in Joomla order, using Joomla's field plugin output. Preserve zero values and omit empty rows.
@@ -13,7 +21,7 @@ A Joomla site module for the current single article. Target versions are Joomla 
 
 Download the repository ZIP from Code → Download ZIP and install via System → Install → Extensions. Alternatively zip the XML, services, src, tmpl and language folders together with the manifest at the archive root.
 
-1. Under Content → Site Modules create **BREDC Easy Custom Fields Display**. Select the fields to show. Saving an empty selection displays nothing.
+1. Under Content → Site Modules create **BREDC Easy Custom Fields Display**. Select fields or groups. Leaving both fields and groups empty displays nothing.
 2. Publish with title hidden, assign the relevant menus and use a position your template does not render, e.g. `bredc-inline`.
 3. Enable **Content - Load Modules**. In the article editor use CMS Content → Module or place `{loadmoduleid 123}` on its own line, replacing 123 with your saved module ID. Reuse that ID in other articles.
 4. Set each field's Automatic Display to **Do not automatically display** if Joomla already shows it elsewhere.

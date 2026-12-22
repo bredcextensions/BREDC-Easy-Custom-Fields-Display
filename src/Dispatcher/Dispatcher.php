@@ -17,7 +17,9 @@ final class Dispatcher extends AbstractModuleDispatcher
         $id = $input->getInt('id');
         $selected = array_map('intval', (array) $data['params']->get('field_ids', []));
 
-        if (self::$preparing || !$selected || $id < 1
+        $groups = array_filter(array_map('intval', (array) $data['params']->get('group_ids', [])));
+
+        if (self::$preparing || (!$selected && !$groups) || $id < 1
             || $input->getCmd('option') !== 'com_content'
             || $input->getCmd('view') !== 'article'
             || $input->getCmd('task', '') !== '') {
@@ -52,14 +54,26 @@ final class Dispatcher extends AbstractModuleDispatcher
             self::$preparing = false;
         }
 
-        $data['rows'] = [];
+        $eligible = [];
         foreach ($fields as $field) {
-            if (in_array((int) $field->id, $selected, true)
+            if ((in_array((int) $field->id, $selected, true)
+                || in_array((int) ($field->group_id ?? 0), $groups, true))
                 && in_array((int) $field->access, $levels)
                 && is_scalar($field->value) && trim((string) $field->value) !== '') {
-                $data['rows'][] = $field;
+                $eligible[(int) $field->id] = $field;
             }
         }
+
+        // Ordering never grants visibility to unselected or inaccessible fields.
+        $rows = [];
+        foreach ((array) $data['params']->get('field_order', []) as $entry) {
+            $key = (int) (((array) $entry)['field_id'] ?? 0);
+            if (isset($eligible[$key])) {
+                $rows[$key] = $eligible[$key];
+            }
+        }
+
+        $data['rows'] = array_values($rows + $eligible);
 
         return $data['rows'] ? $data : false;
     }
