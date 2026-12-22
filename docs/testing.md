@@ -1,3 +1,13 @@
+# Joomla 0.2.3 verification
+
+On 22 December 2026, JoomlaDemo.xyz successfully installed the public release over 0.2.2. Manage Extensions showed the enabled site module at 0.2.3. The installer includes LICENSE and NOTICE.txt.
+
+- The locally built installer, GitHub release asset and published feed matched SHA-256 `e692fa66db1abe8b1c375aa23198086a7a897b401a202262ec0e54f057db7307`.
+- Joomla registered the enabled update site. A module-only update check recorded a successful fetch with no warning and no pending version.
+- The module settings matched the pre-test snapshot, including field order. The guest page returned HTTP 200 with Price, Version and ACF Video, a visible zero price and no restricted member value.
+
+A future version is needed to verify installing a newer release through Joomla's updater. The 0.2.3 installation used Install from URL. The tests do not establish compatibility with every ACF plugin or Joomla 5.4.
+
 # Joomla 0.2.2 verification
 
 The editor keeps each dropdown name, ID and label aligned with the row order. This applies only to the BREDC field list.
