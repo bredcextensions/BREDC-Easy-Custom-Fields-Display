@@ -4,11 +4,11 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 [Download installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/latest) · [Illustrated user guide](docs/README.md) · [Live test results](docs/testing.md)
 
-![Eight layout choices in the Joomla dark theme with Vertical selected](docs/images/layouts91.jpg)
+![Version 1.0.0 layout selector in Joomla with Cards selected](docs/images/light100.jpg)
 
 ## Version 1.0.0
 
-The first stable release keeps the 0.9.1 settings format. Choose a field, select its layout and publish the module on a single article. For an inline example, use `{loadmoduleid 128}` with your own module ID. Start with [the illustrated guide](docs/README.md), [troubleshooting](docs/README.md#troubleshooting) or the [JED listing draft](docs/jed.md).
+Version 1.0.0 keeps the 0.9.1 settings format. Choose a field, select its layout and publish the module on a single article. For an inline example, use `{loadmoduleid 128}` with your own module ID. Start with [the illustrated guide](docs/README.md), [troubleshooting](docs/README.md#troubleshooting) or the [JED listing draft](docs/jed.md).
 
 ## Version 0.9.1
 

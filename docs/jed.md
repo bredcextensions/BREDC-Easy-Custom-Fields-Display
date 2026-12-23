@@ -31,5 +31,5 @@ Requires single-article view. Joomla field plugins must be enabled for their own
 - Check the current [JED submission requirements](https://extensions.joomla.org/support/knowledgebase/submission-requirements/submission-requirements-made-easy/) and [entry checklists](https://extensions.joomla.org/support/knowledgebase/submission-requirements/jed-entries-checklists/).
 - Confirm publisher details, category, support contact and artwork rights. Use BREDC branding. Do not imply Joomla endorsement.
 - Upload the installer from the release page. Keep the repository source archives out of the installer field. Review the directory's automated checks and address any findings.
-- Use the [layout gallery](images/layouts91.jpg), [frontend tabs](images/tabs80.jpg) and [settings transfer](images/transfer70.jpg) as supporting examples. Confirm the images meet current submission dimensions.
+- Use the [light layout gallery](images/light100.jpg), [dark layout gallery](images/dark100.jpg), [frontend tabs](images/tabs80.jpg) and [settings transfer](images/transfer70.jpg) as supporting examples. Confirm the images meet current submission dimensions.
 - Verify current download and support links before submitting. No public demo link is assumed.

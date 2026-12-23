@@ -16,6 +16,14 @@ Use one module to display a different set of values on each article. For example
 
 [Field selection](#2-select-and-order-fields) · [Layouts](#3-choose-a-display-layout) · [Inline placement](#4-publish-in-a-position-or-inside-the-article) · [Troubleshooting](#troubleshooting) · [Upgrade and removal](#6-receive-updates)
 
+### Version 1.0.0 in both administrator themes
+
+The highlighted tile follows the Display layout selector. The two screenshots show different selections. Changing the administrator theme does not change the saved layout.
+
+![Light theme with Cards selected on Joomla 6.2.2](images/light100.jpg)
+
+![Dark theme with Vertical selected on Joomla 6.2.2](images/dark100.jpg)
+
 ## 1. Install and prepare an article
 
 1. In the Joomla administrator open **System → Install → Extensions** and upload the installer ZIP. For upgrades, back up your settings and install over the existing module.
@@ -33,6 +41,12 @@ Use one module to display a different set of values on each article. For example
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
+
+### Adding an ACF field
+
+Choose **Add multiple fields**, find the provider and field ID, then tick the desired entry. The example shows Video as the only unselected field. Keep **Joomla / plugin output** to render the ACF player. Save and use **Article preview** to confirm the video on an article that has a value.
+
+![ACF Video selected in the light-theme field picker on Joomla 6.2.2](images/acf100.jpg)
 
 ### Editor contrast in 0.9.1
 

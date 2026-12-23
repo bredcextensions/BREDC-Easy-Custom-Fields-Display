@@ -1,5 +1,17 @@
 # Version 1.0.0 verification
 
+## Live upgrade on JoomlaDemo.xyz · 23 December 2026
+
+Joomla 6.2.2 with PHP 8.5.14 installed the 1.0.0 release through Extensions Update over 0.9.1. Manage Extensions confirmed the enabled site module at ID 528. No further update remained. All 23 installer files matched the release tag. The local ZIP, GitHub asset and update feed agreed on SHA-256 `50389606c561ee17a7f522fa973c46f130107b99d24f30954b0df03d00ceede0`.
+
+| Check | Observed result |
+| --- | --- |
+| Administrator | Four layout tiles were exercised in dark mode and four in light mode. Each updated the standard selector. The original dark theme was restored. |
+| Row management | Removing and re-adding ACF Video retained the four original IDs in order and produced 244 unique control names. |
+| Saved template | The Tabs layout, EUR formatting and placeholder template survived Save. Article 2 displayed EUR 0.00 and Version Demo-0.1. |
+| Keyboard and plugin | ArrowRight selected Version, End reached the ACF YouTube player and Home returned to Price. Escape returned focus to Article preview. Playback was outside this check. |
+| Restoration | Module 128 matched the entire pre-upgrade record and was unlocked. The guest article returned HTTP 200 with Vertical, 11 px padding, Price (0), Version and Video. The restricted value and temporary currency output were absent. |
+
 ## Compatibility and regression tests · 23 December 2026
 
 The [hosted test run](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/actions/runs/51292146653) used isolated Joomla installations, PHP 8.3 and MariaDB 10.11. Both Joomla 5.4.0 and 6.0.0 passed each check below.
