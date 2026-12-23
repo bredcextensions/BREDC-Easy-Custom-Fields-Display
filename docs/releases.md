@@ -1,6 +1,6 @@
 # Publishing a Joomla module update
 
-1. Update the manifest version, user guide and test report. Keep the update site URL stable.
+1. Update the manifest version, [user guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display) and test report. Keep the update site URL stable.
 2. From a clean checkout run `python3 tools/package.py v1.0.0` with the intended tag. This creates a reproducible installer and a local preview of the feed. Test on staging. Do not commit the ZIP or the preview before the release.
 3. Publish a stable GitHub release from main with a matching version tag. The packaging workflow runs PHP and JavaScript tests, uploads the installer and verifies the downloaded bytes.
 4. The workflow updates only the root `updates.xml` on main, and only for the current latest stable release. If publication fails, check the Actions log and confirm the asset before retrying. Never replace an installer already advertised through the feed.

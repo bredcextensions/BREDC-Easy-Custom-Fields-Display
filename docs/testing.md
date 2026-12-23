@@ -231,4 +231,4 @@ Tested on JoomlaDemo.xyz with Joomla 6.2.2, Cassiopeia and a guest-facing single
 
 Regression criteria for a fix include unique names and IDs after repeated removal and insertion, and unchanged selections and order after saving and reopening. Test the sequence on a disposable module.
 
-[Back to the user guide](README.md)
+[Back to the user guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display)

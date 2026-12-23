@@ -1,5 +1,7 @@
 # Display article fields in Joomla
 
+[Read the illustrated guide on docs.bredc.com](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display)
+
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
 [Download the 1.0.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v1.0.0/mod_bredceasyfields-1.0.0.zip) · [Live test results](testing.md)
