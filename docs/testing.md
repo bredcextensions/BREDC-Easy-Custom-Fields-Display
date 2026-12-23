@@ -1,3 +1,23 @@
+# Version 1.0.0 verification
+
+## Compatibility and regression tests · 23 December 2026
+
+The [hosted test run](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/actions/runs/51292146653) used isolated Joomla installations, PHP 8.3 and MariaDB 10.11. Both Joomla 5.4.0 and 6.0.0 passed each check below.
+
+- Install 1.0.0 from the generated ZIP and check the enabled extension, installed manifest and editor asset.
+- Remove it, verify the files and registration are gone, then install the checksum-verified 0.9.1 package.
+- Upgrade to 1.0.0 and compare the module ID and stored parameters.
+- Publish a fixture module, request an article with a populated text field and check for the Tabs markup and value. Unpublish it and confirm the module disappears.
+- Remove the upgraded module and check the article and administrator login page still respond.
+
+The Chromium editor fixture passed bulk add, duplication, conditional controls, unique names, all eight layout choices, light and dark text colours, 390 px gallery width, article preview and Escape focus return. The fixture intercepts article requests locally. PHP rendering and Node regressions also passed.
+
+## Performance and accessibility review
+
+On PHP 8.4.28 CLI with 50 synthetic rows per layout and 100 timed renders after warmup, median template times ranged from 0.575 to 0.693 ms across eight layouts. The 95th percentiles ranged from 0.804 to 1.871 ms. This measures template work including icons and placeholders, excluding CMS, database, network and field plugin time. See [benchmark.php](../tests/benchmark.php). The dispatcher skips fully paused individual lists without group selections. Eligible requests still prepare article fields via Joomla, so third-party plugins can dominate page times.
+
+Keyboard checks cover dialog return focus and layout controls. The frontend tabs use a tab list, a single selected control and labelled panels. The accordion uses native disclosure controls. These checks do not constitute a full accessibility audit.
+
 # Version 0.9.1 verification
 
 ## JoomlaDemo.xyz · 23 December 2026

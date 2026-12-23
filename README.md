@@ -6,13 +6,17 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Eight layout choices in the Joomla dark theme with Vertical selected](docs/images/layouts91.jpg)
 
+## Version 1.0.0
+
+The first stable release keeps the 0.9.1 settings format. Choose a field, select its layout and publish the module on a single article. For an inline example, use `{loadmoduleid 128}` with your own module ID. Start with [the illustrated guide](docs/README.md), [troubleshooting](docs/README.md#troubleshooting) or the [JED listing draft](docs/jed.md).
+
 ## Version 0.9.1
 
 Improves the contrast of layout tiles, preview controls and the field picker in Joomla administrator themes. Existing module settings and frontend output are unchanged. [Editor guide](docs/README.md#editor-contrast-in-091)
 
 ## Version 0.9.0
 
-[Choose multiple fields, duplicate a row and preview an article](docs/README.md#editor-contrast-in-091). The editor adapts to the selected format and includes eight illustrated layout choices. Value templates support simple inline HTML and placeholders. Keyboard focus is clearer, editor refreshes are batched and fully paused lists can skip article processing.
+[Choose multiple fields, duplicate a row and preview an article](docs/README.md#editing-in-090). The editor adapts to the selected format and includes eight illustrated layout choices. Value templates support simple inline HTML and placeholders. Keyboard focus is clearer, editor refreshes are batched and fully paused lists can skip article processing.
 
 ## Version 0.8.0
 
@@ -44,7 +48,7 @@ Removing and adding rows in one edit now keeps the controls distinct. After upgr
 2. Under Content → Site Modules open **BREDC Easy Custom Fields Display**. In **Fields to display**, add a row, choose a field and drag the handle to set its position. Removing a row removes that individual selection. A field appears once, at its first position.
 3. The picker shows the title, provider, plugin type and field ID. For example, Video — ACF (acfvideo) #4. Plugins must be installed and enabled. The module uses Joomla's prepared field output.
 4. Optionally select whole groups. Their remaining fields follow the individual rows in Joomla order. Removing a row does not exclude that field from a selected group. Leave both controls empty to display nothing.
-5. Choose Vertical, Horizontal, Table, Cards or Grid. Use Advanced for template overrides. Save and reopen to check the order.
+5. Choose Vertical, Horizontal, Table, Cards, Grid, Tabs, Accordion or Definition list. Use Advanced for template overrides. Save and reopen to check the order.
 
 ### Upgrades
 

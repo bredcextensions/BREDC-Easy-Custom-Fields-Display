@@ -2,10 +2,19 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.9.1 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.9.1/mod_bredceasyfields-0.9.1.zip) · [Live test results](testing.md)
+[Download the 1.0.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v1.0.0/mod_bredceasyfields-1.0.0.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.9.1**  
+> **Editing rows in 1.0.0**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
+
+## Quick start for 1.0.0
+
+1. Install the module ZIP. Open a published article with at least one populated custom field.
+2. Add a site module, choose **BREDC Easy Custom Fields Display**, then select **Add multiple fields**. Tick the desired fields and select **Add selected**.
+3. Choose Vertical for a sidebar or Grid for a wider area. Save, publish and assign the appropriate menu items.
+4. Open **Article preview**, enter the article ID and load it. Check a guest view separately when fields have access restrictions.
+
+[Field selection](#2-select-and-order-fields) · [Layouts](#3-choose-a-display-layout) · [Inline placement](#4-publish-in-a-position-or-inside-the-article) · [Troubleshooting](#troubleshooting) · [Upgrade and removal](#6-receive-updates)
 
 ## 1. Install and prepare an article
 
@@ -223,6 +232,9 @@ This example sets padding to 18 px. If you still see 11 px, check the Container 
 | Paper | White surface with slate text |
 | Ocean | Pale blue surface with dark blue labels |
 | Forest | Soft green surface with evergreen labels |
+| Plum | Light purple with violet labels |
+| Sand | Warm cream with brown labels |
+| Slate | Dark teal with pale text |
 | Midnight | Dark navy surface with pale labels and gold icons |
 
 Choose a background colour, padding and margin, then set the border style, width, colour and corner radius. Sizes are whole pixels. Leave a control blank to inherit its default. Set padding or margin to zero to remove it. Choose a visible border style as well as a width. Use **None** to remove a preset border.
@@ -278,7 +290,25 @@ For media queries or hover styles, use your template stylesheet. Target a specif
 | A video has no player | Check the provider and URL in the article, then check whether the browser or consent settings block the embed. |
 | A literal module tag appears | Check the Load Modules plugin and module ID. |
 | Nothing appears | Check the single article view, position, menu assignment, module access and selected fields or groups. |
+| A preview differs from the article | Sample preview does not run plugins or access checks. Save and open Article preview. Check the active frontend session, template and caching. |
+| Both the field and its module appear | Disable automatic display on the field. Use an unused module position if inserting inline. |
+| A template is ignored | Include one `{value}` and balance the supported tags. Keep attributes in the CSS controls. |
+| Formatting looks unchanged | Check for overriding custom CSS, template overrides or a cached administrator tab. Reopen the editor. |
+| A row vanishes after saving a very long list | Inspect PHP input limits. Each 1.0.0 row has 61 named inputs in addition to Joomla form fields. Export the current settings before editing. Split large lists across modules if needed. |
+| Updates are missing | Check the update site and outbound HTTPS. Recheck updates before manually installing the release ZIP over the existing version. |
 
 ## 6. Receive updates
 
 If you have 0.2.2 or earlier, install the latest ZIP once. Version 0.2.3 and later register the update site. Keep **BREDC Easy Custom Fields Display** enabled under **System → Update → Update Sites**. For subsequent versions open **System → Update → Extensions**, check for updates, select the module and click **Update**. A current installation should have no pending update. Allow outbound HTTPS to GitHub, its raw content host and its release asset host.
+
+## 7. Back up, recover or uninstall
+
+Before an upgrade, back up the site and database. Export module settings and record positions, access, language, menu assignments and group selections separately. JSON transfers cover display settings only. Use a staging copy to rehearse changes.
+
+To remove the extension, remove inline module tags from articles and record every module instance first. In **System → Manage → Extensions**, find the site module by its full name, select it and choose **Uninstall**. This removes its instances. Article custom fields are stored separately. Check the article and administrator after removal. To reverse an unsuccessful upgrade, restore the matching files and database from the same backup.
+
+## 8. Keyboard and performance checks
+
+Use Tab to reach the layout controls and Enter or Space to select a layout. In frontend tabs use arrow keys, Home and End. Escape closes the preview from its controls. Check focus and contrast in both administrator themes. Give informative images descriptive alt text.
+
+On busy pages, select relevant fields and avoid loading the same module twice. Device visibility uses CSS and can still load media. For expensive embeds, use row conditions and test actual requests on a representative article. See the [verification record](testing.md) for the scope of performance testing.
