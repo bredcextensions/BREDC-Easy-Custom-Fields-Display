@@ -6,6 +6,10 @@ A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
 ![Price tab with currency and an article field placeholder](docs/images/tabs80.jpg)
 
+## Version 0.9.1
+
+Improves the contrast of layout tiles, preview controls and the field picker in Joomla administrator themes. Existing module settings and frontend output are unchanged. [Editor guide](docs/README.md#editing-in-090)
+
 ## Version 0.9.0
 
 [Choose multiple fields, duplicate a row and preview an article](docs/README.md#editing-in-090). The editor adapts to the selected format and includes eight illustrated layout choices. Value templates support simple inline HTML and placeholders. Keyboard focus is clearer, editor refreshes are batched and fully paused lists can skip article processing.

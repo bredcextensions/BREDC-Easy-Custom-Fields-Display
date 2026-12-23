@@ -2,9 +2,9 @@
 
 Use one module to display a different set of values on each article. For example, select Price, Version and Video once. Each article supplies its own price, version number and YouTube link.
 
-[Download the 0.9.0 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.9.0/mod_bredceasyfields-0.9.0.zip) · [Live test results](testing.md)
+[Download the 0.9.1 installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v0.9.1/mod_bredceasyfields-0.9.1.zip) · [Live test results](testing.md)
 
-> **Editing rows in 0.9.0**  
+> **Editing rows in 0.9.1**  
 > Remove, add and drag rows in one edit. Save and reopen to verify the sequence. If upgrading from 0.2.1, reload any open editor first. The update cannot reconstruct selections overwritten in a previous save.
 
 ## 1. Install and prepare an article
@@ -24,6 +24,10 @@ Use one module to display a different set of values on each article. For example
 - **Also include field groups** adds eligible group members after the individual rows in Joomla order. Removing a row does not exclude the field from a selected group. Duplicate selections appear once.
 
 In the screenshot, Members is restricted. Guests see Price, Version and Video. The price can be zero. No selected fields or groups means no output.
+
+### Editor contrast in 0.9.1
+
+Unselected layout tiles use the administrator theme's text colour. Selected tiles use white text on blue, with an inset border. Keyboard focus adds a separate outline. The article preview and field picker controls also follow the theme. Reload any editor tabs opened before the update.
 
 ### Editing in 0.9.0
 
