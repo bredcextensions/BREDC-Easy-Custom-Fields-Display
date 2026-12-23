@@ -1,3 +1,19 @@
+# Version 0.9.1 verification
+
+## JoomlaDemo.xyz · 23 December 2026
+
+Joomla Extensions Update installed 0.9.1 over 0.9.0. Manage Extensions confirmed enabled site module 528 at 0.9.1, with no further update pending. All 23 installer files matched the tag. The local build, GitHub asset and Joomla feed agreed on SHA-256 `072287b8f56e91d6d5b70e73702460c784f5da93087fe39d289b50f4c7988eb0`.
+
+| Test | Observed result |
+| --- | --- |
+| Dark theme | Inactive tiles inherited white at 85% opacity over #0f151d, approximately 13.34 to 1 compared with 1.36 to 1 before the fix. Selected, hovered and keyboard-focused tiles used white on #15598b, approximately 7.41 to 1. Ratios use computed Chrome colours. |
+| Layout controls | Each of the eight tiles updated the native selector and pressed state. Tab moved focus from Vertical to Horizontal with a visible outline. |
+| Field picker | Removing Version and Video in the unsaved form and adding both together restored IDs 3, 2, 1 and 4. All 244 control names were unique. |
+| Article preview | Article 2 showed zero, Demo-0.1 and the ACF YouTube iframe after lazy loading. Escape returned focus to Article preview. |
+| Restoration | Closing without saving discarded all temporary edits. The complete module 128 record matched the original and was unlocked. A fresh HTTP 200 guest response contained fields 2, 1 and 4, the original 11 px padding and no restricted Members value. |
+
+PHP and JavaScript syntax checks, rendering fixtures and three Node tests passed. Editor interactions were tested in connected Chrome because local Chromium was unavailable. These live checks covered the dark administrator theme. Video playback and other Joomla installations were outside the checks.
+
 # Version 0.9.0 verification
 
 Run the existing PHP and Node checks below. Template fixtures cover nesting, escaping, invalid markup, repeated tokens, inaccessible placeholders and preservation of prepared output. An optional local editor fixture runs with Playwright and Chromium using `node tests/editor.cjs`. Set CHROMIUM to a local executable if needed.

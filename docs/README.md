@@ -29,6 +29,12 @@ In the screenshot, Members is restricted. Guests see Price, Version and Video. T
 
 Unselected layout tiles use the administrator theme's text colour. Selected tiles use white text on blue, with an inset border. Keyboard focus adds a separate outline. The article preview and field picker controls also follow the theme. Reload any editor tabs opened before the update.
 
+![The Joomla dark theme shows Vertical selected and seven unselected layout options](images/layouts91.jpg)
+
+Choose **Add multiple fields** to open the picker. Tick the fields you want, then choose **Add selected**. In the example, Version and the ACF Video field will be added together.
+
+![Field picker in dark mode with Version and Video checked](images/picker91.jpg)
+
 ### Editing in 0.9.0
 
 **Add multiple fields** opens a searchable list of unselected article fields. Tick the fields to add and choose **Add selected**. Clear any filters and drag the rows into your preferred order. **Duplicate** copies a row's settings, including its template, conditions and paused state, to one unused field. If all fields are already selected, remove an unused row or create another article field first.
