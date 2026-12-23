@@ -2,7 +2,7 @@
 SET @category=(SELECT id FROM demo_categories WHERE extension='com_content' AND published=1 ORDER BY id LIMIT 1);
 SET @admin=(SELECT id FROM demo_users LIMIT 1);
 INSERT INTO demo_content
-(id,title,alias,introtext,fulltext,state,catid,created,created_by,modified,images,urls,attribs,metadesc,metadata,access,language)
+(id,title,alias,introtext,`fulltext`,state,catid,created,created_by,modified,images,urls,attribs,metadesc,metadata,access,language)
 VALUES (101,'Example article','fixture-article','Article body','',1,@category,NOW(),@admin,NOW(),'{}','{}','{}','','{}',1,'*');
 INSERT INTO demo_fields
 (id,context,title,name,label,type,state,access,language,created_time,created_user_id,modified_time,description,default_value,params,fieldparams)

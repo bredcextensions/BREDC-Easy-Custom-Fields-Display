@@ -50,6 +50,8 @@ grep -q Fixture home.html
 sql "$(cat "$root/tests/fixture.sql")"
 article='http://127.0.0.1:8077/index.php?option=com_content&view=article&id=101'
 curl -fsS "$article" -o article.html || { tail -20 server.log; exit 1; }
+echo "Checking article, module and value"
+grep -E "Article body|bredc-tabs|FieldValue101|<title>" article.html | cut -c1-180 || true
 grep -q 'Article body' article.html
 grep -q 'bredc-tabs' article.html
 grep -q 'FieldValue101' article.html
@@ -61,6 +63,7 @@ echo 'Article field rendering and unpublishing passed'
 remove_module
 test "$(sql "SELECT COUNT(*) FROM demo_modules WHERE module='mod_bredceasyfields'")" = 0
 curl -fsS "$article" -o after.html
+echo "Checking article after removal"
 grep -q 'Article body' after.html
 curl -fsS http://127.0.0.1:8077/administrator/ -o admin.html
 grep -qi '<form' admin.html
