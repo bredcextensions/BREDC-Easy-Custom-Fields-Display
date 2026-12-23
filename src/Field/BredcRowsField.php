@@ -18,21 +18,21 @@ final class BredcRowsField extends SubformField
             ->registerAndUseScript(
                 'mod_bredceasyfields.rows',
                 'mod_bredceasyfields/rows.js',
-                ['version' => '0.9.1'],
+                ['version' => '1.0.0'],
                 ['defer' => true]
             );
 
         $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
         $wa->registerAndUseScript('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.js',
-            ['version' => '0.9.1'], ['defer' => true]);
+            ['version' => '1.0.0'], ['defer' => true]);
         $wa->registerAndUseStyle('mod_bredceasyfields.preview', 'mod_bredceasyfields/preview.css',
-            ['version' => '0.9.1']);
+            ['version' => '1.0.0']);
         $wa->registerAndUseScript('mod_bredceasyfields.manager', 'mod_bredceasyfields/manager.js',
-            ['version' => '0.9.1'], ['defer' => true]);
+            ['version' => '1.0.0'], ['defer' => true]);
         $wa->registerAndUseScript('mod_bredceasyfields.transfer', 'mod_bredceasyfields/transfer.js',
-            ['version' => '0.9.1'], ['defer' => true]);
+            ['version' => '1.0.0'], ['defer' => true]);
         $wa->registerAndUseScript('mod_bredceasyfields.editor', 'mod_bredceasyfields/editor.js',
-            ['version' => '0.9.1'], ['defer' => true]);
+            ['version' => '1.0.0'], ['defer' => true]);
         $t = static fn ($key) => htmlspecialchars(Text::_('MOD_BREDCEASYFIELDS_' . $key), ENT_QUOTES, 'UTF-8');
 
         $site = htmlspecialchars(Uri::root() . 'index.php', ENT_QUOTES, 'UTF-8');

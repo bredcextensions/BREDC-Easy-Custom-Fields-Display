@@ -1,0 +1,54 @@
+name: Joomla compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/compatibility.yml', 'tests/**', 'src/**', 'tmpl/**', 'media/**', 'services/**', 'language/**', '*.php', '*.xml', '!updates.xml']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        joomla: ['5.4.0', '6.0.0']
+    services:
+      db:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: fixture
+          MARIADB_USER: fixture
+          MARIADB_PASSWORD: local_fixture
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare PHP and module
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php8.3-cli php8.3-mysql php8.3-xml php8.3-mbstring php8.3-zip php8.3-gd php8.3-intl php8.3-curl
+          version=$(python3 -c 'import xml.etree.ElementTree as e; print(e.parse("mod_bredceasyfields.xml").findtext("version"))')
+          python3 tools/package.py "v$version"
+          php8.3 -d zend.assertions=1 -d assert.exception=1 tests/render.php
+          node --test tests/rows.test.cjs
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Install, upgrade, render and remove in an isolated site
+        env:
+          CMS: ${{ matrix.joomla }}
+        run: bash tests/lifecycle.sh
+  editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install chromium
+      - run: node tests/editor.cjs
