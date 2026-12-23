@@ -22,7 +22,7 @@ Requires single-article view. Joomla field plugins must be enabled for their own
 | Target | Joomla 5.4 and 6.x with PHP supported by the installed CMS |
 | Language supplied | English (en-GB) |
 | [Dedicated download](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/tag/v1.0.0) | [Installer ZIP](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/download/v1.0.0/mod_bredceasyfields-1.0.0.zip) |
-| [Documentation](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display) | [Test record](testing.md) |
+| [Documentation](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display) | [Test record](testing.md) |
 | [Project](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display) | [Issue tracker](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/issues) |
 | [Update feed](../updates.xml) | [Licence](../LICENSE) and [copyright notice](../NOTICE.txt) |
 
