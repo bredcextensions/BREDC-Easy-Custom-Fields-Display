@@ -2,43 +2,43 @@
 
 A Joomla site module for the current single article. Targets Joomla 5.4 and 6.x.
 
-[Download installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/latest) · [Illustrated user guide](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display) · [Live test results](docs/testing.md)
+[Download installer](https://github.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/releases/latest) · [Illustrated user guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display) · [Live test results](docs/testing.md)
 
 ![Version 1.0.0 layout selector in Joomla with Cards selected](docs/images/light100.jpg)
 
 ## Version 1.0.0
 
-Version 1.0.0 keeps the 0.9.1 settings format. Choose a field, select its layout and publish the module on a single article. For an inline example, use `{loadmoduleid 128}` with your own module ID. Start with [the illustrated guide](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display), [troubleshooting](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#troubleshooting) or the [JED listing draft](docs/jed.md).
+Version 1.0.0 keeps the 0.9.1 settings format. Choose a field, select its layout and publish the module on a single article. For an inline example, use `{loadmoduleid 128}` with your own module ID. Start with [the illustrated guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display), [troubleshooting](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#troubleshooting) or the [JED listing draft](docs/jed.md).
 
 ## Version 0.9.1
 
-Improves the contrast of layout tiles, preview controls and the field picker in Joomla administrator themes. Existing module settings and frontend output are unchanged. [Editor guide](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#editor-contrast-in-091)
+Improves the contrast of layout tiles, preview controls and the field picker in Joomla administrator themes. Existing module settings and frontend output are unchanged. [Editor guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#editor-contrast-in-091)
 
 ## Version 0.9.0
 
-[Choose multiple fields, duplicate a row and preview an article](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#editing-in-090). The editor adapts to the selected format and includes eight illustrated layout choices. Value templates support simple inline HTML and placeholders. Keyboard focus is clearer, editor refreshes are batched and fully paused lists can skip article processing.
+[Choose multiple fields, duplicate a row and preview an article](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#editing-in-090). The editor adapts to the selected format and includes eight illustrated layout choices. Value templates support simple inline HTML and placeholders. Keyboard focus is clearer, editor refreshes are batched and fully paused lists can skip article processing.
 
 ## Version 0.8.0
 
-[Format field values](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#formatting-and-links) as dates, numbers, currency, percentages, links, buttons or images. Insert accessible values into captions with `{field:2}`. Combine two pairs of conditions and choose Accordion, Tabs or Definition list alongside the five existing layouts. Existing rows keep Joomla and plugin output by default.
+[Format field values](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#formatting-and-links) as dates, numbers, currency, percentages, links, buttons or images. Insert accessible values into captions with `{field:2}`. Combine two pairs of conditions and choose Accordion, Tabs or Definition list alongside the five existing layouts. Existing rows keep Joomla and plugin output by default.
 
 ## Version 0.7.0
 
-[Transfer settings and reuse field templates](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#settings-and-field-templates), reset a single field with confirmation and check for conflicts as you edit. Add collapsible groups, select Plum, Sand or Slate, adjust spacing on each side and set different text sizes for phones, tablets and desktops.
+[Transfer settings and reuse field templates](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#settings-and-field-templates), reset a single field with confirmation and check for conflicts as you edit. Add collapsible groups, select Plum, Sand or Slate, adjust spacing on each side and set different text sizes for phones, tablets and desktops.
 
 ## Version 0.6.0
 
-Filter rows by field, type, ID, heading or label. Expand and collapse the visible options, spot duplicate selections and pause a field without losing its settings. Copy presentation settings between rows and undo the last paste per row. Try realistic sample values in Live preview. [Row management guide](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#manage-rows).
+Filter rows by field, type, ID, heading or label. Expand and collapse the visible options, spot duplicate selections and pause a field without losing its settings. Copy presentation settings between rows and undo the last paste per row. Try realistic sample values in Live preview. [Row management guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#manage-rows).
 
 ## Version 0.5.0
 
-Show a field by device or by up to two conditions on other accessible article fields. Add headings, separators, custom widths, responsive column spans, alignment, backgrounds and borders. Use **Live preview** for a sample of unsaved styles. [Visibility, layout and preview guide](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#visibility-and-conditions).
+Show a field by device or by up to two conditions on other accessible article fields. Add headings, separators, custom widths, responsive column spans, alignment, backgrounds and borders. Use **Live preview** for a sample of unsaved styles. [Visibility, layout and preview guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#visibility-and-conditions).
 
 Device visibility is presentational. Use Joomla permissions to protect content.
 
-Choose Paper, Ocean, Forest or Midnight in **Design**, or leave the template defaults unchanged. Set colours, spacing, borders and responsive columns, then tune **Text & icons**. Reset clears these visual overrides without deleting custom CSS or field choices. [Design guide](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#section-5-style-this-module)
+Choose Paper, Ocean, Forest or Midnight in **Design**, or leave the template defaults unchanged. Set colours, spacing, borders and responsive columns, then tune **Text & icons**. Reset clears these visual overrides without deleting custom CSS or field choices. [Design guide](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#section-5-style-this-module)
 
-Expand **Field options** in an individual row to override the label and its visibility, add an icon, prefix or suffix, choose what happens when a value is empty, and customise the row, label and value with CSS. Leave the options unchanged to inherit the existing settings. [See examples](https://docs.bredc.com/extensions/modules/bredc-easy-custom-fields-display#per-field-options).
+Expand **Field options** in an individual row to override the label and its visibility, add an icon, prefix or suffix, choose what happens when a value is empty, and customise the row, label and value with CSS. Leave the options unchanged to inherit the existing settings. [See examples](https://docs.bredc.com/extensions/extensions-modules/bredc-easy-custom-fields-display#per-field-options).
 
 Use Joomla’s extension updater from 0.2.3 onward. Install the current release ZIP over 0.2.2 or earlier to register the [Joomla update site](https://raw.githubusercontent.com/bredcextensions/BREDC-Easy-Custom-Fields-Display/main/updates.xml). For future releases use **System → Update → Extensions → Check for Updates**. See [release packaging and verification](docs/releases.md).
 
