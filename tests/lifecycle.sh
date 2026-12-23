@@ -47,6 +47,21 @@ server=$!
 trap 'kill "$server" || true' EXIT
 curl -fsS --retry 3 --retry-connrefused http://127.0.0.1:8077/ -o home.html
 grep -q Fixture home.html
+sql "$(cat "$root/tests/fixture.sql")"
+article='http://127.0.0.1:8077/index.php?option=com_content&view=article&id=101'
+curl -fsS "$article" -o article.html || { tail -20 server.log; exit 1; }
+grep -q 'Article body' article.html
+grep -q 'bredc-tabs' article.html
+grep -q 'FieldValue101' article.html
+sql "UPDATE demo_modules SET published=0 WHERE module='mod_bredceasyfields'"
+curl -fsS "$article" -o unpublished.html
+if grep -q 'bredc-tabs' unpublished.html; then exit 1; fi
+echo 'Article field rendering and unpublishing passed'
+
 remove_module
 test "$(sql "SELECT COUNT(*) FROM demo_modules WHERE module='mod_bredceasyfields'")" = 0
+curl -fsS "$article" -o after.html
+grep -q 'Article body' after.html
+curl -fsS http://127.0.0.1:8077/administrator/ -o admin.html
+grep -qi '<form' admin.html
 echo "Joomla $CMS lifecycle passed"

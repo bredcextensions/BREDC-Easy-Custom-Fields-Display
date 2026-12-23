@@ -50,6 +50,24 @@ const fs = require('node:fs');
     await page.frameLocator('iframe').getByText('Article fixture').waitFor();
     assert.match(await page.locator('iframe').getAttribute('src'),/view=article&id=2$/);
     await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.bredc-article').isVisible(),false);
+    assert.equal(await page.evaluate(()=>document.activeElement.innerText),'Article preview');
+    for (const scheme of ['light','dark']) {
+      await page.emulateMedia({colorScheme:scheme});
+      await page.addStyleTag({content:'body {color:#203449;background:#fff} @media(prefers-color-scheme:dark){body{color:#eee;background:#121820}}'});
+      await page.mouse.move(1,1);
+      const tile = page.locator('[data-layout=table]');
+      const selected = page.locator('[data-layout=tabs]');
+      assert.equal(await tile.evaluate(el=>getComputedStyle(el).color),scheme==='light'?'rgb(32, 52, 73)':'rgb(238, 238, 238)');
+      assert.equal(await selected.getAttribute('aria-pressed'),'true');
+      assert.equal(await selected.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(21, 89, 139)');
+    }
+    await page.setViewportSize({width:390,height:844});
+    assert.equal(await page.locator('.bredc-gallery').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+    const t0 = Date.now();
+    for (let i=0;i<8;i++) await page.locator('.bredc-gallery button').nth(i).click();
+    console.log('Eight layout selections in Chromium (ms, includes browser automation):',Date.now()-t0);
+
     assert.deepEqual(errors,[]);
     console.log('Editor DOM checks passed');
   } finally { await browser.close(); }
